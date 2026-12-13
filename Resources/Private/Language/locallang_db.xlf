@@ -90,6 +90,9 @@
             <trans-unit id="tx_sailingprojects_domain_model_member" xml:space="preserve">
                 <source>Project member</source>
             </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_member.project" xml:space="preserve">
+                <source>Project</source>
+            </trans-unit>
             <trans-unit id="tx_sailingprojects_domain_model_member.fe_user" xml:space="preserve">
                 <source>Frontend user</source>
             </trans-unit>
@@ -98,6 +101,12 @@
             </trans-unit>
             <trans-unit id="tx_sailingprojects_domain_model_member.end_date" xml:space="preserve">
                 <source>Member until</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_member.tasks" xml:space="preserve">
+                <source>Task(s) / role in the project</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_member.tasks.placeholder" xml:space="preserve">
+                <source>e.g. Skipper, Navigator, ...</source>
             </trans-unit>
         </body>
     </file>

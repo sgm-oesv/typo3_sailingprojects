@@ -82,6 +82,9 @@
                                         ({f:translate(key: 'detail.member.period.open', arguments: {0: '{member.startDate -> f:format.date(format: \'d.m.Y\')}'})})
                                     </f:else>
                                 </f:if>
+                                <f:if condition="{member.tasks}">
+                                    — {f:translate(key: 'detail.member.tasks')}: {member.tasks -> f:format.nl2br()}
+                                </f:if>
                             </li>
                         </f:if>
                     </f:for>

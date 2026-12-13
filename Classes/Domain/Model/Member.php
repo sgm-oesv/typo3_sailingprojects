@@ -19,6 +19,8 @@ class Member extends AbstractEntity
 
     protected ?\DateTimeImmutable $endDate = null;
 
+    protected string $tasks = '';
+
     public function getProject(): ?Project
     {
         return $this->project;
@@ -57,5 +59,15 @@ class Member extends AbstractEntity
     public function setEndDate(?\DateTimeImmutable $endDate): void
     {
         $this->endDate = $endDate;
+    }
+
+    public function getTasks(): string
+    {
+        return $this->tasks;
+    }
+
+    public function setTasks(string $tasks): void
+    {
+        $this->tasks = $tasks;
     }
 }

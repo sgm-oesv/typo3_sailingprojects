@@ -48,6 +48,7 @@ CREATE TABLE tx_sailingprojects_domain_model_member (
 	fe_user int(11) unsigned DEFAULT '0' NOT NULL,
 	start_date date DEFAULT NULL,
 	end_date date DEFAULT NULL,
+	tasks text,
 
 	PRIMARY KEY (uid),
 	KEY parent (pid),

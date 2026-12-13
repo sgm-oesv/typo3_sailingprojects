@@ -18,14 +18,22 @@ return [
     'types' => [
         '1' => [
             'showitem' => '
-                fe_user, start_date, end_date
+                project, fe_user, start_date, end_date, tasks
             ',
         ],
     ],
     'columns' => [
         'project' => [
+            'label' => 'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_member.project',
             'config' => [
-                'type' => 'passthrough',
+                'type' => 'select',
+                'renderType' => 'selectSingle',
+                'foreign_table' => 'tx_sailingprojects_domain_model_project',
+                'foreign_table_where' => 'AND tx_sailingprojects_domain_model_project.deleted=0 AND tx_sailingprojects_domain_model_project.hidden=0 ORDER BY tx_sailingprojects_domain_model_project.title',
+                'minitems' => 1,
+                'maxitems' => 1,
+                'required' => true,
+                'default' => 0,
             ],
         ],
         'fe_user' => [
@@ -57,6 +65,16 @@ return [
                 'dbType' => 'date',
                 'eval' => 'date',
                 'default' => 0,
+            ],
+        ],
+        'tasks' => [
+            'label' => 'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_member.tasks',
+            'config' => [
+                'type' => 'text',
+                'cols' => 40,
+                'rows' => 3,
+                'eval' => 'trim',
+                'placeholder' => 'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_member.tasks.placeholder',
             ],
         ],
     ],
