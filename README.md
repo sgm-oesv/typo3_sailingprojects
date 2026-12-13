@@ -33,8 +33,11 @@ Die Datensätze werden im Backend über das Listenmodul im gewünschten Sysfolde
 bzw. nach dem TER-Release `composer require sgm-oesv/sailingprojects`.
 
 **Classic Mode (TYPO3 v14.3):** ZIP direkt aus GitHub funktioniert nicht, weil GitHub das
-Verzeichnis selbst in das Archiv packt – TYPO3 v14 erwartet die `composer.json` an der
-Wurzel des Archivs. Deshalb das Archiv neu packen, z. B.:
+Verzeichnis selbst in das Archiv packt – TYPO3 v14 entpackt das ZIP 1:1 und erwartet die
+`composer.json` an der Wurzel des Archivs (siehe `ZipService::extract()` /
+`FileHandlingUtility::enrichComposerJsonWithComposerCapableFields()` im Core). Fertig
+gepacktes Archiv siehe Release **v1.0.0-beta1** (`sailingprojects_1.0.0-beta1.zip`). Zum
+Selberpacken:
 
 ```bash
 # Inhalt (nicht den Ordner selbst) packen und nach <extension-key>_<version>.zip benennen
