@@ -1,6 +1,6 @@
 {
     "name": "sgm-oesv/sailingprojects",
-    "description": "Pflege von Segelprojekten/Teams im TYPO3-Backend und Frontend-Ausgaben (Liste, Detail, Slider, Featured) mit lesbaren URLs.",
+    "description": "Sailing Projects - Pflege von Segelprojekten/Teams im TYPO3-Backend und Frontend-Ausgaben (Liste, Detail, Slider, Featured) mit lesbaren URLs.",
     "type": "typo3-cms-extension",
     "license": "GPL-2.0-or-later",
     "authors": [
@@ -26,7 +26,11 @@
     },
     "extra": {
         "typo3/cms": {
-            "extension-key": "sailingprojects"
+            "extension-key": "sailingprojects",
+            "version": "1.0.0-beta1",
+            "Package": {
+                "providesPackages": {}
+            }
         }
     }
 }

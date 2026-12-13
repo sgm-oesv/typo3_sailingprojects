@@ -28,7 +28,25 @@ Die Datensätze werden im Backend über das Listenmodul im gewünschten Sysfolde
 
 ## Installation
 
-1. Extension installieren (Composer: `sgm-oesv/sailingprojects` bzw. TER-Upload) und aktivieren.
+**Composer-Modus (empfohlen):** Extension als VCS-/Path-Repository einbinden und
+`composer require sgm-oesv/sailingprojects:*@dev` (Branch `vibe/sailingprojects-initial-a19498`)
+bzw. nach dem TER-Release `composer require sgm-oesv/sailingprojects`.
+
+**Classic Mode (TYPO3 v14.3):** ZIP direkt aus GitHub funktioniert nicht, weil GitHub das
+Verzeichnis selbst in das Archiv packt – TYPO3 v14 erwartet die `composer.json` an der
+Wurzel des Archivs. Deshalb das Archiv neu packen, z. B.:
+
+```bash
+# Inhalt (nicht den Ordner selbst) packen und nach <extension-key>_<version>.zip benennen
+cd typo3_sailingprojects-vibe-sailingprojects-initial-a19498
+zip -r ../sailingprojects_1.0.0-beta1.zip . -x '.git/*'
+```
+
+Dann `sailingprojects_1.0.0-beta1.zip` im Extension Manager unter „Get Extensions → Upload"
+hochladen. Ab TYPO3 v14.2 werden Titel, Version und Constraints aus der `composer.json`
+ gelesen (`extra.typo3/cms.version`, `extra.typo3/cms.Package.providesPackages` sind gesetzt).
+
+1. Extension installieren und aktivieren.
 2. Im Site-Set der gewünschten Website das Set **„Sailing Projects"**
    (`sgm-oesv/sailingprojects`) auswählen. Dadurch werden TypoScript und Routing geladen.
    *Alternativ ohne Site-Set:* `Configuration/TypoScript/constants.typoscript` und
