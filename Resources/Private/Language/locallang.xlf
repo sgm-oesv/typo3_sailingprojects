@@ -78,8 +78,8 @@
             <trans-unit id="detail.tracking" xml:space="preserve">
                 <source>Live tracking</source>
             </trans-unit>
-            <trans-unit id="detail.project_leader" xml:space="preserve">
-                <source>Project leader</source>
+            <trans-unit id="detail.project_leaders" xml:space="preserve">
+                <source>Project leader(s)</source>
             </trans-unit>
             <trans-unit id="detail.members" xml:space="preserve">
                 <source>Team members</source>

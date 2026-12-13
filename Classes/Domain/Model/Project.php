@@ -6,7 +6,6 @@ namespace Sgmoesv\Sailingprojects\Domain\Model;
 
 use Doctrine\ORM\Mapping as ORM;
 use TYPO3\CMS\Extbase\Domain\Model\FileReference;
-use TYPO3\CMS\Extbase\Domain\Model\FrontendUser;
 use TYPO3\CMS\Extbase\DomainObject\AbstractEntity;
 use TYPO3\CMS\Extbase\Persistence\ObjectStorage;
 
@@ -35,13 +34,18 @@ class Project extends AbstractEntity
     protected string $socialFacebook = '';
     protected string $socialInstagram = '';
     protected string $socialLinkedin = '';
-    protected ?FrontendUser $projectLeader = null;
-
     /**
      * @var ObjectStorage<Member>
      */
     #[ORM\OneToMany(targetEntity: Member::class, mappedBy: 'project', cascade: ['persist', 'remove'])]
     protected ObjectStorage $members;
+
+    /**
+     * @var ObjectStorage<Member>
+     */
+    #[ORM\ManyToMany(targetEntity: Member::class)]
+    #[ORM\JoinTable(name: 'tx_sailingprojects_domain_model_project_leaders_mm')]
+    protected ObjectStorage $leaders;
 
     /**
      * @var ObjectStorage<Project>
@@ -53,6 +57,7 @@ class Project extends AbstractEntity
     public function __construct()
     {
         $this->members = new ObjectStorage();
+        $this->leaders = new ObjectStorage();
         $this->similarProjects = new ObjectStorage();
     }
 
@@ -256,14 +261,22 @@ class Project extends AbstractEntity
         $this->socialLinkedin = $socialLinkedin;
     }
 
-    public function getProjectLeader(): ?FrontendUser
+    /**
+     * @return ObjectStorage<Member>
+     */
+    public function getLeaders(): ObjectStorage
     {
-        return $this->projectLeader;
+        return $this->leaders;
     }
 
-    public function setProjectLeader(?FrontendUser $projectLeader): void
+    public function addLeader(Member $leader): void
     {
-        $this->projectLeader = $projectLeader;
+        $this->leaders->attach($leader);
+    }
+
+    public function removeLeader(Member $leader): void
+    {
+        $this->leaders->detach($leader);
     }
 
     /**

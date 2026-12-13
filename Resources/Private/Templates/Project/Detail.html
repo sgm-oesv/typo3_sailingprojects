@@ -42,9 +42,13 @@
                 <dt>{f:translate(key: 'detail.tracking')}</dt>
                 <dd><a href="{project.trackingUrl}" target="_blank" rel="noopener noreferrer">{project.trackingUrl}</a></dd>
             </f:if>
-            <f:if condition="{project.projectLeader}">
-                <dt>{f:translate(key: 'detail.project_leader')}</dt>
-                <dd>{project.projectLeader.name -> f:or(alternative: project.projectLeader.username)}</dd>
+            <f:if condition="{project.leaders}">
+                <dt>{f:translate(key: 'detail.project_leaders')}</dt>
+                <dd>
+                    <f:for each="{project.leaders}" as="leader" iteration="leaderIterator">
+                        {leader.fullName}<f:if condition="{leaderIterator.isLast} == 0">, </f:if>
+                    </f:for>
+                </dd>
             </f:if>
         </dl>
 

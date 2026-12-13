@@ -27,7 +27,7 @@ CREATE TABLE tx_sailingprojects_domain_model_project (
 	social_facebook text,
 	social_instagram text,
 	social_linkedin text,
-	project_leader int(11) unsigned DEFAULT '0' NOT NULL,
+	leaders int(11) unsigned DEFAULT '0' NOT NULL,
 	members int(11) unsigned DEFAULT '0' NOT NULL,
 	similar_projects int(11) unsigned DEFAULT '0' NOT NULL,
 
@@ -59,6 +59,15 @@ CREATE TABLE tx_sailingprojects_domain_model_member (
 	KEY project (project),
 	KEY oesv_id (oesv_id(191)),
 	KEY world_sailing_id (world_sailing_id(191))
+);
+
+CREATE TABLE tx_sailingprojects_domain_model_project_leaders_mm (
+	uid_local int(11) unsigned DEFAULT '0' NOT NULL,
+	uid_foreign int(11) unsigned DEFAULT '0' NOT NULL,
+	sorting int(11) unsigned DEFAULT '0' NOT NULL,
+
+	KEY uid_local (uid_local),
+	KEY uid_foreign (uid_foreign)
 );
 
 CREATE TABLE tx_sailingprojects_domain_model_project_similar_projects_mm (

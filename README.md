@@ -18,7 +18,8 @@ Frontend-Ausgaben. Kompatibel mit TYPO3 v13 und v14, ohne Zusatz-Extensions.
 - Bootsname, Bootsbeschreibung (RTE)
 - Social-Media-Links: YouTube, Facebook, Instagram, LinkedIn
 - Home-Base (Textfeld)
-- Projektleiter (Auswahl aus `fe_users`)
+- Projektleiter (Mehrfachauswahl aus den Teammember-Datensätzen; Zeitraum/Aufgabe
+  kommen vom jeweiligen Member-Datensatz)
 - Projektmitglieder (Inline-Datensätze, je Mitglied FE-User + Beginn-/Enddatum)
 - Ähnliche Projekte (Mehrfachauswahl aus bestehenden Projekten)
 
@@ -59,8 +60,8 @@ hochladen. Ab TYPO3 v14.2 werden Titel, Version und Constraints aus der `compose
    *Alternativ ohne Site-Set:* `Configuration/TypoScript/constants.typoscript` und
    `setup.typoscript` manuell im Template der Website inkludieren.
 3. Datenbank-Schema aktualisieren (Installtool bzw. `bin/typo3 database:updateschema`).
-4. Frontend-User anlegen (falls noch nicht vorhanden), damit Projektleiter und
-   Mitglieder ausgewählt werden können.
+4. Teammember-Datensätze anlegen (Person mit OeSV-ID / World-Sailing-ID), damit
+   Mitglieder und Projektleiter ausgewählt werden können.
 
 ## Frontend-Plugins
 

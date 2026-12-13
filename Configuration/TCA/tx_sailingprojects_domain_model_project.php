@@ -28,7 +28,7 @@ return [
                 --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:extended,
                     website, tracking_url, home_base, boat_name, boat_description,
                     social_youtube, social_facebook, social_instagram, social_linkedin,
-                    project_leader, members, similar_projects,
+                    leaders, members, similar_projects,
                 --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:access,
                     hidden
             ',
@@ -221,16 +221,18 @@ return [
                 'max' => 2048,
             ],
         ],
-        'project_leader' => [
-            'label' => 'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_project.project_leader',
+        'leaders' => [
+            'label' => 'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_project.leaders',
             'config' => [
                 'type' => 'select',
-                'renderType' => 'selectSingle',
-                'foreign_table' => 'fe_users',
-                'foreign_table_where' => 'ORDER BY fe_users.username',
+                'renderType' => 'selectMultipleSideBySide',
+                'foreign_table' => 'tx_sailingprojects_domain_model_member',
+                'foreign_table_where' => 'AND tx_sailingprojects_domain_model_member.deleted=0 ORDER BY tx_sailingprojects_domain_model_member.last_name, tx_sailingprojects_domain_model_member.first_name',
+                'MM' => 'tx_sailingprojects_domain_model_project_leaders_mm',
+                'size' => 5,
                 'minitems' => 0,
-                'maxitems' => 1,
-                'default' => 0,
+                'maxitems' => 20,
+                'autoSizeMax' => 20,
             ],
         ],
         'members' => [

@@ -78,8 +78,8 @@
             <trans-unit id="tx_sailingprojects_domain_model_project.social_linkedin" xml:space="preserve">
                 <source>Social media: LinkedIn</source>
             </trans-unit>
-            <trans-unit id="tx_sailingprojects_domain_model_project.project_leader" xml:space="preserve">
-                <source>Project leader (frontend user)</source>
+            <trans-unit id="tx_sailingprojects_domain_model_project.leaders" xml:space="preserve">
+                <source>Project leader(s) (from team member records, incl. period via the member record)</source>
             </trans-unit>
             <trans-unit id="tx_sailingprojects_domain_model_project.members" xml:space="preserve">
                 <source>Project members (frontend users with start/end date)</source>
