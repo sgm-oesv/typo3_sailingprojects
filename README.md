@@ -23,9 +23,10 @@ Frontend-Ausgaben. Kompatibel mit TYPO3 v13 und v14, ohne Zusatz-Extensions.
 - Ähnliche Projekte (Mehrfachauswahl aus bestehenden Projekten)
 
 **Projektmitglied** (`tx_sailingprojects_domain_model_member`): Projekt (Relation, auch
-standalone im Listenmodul anlegbar), FE-User, Beginn, Ende, Aufgabe(n)/Rolle im Projekt.
-Die Mitgliedschaft kann sowohl inline am Projekt als auch als eigener Datensatz
-(Projekt + Mitglied + Zeitraum + Aufgaben) gepflegt werden.
+standalone im Listenmodul anlegbar), Vorname, Nachname, Spitzname im Projekt, OeSV-ID,
+World-Sailing-ID, Beginn, Ende, Aufgabe(n)/Rolle im Projekt. Es werden bewusst keine
+FE-User-Datensätze verknüpft. Die Mitgliedschaft kann sowohl inline am Projekt als auch
+als eigener Datensatz (Projekt + Person + Zeitraum + Aufgaben) gepflegt werden.
 
 Die Datensätze werden im Backend über das Listenmodul im gewünschten Sysfolder gepflegt.
 

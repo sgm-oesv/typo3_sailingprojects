@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Sgmoesv\Sailingprojects\Domain\Model;
 
 use Doctrine\ORM\Mapping as ORM;
-use TYPO3\CMS\Extbase\Domain\Model\FrontendUser;
 use TYPO3\CMS\Extbase\DomainObject\AbstractEntity;
 
 class Member extends AbstractEntity
@@ -13,7 +12,15 @@ class Member extends AbstractEntity
     #[ORM\ManyToOne(targetEntity: Project::class, inversedBy: 'members')]
     protected ?Project $project = null;
 
-    protected ?FrontendUser $feUser = null;
+    protected string $firstName = '';
+
+    protected string $lastName = '';
+
+    protected string $nickname = '';
+
+    protected string $oesvId = '';
+
+    protected string $worldSailingId = '';
 
     protected ?\DateTimeImmutable $startDate = null;
 
@@ -31,14 +38,59 @@ class Member extends AbstractEntity
         $this->project = $project;
     }
 
-    public function getFeUser(): ?FrontendUser
+    public function getFirstName(): string
     {
-        return $this->feUser;
+        return $this->firstName;
     }
 
-    public function setFeUser(?FrontendUser $feUser): void
+    public function setFirstName(string $firstName): void
     {
-        $this->feUser = $feUser;
+        $this->firstName = $firstName;
+    }
+
+    public function getLastName(): string
+    {
+        return $this->lastName;
+    }
+
+    public function setLastName(string $lastName): void
+    {
+        $this->lastName = $lastName;
+    }
+
+    public function getFullName(): string
+    {
+        return trim($this->firstName . ' ' . $this->lastName);
+    }
+
+    public function getNickname(): string
+    {
+        return $this->nickname;
+    }
+
+    public function setNickname(string $nickname): void
+    {
+        $this->nickname = $nickname;
+    }
+
+    public function getOesvId(): string
+    {
+        return $this->oesvId;
+    }
+
+    public function setOesvId(string $oesvId): void
+    {
+        $this->oesvId = $oesvId;
+    }
+
+    public function getWorldSailingId(): string
+    {
+        return $this->worldSailingId;
+    }
+
+    public function setWorldSailingId(string $worldSailingId): void
+    {
+        $this->worldSailingId = $worldSailingId;
     }
 
     public function getStartDate(): ?\DateTimeImmutable

@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Sgmoesv\Sailingprojects\Domain\Repository;
 
-use Doctrine\DBAL\ArrayParameterType;
 use Sgmoesv\Sailingprojects\Domain\Model\Project;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
@@ -61,31 +60,39 @@ class ProjectRepository extends Repository
     }
 
     /**
-     * Projects in which at least one of the given frontend users is a member,
-     * excluding the given project itself.
+     * Projects in which at least one member matches one of the given identifiers
+     * (OeSV-ID, World-Sailing-ID or full name), excluding the given project itself.
      *
-     * @param int[] $feUserIds
+     * @param string[] $identifiers
      * @return QueryResultInterface|Project[]
      */
-    public function findOtherProjectsOfMembers(array $feUserIds, int $excludeUid): QueryResultInterface
+    public function findOtherProjectsOfMembers(array $identifiers, int $excludeUid): QueryResultInterface
     {
-        $feUserIds = array_values(array_unique(array_filter(array_map('intval', $feUserIds))));
-        if ($feUserIds === []) {
+        $identifiers = array_values(array_unique(array_filter(array_map('trim', $identifiers))));
+        if ($identifiers === []) {
             return $this->createQuery()->matching($this->createQuery()->equals('uid', 0))->execute();
         }
 
         $queryBuilder = GeneralUtility::makeInstance(ConnectionPool::class)
             ->getQueryBuilderForTable('tx_sailingprojects_domain_model_project');
+        $memberMatches = [];
+        foreach ($identifiers as $identifier) {
+            $memberMatches[] = $queryBuilder->expr()->or(
+                $queryBuilder->expr()->eq('m.oesv_id', $queryBuilder->createNamedParameter($identifier)),
+                $queryBuilder->expr()->eq('m.world_sailing_id', $queryBuilder->createNamedParameter($identifier)),
+                $queryBuilder->expr()->eq(
+                    $queryBuilder->func()->concat('m.first_name', $queryBuilder->createNamedParameter(' '), 'm.last_name'),
+                    $queryBuilder->createNamedParameter($identifier)
+                )
+            );
+        }
         $uids = $queryBuilder
             ->select('p.uid')
             ->distinct()
             ->from('tx_sailingprojects_domain_model_project', 'p')
             ->innerJoin('p', 'tx_sailingprojects_domain_model_member', 'm', 'm.project = p.uid')
             ->where(
-                $queryBuilder->expr()->in(
-                    'm.fe_user',
-                    $queryBuilder->createNamedParameter($feUserIds, ArrayParameterType::INTEGER)
-                ),
+                $queryBuilder->expr()->and(...$memberMatches),
                 $queryBuilder->expr()->neq('p.uid', $excludeUid),
                 $queryBuilder->expr()->eq('p.deleted', 0),
                 $queryBuilder->expr()->eq('p.hidden', 0),

@@ -3,7 +3,8 @@
 return [
     'ctrl' => [
         'title' => 'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_member',
-        'label' => 'fe_user',
+        'label' => 'last_name',
+        'label_alt' => 'first_name, oesv_id, world_sailing_id',
         'tstamp' => 'tstamp',
         'crdate' => 'crdate',
         'delete' => 'deleted',
@@ -18,7 +19,7 @@ return [
     'types' => [
         '1' => [
             'showitem' => '
-                project, fe_user, start_date, end_date, tasks
+                project, first_name, last_name, nickname, oesv_id, world_sailing_id, start_date, end_date, tasks
             ',
         ],
     ],
@@ -36,17 +37,45 @@ return [
                 'default' => 0,
             ],
         ],
-        'fe_user' => [
-            'label' => 'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_member.fe_user',
+        'first_name' => [
+            'label' => 'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_member.first_name',
             'config' => [
-                'type' => 'select',
-                'renderType' => 'selectSingle',
-                'foreign_table' => 'fe_users',
-                'foreign_table_where' => 'ORDER BY fe_users.username',
-                'minitems' => 1,
-                'maxitems' => 1,
-                'required' => true,
-                'default' => 0,
+                'type' => 'input',
+                'eval' => 'trim,required',
+                'max' => 255,
+            ],
+        ],
+        'last_name' => [
+            'label' => 'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_member.last_name',
+            'config' => [
+                'type' => 'input',
+                'eval' => 'trim,required',
+                'max' => 255,
+            ],
+        ],
+        'nickname' => [
+            'label' => 'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_member.nickname',
+            'config' => [
+                'type' => 'input',
+                'eval' => 'trim',
+                'max' => 255,
+                'placeholder' => 'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_member.nickname.placeholder',
+            ],
+        ],
+        'oesv_id' => [
+            'label' => 'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_member.oesv_id',
+            'config' => [
+                'type' => 'input',
+                'eval' => 'trim',
+                'max' => 255,
+            ],
+        ],
+        'world_sailing_id' => [
+            'label' => 'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_member.world_sailing_id',
+            'config' => [
+                'type' => 'input',
+                'eval' => 'trim',
+                'max' => 255,
             ],
         ],
         'start_date' => [

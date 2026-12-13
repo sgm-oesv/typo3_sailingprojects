@@ -45,7 +45,11 @@ CREATE TABLE tx_sailingprojects_domain_model_member (
 	sorting int(11) unsigned DEFAULT '0' NOT NULL,
 
 	project int(11) unsigned DEFAULT '0' NOT NULL,
-	fe_user int(11) unsigned DEFAULT '0' NOT NULL,
+	first_name varchar(255) DEFAULT '' NOT NULL,
+	last_name varchar(255) DEFAULT '' NOT NULL,
+	nickname varchar(255) DEFAULT '' NOT NULL,
+	oesv_id varchar(255) DEFAULT '' NOT NULL,
+	world_sailing_id varchar(255) DEFAULT '' NOT NULL,
 	start_date date DEFAULT NULL,
 	end_date date DEFAULT NULL,
 	tasks text,
@@ -53,7 +57,8 @@ CREATE TABLE tx_sailingprojects_domain_model_member (
 	PRIMARY KEY (uid),
 	KEY parent (pid),
 	KEY project (project),
-	KEY fe_user (fe_user)
+	KEY oesv_id (oesv_id(191)),
+	KEY world_sailing_id (world_sailing_id(191))
 );
 
 CREATE TABLE tx_sailingprojects_domain_model_project_similar_projects_mm (

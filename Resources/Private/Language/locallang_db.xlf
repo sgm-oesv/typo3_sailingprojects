@@ -93,8 +93,23 @@
             <trans-unit id="tx_sailingprojects_domain_model_member.project" xml:space="preserve">
                 <source>Project</source>
             </trans-unit>
-            <trans-unit id="tx_sailingprojects_domain_model_member.fe_user" xml:space="preserve">
-                <source>Frontend user</source>
+            <trans-unit id="tx_sailingprojects_domain_model_member.first_name" xml:space="preserve">
+                <source>First name</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_member.last_name" xml:space="preserve">
+                <source>Last name</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_member.nickname" xml:space="preserve">
+                <source>Nickname in the project</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_member.nickname.placeholder" xml:space="preserve">
+                <source>e.g. Skipper, Cookie, ...</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_member.oesv_id" xml:space="preserve">
+                <source>OeSV-ID</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_member.world_sailing_id" xml:space="preserve">
+                <source>World Sailing ID</source>
             </trans-unit>
             <trans-unit id="tx_sailingprojects_domain_model_member.start_date" xml:space="preserve">
                 <source>Member from</source>

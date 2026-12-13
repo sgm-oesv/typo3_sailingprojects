@@ -71,22 +71,31 @@
                 <h2>{f:translate(key: 'detail.members')}</h2>
                 <ul>
                     <f:for each="{project.members}" as="member">
-                        <f:if condition="{member.feUser}">
-                            <li>
-                                {member.feUser.name -> f:or(alternative: member.feUser.username)}
-                                <f:if condition="{member.startDate}">
-                                    <f:if condition="{member.endDate}">
-                                        ({f:translate(key: 'detail.member.period', arguments: {0: '{member.startDate -> f:format.date(format: \'d.m.Y\')}', 1: '{member.endDate -> f:format.date(format: \'d.m.Y\')}'})})
-                                    </f:if>
-                                    <f:else>
-                                        ({f:translate(key: 'detail.member.period.open', arguments: {0: '{member.startDate -> f:format.date(format: \'d.m.Y\')}'})})
-                                    </f:else>
+                        <li>
+                            {member.fullName}
+                            <f:if condition="{member.nickname}">
+                                („{member.nickname}“)
+                            </f:if>
+                            <f:if condition="{member.startDate}">
+                                <f:if condition="{member.endDate}">
+                                    ({f:translate(key: 'detail.member.period', arguments: {0: '{member.startDate -> f:format.date(format: \'d.m.Y\')}', 1: '{member.endDate -> f:format.date(format: \'d.m.Y\')}'})})
                                 </f:if>
-                                <f:if condition="{member.tasks}">
-                                    — {f:translate(key: 'detail.member.tasks')}: {member.tasks -> f:format.nl2br()}
+                                <f:else>
+                                    ({f:translate(key: 'detail.member.period.open', arguments: {0: '{member.startDate -> f:format.date(format: \'d.m.Y\')}'})})
+                                </f:else>
+                            </f:if>
+                            <f:if condition="{member.tasks}">
+                                — {f:translate(key: 'detail.member.tasks')}: {member.tasks -> f:format.nl2br()}
+                            </f:if>
+                            <f:if condition="{member.oesvId} || {member.worldSailingId}">
+                                <f:if condition="{member.oesvId}">
+                                    — {f:translate(key: 'detail.member.oesv_id')}: {member.oesvId}
                                 </f:if>
-                            </li>
-                        </f:if>
+                                <f:if condition="{member.worldSailingId}">
+                                    — {f:translate(key: 'detail.member.world_sailing_id')}: {member.worldSailingId}
+                                </f:if>
+                            </f:if>
+                        </li>
                     </f:for>
                 </ul>
             </section>
