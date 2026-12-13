@@ -1,0 +1,71 @@
+<f:layout name="Default" />
+
+<f:section name="Main">
+    <h1>{f:translate(key: 'list.headline')}</h1>
+
+    <form method="get" action="{f:uri.action(action: 'list')}" class="sp-filter">
+        <input type="search" name="tx_sailingprojects_project[search]" value="{search}" placeholder="{f:translate(key: 'list.search.placeholder')}" />
+
+        <label>
+            {f:translate(key: 'list.filter.area')}
+            <select name="tx_sailingprojects_project[area]">
+                <option value="" {f:if(condition: '{area} === null', then: 'selected')}>{f:translate(key: 'list.filter.area.all')}</option>
+                <option value="0" {f:if(condition: '{area} === 0', then: 'selected')}>{f:translate(key: 'area.0')}</option>
+                <option value="1" {f:if(condition: '{area} === 1', then: 'selected')}>{f:translate(key: 'area.1')}</option>
+            </select>
+        </label>
+
+        <label>
+            {f:translate(key: 'list.sort')}
+            <select name="tx_sailingprojects_project[sort]">
+                <option value="date-desc" {f:if(condition: '{sort} == \'date-desc\'', then: 'selected')}>{f:translate(key: 'list.sort.date-desc')}</option>
+                <option value="date-asc" {f:if(condition: '{sort} == \'date-asc\'', then: 'selected')}>{f:translate(key: 'list.sort.date-asc')}</option>
+                <option value="title-asc" {f:if(condition: '{sort} == \'title-asc\'', then: 'selected')}>{f:translate(key: 'list.sort.title-asc')}</option>
+                <option value="title-desc" {f:if(condition: '{sort} == \'title-desc\'', then: 'selected')}>{f:translate(key: 'list.sort.title-desc')}</option>
+            </select>
+        </label>
+
+        <input type="hidden" name="tx_sailingprojects_project[view]" value="{view}" />
+        <button type="submit">{f:translate(key: 'list.search')}</button>
+    </form>
+
+    <p class="sp-viewtoggle">
+        <f:link.action action="list" arguments="{search: search, area: area, sort: sort, view: 'list'}" class="{f:if(condition: '{view} == \'list\'', then: 'sp-viewtoggle__active')}">{f:translate(key: 'list.view.list')}</f:link.action>
+        |
+        <f:link.action action="list" arguments="{search: search, area: area, sort: sort, view: 'grid'}" class="{f:if(condition: '{view} == \'grid\'', then: 'sp-viewtoggle__active')}">{f:translate(key: 'list.view.grid')}</f:link.action>
+    </p>
+
+    <f:if condition="{projects}">
+        <f:then>
+            <f:if condition="{view} == 'grid'">
+                <f:then>
+                    <div class="sp-grid">
+                        <f:for each="{projects}" as="project">
+                            <f:render partial="Project/Card" arguments="{project: project}" />
+                        </f:for>
+                    </div>
+                </f:then>
+                <f:else>
+                    <table class="sp-table">
+                        <thead>
+                            <tr>
+                                <th>{f:translate(key: 'list.column.title')}</th>
+                                <th>{f:translate(key: 'list.column.period')}</th>
+                                <th>{f:translate(key: 'list.column.members')}</th>
+                                <th>{f:translate(key: 'list.column.area')}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <f:for each="{projects}" as="project">
+                                <f:render partial="Project/Row" arguments="{project: project}" />
+                            </f:for>
+                        </tbody>
+                    </table>
+                </f:else>
+            </f:if>
+        </f:then>
+        <f:else>
+            <p>{f:translate(key: 'list.empty')}</p>
+        </f:else>
+    </f:if>
+</f:section>

@@ -1,0 +1,102 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Sgmoesv\Sailingprojects\Controller;
+
+use Psr\Http\Message\ResponseInterface;
+use Sgmoesv\Sailingprojects\Domain\Model\Project;
+use Sgmoesv\Sailingprojects\Domain\Repository\ProjectRepository;
+use TYPO3\CMS\Extbase\Attribute\AsController;
+use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
+
+#[AsController]
+final class ProjectController extends ActionController
+{
+    public function __construct(
+        private readonly ProjectRepository $projectRepository,
+    ) {}
+
+    public function listAction(
+        ?string $search = null,
+        ?int $area = null,
+        string $sort = 'date-desc',
+        string $view = 'list',
+    ): ResponseInterface {
+        $projects = $this->projectRepository->findFiltered($search, $area, $sort);
+
+        return $this->htmlResponse(
+            $this->view->assignMultiple([
+                'projects' => $projects,
+                'search' => $search ?? '',
+                'area' => $area,
+                'sort' => $sort,
+                'view' => $view === 'grid' ? 'grid' : 'list',
+            ])
+        );
+    }
+
+    public function detailAction(Project $project): ResponseInterface
+    {
+        $memberUserIds = [];
+        foreach ($project->getMembers() as $member) {
+            $feUser = $member->getFeUser();
+            if ($feUser !== null) {
+                $memberUserIds[] = $feUser->getUid();
+            }
+        }
+
+        $otherProjects = $this->projectRepository->findOtherProjectsOfMembers($memberUserIds, $project->getUid());
+
+        return $this->htmlResponse(
+            $this->view->assignMultiple([
+                'project' => $project,
+                'otherProjects' => $otherProjects,
+                'videoEmbedUrl' => self::youtubeEmbedUrl($project->getVideoUrl()),
+            ])
+        );
+    }
+
+    public function sliderAction(): ResponseInterface
+    {
+        $projects = $this->projectRepository->findFeatured();
+        if (count($projects) === 0) {
+            $projects = $this->projectRepository->findFiltered(null, null, 'date-desc');
+        }
+
+        return $this->htmlResponse(
+            $this->view->assign('projects', $projects)
+        );
+    }
+
+    public function featuredAction(?Project $project = null): ResponseInterface
+    {
+        if ($project === null) {
+            $featured = $this->projectRepository->findFeatured('date-desc');
+            $project = count($featured) > 0 ? $featured->getFirst() : null;
+        }
+
+        return $this->htmlResponse(
+            $this->view->assignMultiple([
+                'project' => $project,
+                'videoEmbedUrl' => $project !== null ? self::youtubeEmbedUrl($project->getVideoUrl()) : null,
+            ])
+        );
+    }
+
+    private static function youtubeEmbedUrl(string $url): ?string
+    {
+        $url = trim($url);
+        if ($url === '') {
+            return null;
+        }
+        $videoId = null;
+        if (preg_match('#(?:youtube\.com/(?:watch\?[^#]*v=|embed/|shorts/)|youtu\.be/)([A-Za-z0-9_-]{11})#', $url, $matches)) {
+            $videoId = $matches[1];
+        }
+        if ($videoId === null) {
+            return null;
+        }
+        return 'https://www.youtube.com/embed/' . $videoId;
+    }
+}

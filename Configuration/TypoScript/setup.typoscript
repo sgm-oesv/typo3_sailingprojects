@@ -1,0 +1,27 @@
+plugin.tx_sailingprojects {
+    view {
+        templateRootPaths.10 = {$plugin.tx_sailingprojects.view.templateRootPath}
+        partialRootPaths.10 = {$plugin.tx_sailingprojects.view.partialRootPath}
+        layoutRootPaths.10 = {$plugin.tx_sailingprojects.view.layoutRootPath}
+    }
+    persistence {
+        storagePid = {$plugin.tx_sailingprojects.persistence.storagePid}
+    }
+    settings {
+        area {
+            inland = 0
+            offshore = 1
+        }
+    }
+}
+
+page {
+    includeCSS {
+        sailingprojects = {$plugin.tx_sailingprojects.settings.cssFile}
+    }
+    includeJSFooter {
+        sailingprojects = {$plugin.tx_sailingprojects.settings.jsFile}
+    }
+}
+
+<INCLUDE_TYPOSCRIPT: source="FILE:EXT:sailingprojects/Configuration/TypoScript/Routing.typoscript">

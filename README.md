@@ -1,0 +1,66 @@
+# Sailing Projects (sailingprojects)
+
+TYPO3-Extension zur Pflege von Segelprojekten/Teams im Backend und für schlichte
+Frontend-Ausgaben. Kompatibel mit TYPO3 v13 und v14, ohne Zusatz-Extensions.
+
+## Datenmodell
+
+**Projekt** (`tx_sailingprojects_domain_model_project`)
+
+- Projekttitel, URL-Slug (automatisch aus dem Titel, für lesbare URLs)
+- Projektkurbeschreibung (reiner Text, max. 160 Zeichen)
+- Projektlangbeschreibung (RTE)
+- Projektdauer (Anfangs-/Enddatum)
+- Auswahl Binnen (0) / Hochsee (1)
+- Featured-Flag (für Slider-/Featured-Ausgabe)
+- Projektlogo, Projekttitelfoto (FAL)
+- Projektwebseite, Tracking-URL, Projekt-Video (YouTube-Link)
+- Bootsname, Bootsbeschreibung (RTE)
+- Social-Media-Links: YouTube, Facebook, Instagram, LinkedIn
+- Home-Base (Textfeld)
+- Projektleiter (Auswahl aus `fe_users`)
+- Projektmitglieder (Inline-Datensätze, je Mitglied FE-User + Beginn-/Enddatum)
+- Ähnliche Projekte (Mehrfachauswahl aus bestehenden Projekten)
+
+**Projektmitglied** (`tx_sailingprojects_domain_model_member`): FE-User, Beginn, Ende.
+
+Die Datensätze werden im Backend über das Listenmodul im gewünschten Sysfolder gepflegt.
+
+## Installation
+
+1. Extension installieren (Composer: `sgm-oesv/sailingprojects` bzw. TER-Upload) und aktivieren.
+2. Im Site-Set der gewünschten Website das Set **„Sailing Projects"**
+   (`sgm-oesv/sailingprojects`) auswählen. Dadurch werden TypoScript und Routing geladen.
+   *Alternativ ohne Site-Set:* `Configuration/TypoScript/constants.typoscript` und
+   `setup.typoscript` manuell im Template der Website inkludieren.
+3. Datenbank-Schema aktualisieren (Installtool bzw. `bin/typo3 database:updateschema`).
+4. Frontend-User anlegen (falls noch nicht vorhanden), damit Projektleiter und
+   Mitglieder ausgewählt werden können.
+
+## Frontend-Plugins
+
+Inhaltselement **„Sailingprojects – Project"** (CType `sailingprojects_project`, Plugin `Project`) mit folgenden Actions:
+
+| Action | Zweck |
+|---|---|
+| `list` | Liste aller Projekte mit Suche, Bereichsfilter, Sortierung und umschaltbarer Listen-/Kachelansicht |
+| `detail` | Detailseite eines Projekts inkl. „Ähnliche Projekte" und „Andere Projekte der Teammitglieder" |
+| `slider` | Slider mit gefeatureten Projekten (Fallback: neueste Projekte), Pfeil-Navigation, verlinkt auf Detail |
+| `featured` | Ein gefeaturetes Projekt mit mehr Infos und Verlinkung auf die Detailseite |
+
+## Lesbare URLs (Routing)
+
+Das Site-Set bringt einen Route-Enhancer mit (`Configuration/TypoScript/Routing.typoscript`):
+
+- Detail-URLs: `/projekt/{slug}` (z. B. `/projekt/atlantik-ueberquerung-2025/`)
+- Der Slug wird automatisch aus dem Projekttitel generiert und ist im Backend anpassbar.
+
+Falls das Routing ohne Site-Set eingerichtet werden soll, Datei
+`Configuration/TypoScript/Routing.typoscript` in das page-TypoScript der Website
+(z. B. auf der Detail-Seite) inkludieren.
+
+## Styling
+
+Bewusst schlicht: Für `h1`, `h2`, `p`, `a` etc. werden keine Stile mitgeliefert.
+Nur layoutspezifische Klassen (`.sp-grid`, `.sp-slider`, `.sp-table`, …) sind in
+`Resources/Public/Css/SailingProjects.css` definiert und über Konstanten anpassbar.

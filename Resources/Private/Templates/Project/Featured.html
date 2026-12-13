@@ -1,0 +1,39 @@
+<f:layout name="Default" />
+
+<f:section name="Main">
+    <f:if condition="{project}">
+        <article class="sp-featured">
+            <f:if condition="{project.titleImage}">
+                <f:link.action action="detail" arguments="{project: project}">
+                    <f:image image="{project.titleImage}" alt="{project.title}" width="800c" class="sp-featured__image" />
+                </f:link.action>
+            </f:if>
+            <h2 class="sp-featured__title">{project.title}</h2>
+            <f:if condition="{project.shortDescription}">
+                <p class="sp-featured__teaser">{project.shortDescription}</p>
+            </f:if>
+            <p class="sp-featured__period">
+                <f:if condition="{project.startDate}">
+                    {project.startDate -> f:format.date(format: 'd.m.Y')}
+                    <f:if condition="{project.endDate}"> – {project.endDate -> f:format.date(format: 'd.m.Y')}</f:if>
+                </f:if>
+                — {f:translate(key: 'area.{project.area}')}
+            </p>
+            <f:if condition="{project.members}">
+                <p class="sp-featured__members">
+                    {f:translate(key: 'detail.members')}:
+                    <f:for each="{project.members}" as="member" iteration="memberIterator">
+                        <f:if condition="{member.feUser}">
+                            {member.feUser.name -> f:or(alternative: member.feUser.username)}<f:if condition="{memberIterator.isLast} == 0">, </f:if>
+                        </f:if>
+                    </f:for>
+                </p>
+            </f:if>
+            <p>
+                <f:link.action action="detail" arguments="{project: project}" class="sp-featured__more">
+                    {f:translate(key: 'featured.more')}
+                </f:link.action>
+            </p>
+        </article>
+    </f:if>
+</f:section>

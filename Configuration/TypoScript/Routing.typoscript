@@ -1,0 +1,23 @@
+# Lesbare URLs für den Detail-View, z.B. /projekte/projektname/
+# Wird über das Site-Set "Sailing Projects" site-weit inkludiert.
+# Auf der Detail-Seite genügt ein normales Inhaltselement (Plugin "Sailingprojects").
+config {
+    routeEnhancers {
+        Sailingprojects {
+            type: Plugin
+            extension: Sailingprojects
+            plugin: Project
+            routes:
+                - routePath: '/projekt/{project-slug}'
+                  _controller: 'Project::detail'
+                  _arguments:
+                    project-slug: project
+            defaultController: 'Project::list'
+            aspects:
+                project-slug:
+                    type: PersistedAliasMapper
+                    tableName: 'tx_sailingprojects_domain_model_project'
+                    routeFieldName: 'slug'
+        }
+    }
+}

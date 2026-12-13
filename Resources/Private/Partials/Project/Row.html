@@ -1,0 +1,19 @@
+<tr class="sp-row">
+    <td>
+        <f:link.action action="detail" arguments="{project: project}">{project.title}</f:link.action>
+    </td>
+    <td>
+        <f:if condition="{project.startDate}">
+            {project.startDate -> f:format.date(format: 'd.m.Y')}
+            <f:if condition="{project.endDate}"> – {project.endDate -> f:format.date(format: 'd.m.Y')}</f:if>
+        </f:if>
+    </td>
+    <td>
+        <f:for each="{project.members}" as="member" iteration="memberIterator">
+            <f:if condition="{member.feUser}">
+                {member.feUser.name -> f:or(alternative: member.feUser.username)}<f:if condition="{memberIterator.isLast} == 0">, </f:if>
+            </f:if>
+        </f:for>
+    </td>
+    <td>{f:translate(key: 'area.{project.area}')}</td>
+</tr>

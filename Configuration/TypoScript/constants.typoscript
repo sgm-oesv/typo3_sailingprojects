@@ -1,0 +1,15 @@
+plugin.tx_sailingprojects {
+    view {
+        templateRootPath = EXT:sailingprojects/Resources/Private/Templates/
+        partialRootPath = EXT:sailingprojects/Resources/Private/Partials/
+        layoutRootPath = EXT:sailingprojects/Resources/Private/Layouts/
+    }
+    persistence {
+        # Sysfolder-PID, in dem die Projekt-Datensätze liegen (0 = ignorieren, da das Repository die StoragePage nicht einschränkt)
+        storagePid =
+    }
+    settings {
+        cssFile = EXT:sailingprojects/Resources/Public/Css/SailingProjects.css
+        jsFile = EXT:sailingprojects/Resources/Public/JavaScript/Slider.js
+    }
+}

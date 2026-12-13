@@ -1,0 +1,128 @@
+<f:layout name="Default" />
+
+<f:section name="Main">
+    <article class="sp-detail">
+        <f:if condition="{project.logo}">
+            <f:image image="{project.logo}" alt="{project.title}" width="200c" class="sp-detail__logo" />
+        </f:if>
+
+        <h1>{project.title}</h1>
+
+        <f:if condition="{project.titleImage}">
+            <f:image image="{project.titleImage}" alt="{project.title}" width="1200c" class="sp-detail__image" />
+        </f:if>
+
+        <f:if condition="{project.shortDescription}">
+            <p class="sp-detail__short">{project.shortDescription}</p>
+        </f:if>
+
+        <f:if condition="{project.description}">
+            <div class="sp-detail__description">{project.description -> f:format.html()}</div>
+        </f:if>
+
+        <dl class="sp-detail__facts">
+            <f:if condition="{project.startDate}">
+                <dt>{f:translate(key: 'detail.period')}</dt>
+                <dd>
+                    {project.startDate -> f:format.date(format: 'd.m.Y')}
+                    <f:if condition="{project.endDate}"> – {project.endDate -> f:format.date(format: 'd.m.Y')}</f:if>
+                </dd>
+            </f:if>
+            <dt>{f:translate(key: 'list.column.area')}</dt>
+            <dd>{f:translate(key: 'area.{project.area}')}</dd>
+            <f:if condition="{project.homeBase}">
+                <dt>{f:translate(key: 'detail.home_base')}</dt>
+                <dd>{project.homeBase}</dd>
+            </f:if>
+            <f:if condition="{project.website}">
+                <dt>{f:translate(key: 'detail.website')}</dt>
+                <dd><a href="{project.website}" target="_blank" rel="noopener noreferrer">{project.website}</a></dd>
+            </f:if>
+            <f:if condition="{project.trackingUrl}">
+                <dt>{f:translate(key: 'detail.tracking')}</dt>
+                <dd><a href="{project.trackingUrl}" target="_blank" rel="noopener noreferrer">{project.trackingUrl}</a></dd>
+            </f:if>
+            <f:if condition="{project.projectLeader}">
+                <dt>{f:translate(key: 'detail.project_leader')}</dt>
+                <dd>{project.projectLeader.name -> f:or(alternative: project.projectLeader.username)}</dd>
+            </f:if>
+        </dl>
+
+        <f:if condition="{project.boatName}">
+            <section class="sp-detail__boat">
+                <h2>{f:translate(key: 'detail.boat')}: {project.boatName}</h2>
+                <f:if condition="{project.boatDescription}">
+                    <div>{project.boatDescription -> f:format.html()}</div>
+                </f:if>
+            </section>
+        </f:if>
+
+        <f:if condition="{videoEmbedUrl}">
+            <section class="sp-detail__video">
+                <h2>{f:translate(key: 'detail.video')}</h2>
+                <div class="sp-video">
+                    <iframe src="{videoEmbedUrl}" title="{project.title}" allowfullscreen loading="lazy"></iframe>
+                </div>
+            </section>
+        </f:if>
+
+        <f:if condition="{project.members}">
+            <section class="sp-detail__members">
+                <h2>{f:translate(key: 'detail.members')}</h2>
+                <ul>
+                    <f:for each="{project.members}" as="member">
+                        <f:if condition="{member.feUser}">
+                            <li>
+                                {member.feUser.name -> f:or(alternative: member.feUser.username)}
+                                <f:if condition="{member.startDate}">
+                                    <f:if condition="{member.endDate}">
+                                        ({f:translate(key: 'detail.member.period', arguments: {0: '{member.startDate -> f:format.date(format: \'d.m.Y\')}', 1: '{member.endDate -> f:format.date(format: \'d.m.Y\')}'})})
+                                    </f:if>
+                                    <f:else>
+                                        ({f:translate(key: 'detail.member.period.open', arguments: {0: '{member.startDate -> f:format.date(format: \'d.m.Y\')}'})})
+                                    </f:else>
+                                </f:if>
+                            </li>
+                        </f:if>
+                    </f:for>
+                </ul>
+            </section>
+        </f:if>
+
+        <f:variable name="socialLinks" value="{0: {label: 'YouTube', url: project.socialYoutube}, 1: {label: 'Facebook', url: project.socialFacebook}, 2: {label: 'Instagram', url: project.socialInstagram}, 3: {label: 'LinkedIn', url: project.socialLinkedin}}" />
+        <f:if condition="{project.socialYoutube} || {project.socialFacebook} || {project.socialInstagram} || {project.socialLinkedin}">
+            <section class="sp-detail__social">
+                <h2>{f:translate(key: 'detail.social')}</h2>
+                <ul>
+                    <f:for each="{socialLinks}" as="link">
+                        <f:if condition="{link.url}">
+                            <li><a href="{link.url}" target="_blank" rel="noopener noreferrer">{link.label}</a></li>
+                        </f:if>
+                    </f:for>
+                </ul>
+            </section>
+        </f:if>
+
+        <f:if condition="{project.similarProjects}">
+            <section class="sp-detail__similar">
+                <h2>{f:translate(key: 'detail.similar_projects')}</h2>
+                <ul>
+                    <f:for each="{project.similarProjects}" as="similar">
+                        <li><f:link.action action="detail" arguments="{project: similar}">{similar.title}</f:link.action></li>
+                    </f:for>
+                </ul>
+            </section>
+        </f:if>
+
+        <f:if condition="{otherProjects}">
+            <section class="sp-detail__other">
+                <h2>{f:translate(key: 'detail.other_projects')}</h2>
+                <ul>
+                    <f:for each="{otherProjects}" as="other">
+                        <li><f:link.action action="detail" arguments="{project: other}">{other.title}</f:link.action></li>
+                    </f:for>
+                </ul>
+            </section>
+        </f:if>
+    </article>
+</f:section>

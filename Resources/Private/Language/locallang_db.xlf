@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" datatype="plaintext" original="messages" date="2025-01-01T00:00:00Z" product-name="sailingprojects">
+        <header/>
+        <body>
+            <trans-unit id="tx_sailingprojects_domain_model_project" xml:space="preserve">
+                <source>Project</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_project.title" xml:space="preserve">
+                <source>Project title</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_project.slug" xml:space="preserve">
+                <source>URL slug</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_project.short_description" xml:space="preserve">
+                <source>Short description (max. 160 characters, plain text)</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_project.short_description.placeholder" xml:space="preserve">
+                <source>Short description of the project</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_project.description" xml:space="preserve">
+                <source>Long description (RTE)</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_project.start_date" xml:space="preserve">
+                <source>Start date</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_project.end_date" xml:space="preserve">
+                <source>End date</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_project.area" xml:space="preserve">
+                <source>Area (inland / offshore)</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_project.area.0" xml:space="preserve">
+                <source>Inland (Binnen)</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_project.area.1" xml:space="preserve">
+                <source>Offshore (Hochsee)</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_project.featured" xml:space="preserve">
+                <source>Featured project (for slider / featured output)</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_project.logo" xml:space="preserve">
+                <source>Project logo</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_project.title_image" xml:space="preserve">
+                <source>Project title image</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_project.video_url" xml:space="preserve">
+                <source>Project video (YouTube link)</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_project.website" xml:space="preserve">
+                <source>Project website</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_project.tracking_url" xml:space="preserve">
+                <source>Tracking URL</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_project.home_base" xml:space="preserve">
+                <source>Home base</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_project.home_base.placeholder" xml:space="preserve">
+                <source>e.g. Marina Example, Lake Constance</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_project.boat_name" xml:space="preserve">
+                <source>Boat name</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_project.boat_description" xml:space="preserve">
+                <source>Boat description</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_project.social_youtube" xml:space="preserve">
+                <source>Social media: YouTube</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_project.social_facebook" xml:space="preserve">
+                <source>Social media: Facebook</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_project.social_instagram" xml:space="preserve">
+                <source>Social media: Instagram</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_project.social_linkedin" xml:space="preserve">
+                <source>Social media: LinkedIn</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_project.project_leader" xml:space="preserve">
+                <source>Project leader (frontend user)</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_project.members" xml:space="preserve">
+                <source>Project members (frontend users with start/end date)</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_project.similar_projects" xml:space="preserve">
+                <source>Similar projects</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_member" xml:space="preserve">
+                <source>Project member</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_member.fe_user" xml:space="preserve">
+                <source>Frontend user</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_member.start_date" xml:space="preserve">
+                <source>Member from</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_member.end_date" xml:space="preserve">
+                <source>Member until</source>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>
