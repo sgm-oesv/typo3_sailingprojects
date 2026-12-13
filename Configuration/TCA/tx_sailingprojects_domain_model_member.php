@@ -84,7 +84,7 @@ return [
                 'type' => 'datetime',
                 'dbType' => 'date',
                 'eval' => 'date',
-                'default' => 0,
+
             ],
         ],
         'end_date' => [
@@ -93,7 +93,7 @@ return [
                 'type' => 'datetime',
                 'dbType' => 'date',
                 'eval' => 'date',
-                'default' => 0,
+
             ],
         ],
         'tasks' => [
