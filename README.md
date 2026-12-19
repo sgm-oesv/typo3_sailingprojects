@@ -73,14 +73,14 @@ hochladen. Ab TYPO3 v14.2 werden Titel, Version und Constraints aus der `compose
 
 ## Frontend-Plugins
 
-Inhaltselement **„Sailingprojects – Project"** (CType `sailingprojects_project`, Plugin `Project`) mit folgenden Actions:
+Inhaltselemente (im Wizard unter „Plugins", je eines pro Ansicht — nach der Installation Caches leeren!):
 
-| Action | Zweck |
-|---|---|
-| `list` | Liste aller Projekte mit Suche, Bereichsfilter, Sortierung und umschaltbarer Listen-/Kachelansicht |
-| `detail` | Detailseite eines Projekts inkl. „Ähnliche Projekte" und „Andere Projekte der Teammitglieder" |
-| `slider` | Slider mit gefeatureten Projekten (Fallback: neueste Projekte), Pfeil-Navigation, verlinkt auf Detail |
-| `featured` | Ein gefeaturetes Projekt mit mehr Infos und Verlinkung auf die Detailseite |
+| Inhaltselement (CType) | Plugin / Action | Zweck |
+|---|---|---|
+| Sailingprojects – Project (`sailingprojects_project`) | `Project::list` | Liste aller Projekte mit Suche, Bereichsfilter, Sortierung und umschaltbarer Listen-/Kachelansicht |
+| Sailingprojects – ProjectDetail (`sailingprojects_projectdetail`) | `Project::detail` | Detailseite eines Projekts inkl. „Ähnliche Projekte" und „Andere Projekte der Teammitglieder" |
+| Sailingprojects – ProjectSlider (`sailingprojects_projectslider`) | `Project::slider` | Slider mit gefeatureten Projekten (Fallback: neueste Projekte), Pfeil-Navigation, verlinkt auf Detail |
+| Sailingprojects – ProjectFeatured (`sailingprojects_projectfeatured`) | `Project::featured` | Ein gefeaturetes Projekt mit mehr Infos und Verlinkung auf die Detailseite |
 
 ## Lesbare URLs (Routing)
 
