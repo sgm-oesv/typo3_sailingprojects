@@ -84,8 +84,20 @@
             <trans-unit id="tx_sailingprojects_domain_model_project.members" xml:space="preserve">
                 <source>Project members (relation records: member + period + tasks + nickname)</source>
             </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_project.header_image" xml:space="preserve">
+                <source>Page header image</source>
+            </trans-unit>
             <trans-unit id="tx_sailingprojects_domain_model_project.sponsors" xml:space="preserve">
                 <source>Sponsor logos</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_project.max_persons" xml:space="preserve">
+                <source>Max. persons on board</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_project.contact" xml:space="preserve">
+                <source>Project contact data</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_project.results" xml:space="preserve">
+                <source>Regatta results</source>
             </trans-unit>
             <trans-unit id="tx_sailingprojects_domain_model_project.similar_projects" xml:space="preserve">
                 <source>Similar projects</source>
@@ -114,6 +126,9 @@
             <trans-unit id="tx_sailingprojects_domain_model_membership.member" xml:space="preserve">
                 <source>Team member (person)</source>
             </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_membership.portrait" xml:space="preserve">
+                <source>Portrait photo (in the project)</source>
+            </trans-unit>
             <trans-unit id="tx_sailingprojects_domain_model_membership.nickname" xml:space="preserve">
                 <source>Nickname in the project</source>
             </trans-unit>
@@ -131,6 +146,42 @@
             </trans-unit>
             <trans-unit id="tx_sailingprojects_domain_model_membership.tasks.placeholder" xml:space="preserve">
                 <source>e.g. Skipper, Navigator, ...</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_result" xml:space="preserve">
+                <source>Regatta result</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_result.event_title" xml:space="preserve">
+                <source>Event title</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_result.country" xml:space="preserve">
+                <source>Country (3-letter code, uppercase)</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_result.start_date" xml:space="preserve">
+                <source>From</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_result.end_date" xml:space="preserve">
+                <source>Until</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_result.placing" xml:space="preserve">
+                <source>Placing</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_result.placing.placeholder" xml:space="preserve">
+                <source>e.g. 1., 3., DNC, ...</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_result.participants" xml:space="preserve">
+                <source>Participants</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_result.result_url" xml:space="preserve">
+                <source>Link to result</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_result.regatta_url" xml:space="preserve">
+                <source>Link to regatta</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_result.result_file" xml:space="preserve">
+                <source>Result upload (file)</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_result.report" xml:space="preserve">
+                <source>Short report</source>
             </trans-unit>
         </body>
     </file>

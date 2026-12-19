@@ -15,8 +15,11 @@ CREATE TABLE tx_sailingprojects_domain_model_project (
 	end_date date DEFAULT NULL,
 	area tinyint(4) unsigned DEFAULT '0' NOT NULL,
 	featured tinyint(4) unsigned DEFAULT '0' NOT NULL,
+	max_persons int(11) DEFAULT '0' NOT NULL,
+	contact text,
 	logo int(11) unsigned DEFAULT '0' NOT NULL,
 	title_image int(11) unsigned DEFAULT '0' NOT NULL,
+	header_image int(11) unsigned DEFAULT '0' NOT NULL,
 	sponsors int(11) unsigned DEFAULT '0' NOT NULL,
 	video_url text,
 	website text,
@@ -30,6 +33,7 @@ CREATE TABLE tx_sailingprojects_domain_model_project (
 	social_linkedin text,
 	leaders int(11) unsigned DEFAULT '0' NOT NULL,
 	members int(11) unsigned DEFAULT '0' NOT NULL,
+	results int(11) unsigned DEFAULT '0' NOT NULL,
 	similar_projects int(11) unsigned DEFAULT '0' NOT NULL,
 
 	PRIMARY KEY (uid),
@@ -69,6 +73,7 @@ CREATE TABLE tx_sailingprojects_domain_model_membership (
 	project int(11) unsigned DEFAULT '0' NOT NULL,
 	member int(11) unsigned DEFAULT '0' NOT NULL,
 	nickname varchar(255) DEFAULT '' NOT NULL,
+	portrait int(11) unsigned DEFAULT '0' NOT NULL,
 	start_date date DEFAULT NULL,
 	end_date date DEFAULT NULL,
 	tasks text,
@@ -77,6 +82,32 @@ CREATE TABLE tx_sailingprojects_domain_model_membership (
 	KEY parent (pid),
 	KEY project (project),
 	KEY member (member)
+);
+
+# Regattaergebnis eines Projekts
+CREATE TABLE tx_sailingprojects_domain_model_result (
+	uid int(11) NOT NULL auto_increment,
+	pid int(11) DEFAULT '0' NOT NULL,
+	tstamp int(11) DEFAULT '0' NOT NULL,
+	crdate int(11) DEFAULT '0' NOT NULL,
+	deleted tinyint(4) unsigned DEFAULT '0' NOT NULL,
+	sorting int(11) unsigned DEFAULT '0' NOT NULL,
+
+	project int(11) unsigned DEFAULT '0' NOT NULL,
+	event_title varchar(255) DEFAULT '' NOT NULL,
+	country varchar(3) DEFAULT '' NOT NULL,
+	start_date date DEFAULT NULL,
+	end_date date DEFAULT NULL,
+	placing varchar(50) DEFAULT '' NOT NULL,
+	participants text,
+	result_url text,
+	regatta_url text,
+	result_file int(11) unsigned DEFAULT '0' NOT NULL,
+	report text,
+
+	PRIMARY KEY (uid),
+	KEY parent (pid),
+	KEY project (project)
 );
 
 CREATE TABLE tx_sailingprojects_domain_model_project_leaders_mm (

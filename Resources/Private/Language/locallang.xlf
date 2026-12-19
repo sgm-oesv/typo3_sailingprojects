@@ -108,6 +108,39 @@
             <trans-unit id="detail.sponsors" xml:space="preserve">
                 <source>Sponsors</source>
             </trans-unit>
+            <trans-unit id="detail.contact" xml:space="preserve">
+                <source>Contact</source>
+            </trans-unit>
+            <trans-unit id="detail.max_persons" xml:space="preserve">
+                <source>Max. persons on board</source>
+            </trans-unit>
+            <trans-unit id="detail.results" xml:space="preserve">
+                <source>Regatta results</source>
+            </trans-unit>
+            <trans-unit id="detail.result.event" xml:space="preserve">
+                <source>Event</source>
+            </trans-unit>
+            <trans-unit id="detail.result.country" xml:space="preserve">
+                <source>Country</source>
+            </trans-unit>
+            <trans-unit id="detail.result.period" xml:space="preserve">
+                <source>Period</source>
+            </trans-unit>
+            <trans-unit id="detail.result.placing" xml:space="preserve">
+                <source>Placing</source>
+            </trans-unit>
+            <trans-unit id="detail.result.links" xml:space="preserve">
+                <source>Links</source>
+            </trans-unit>
+            <trans-unit id="detail.result.regatta" xml:space="preserve">
+                <source>Regatta</source>
+            </trans-unit>
+            <trans-unit id="detail.result.result" xml:space="preserve">
+                <source>Result</source>
+            </trans-unit>
+            <trans-unit id="detail.result.file" xml:space="preserve">
+                <source>Result file</source>
+            </trans-unit>
             <trans-unit id="detail.social" xml:space="preserve">
                 <source>Social media</source>
             </trans-unit>

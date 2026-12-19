@@ -22,8 +22,11 @@ class Project extends AbstractEntity
     protected ?\DateTimeImmutable $endDate = null;
     protected int $area = self::AREA_INLAND;
     protected bool $featured = false;
+    protected int $maxPersons = 0;
+    protected string $contact = '';
     protected ?FileReference $logo = null;
     protected ?FileReference $titleImage = null;
+    protected ?FileReference $headerImage = null;
     protected string $videoUrl = '';
     protected string $website = '';
     protected string $trackingUrl = '';
@@ -39,6 +42,12 @@ class Project extends AbstractEntity
      */
     #[ORM\OneToMany(targetEntity: Membership::class, mappedBy: 'project', cascade: ['persist', 'remove'])]
     protected ObjectStorage $memberships;
+
+    /**
+     * @var ObjectStorage<Result>
+     */
+    #[ORM\OneToMany(targetEntity: Result::class, mappedBy: 'project', cascade: ['persist', 'remove'])]
+    protected ObjectStorage $results;
 
     /**
      * @var ObjectStorage<FileReference>
@@ -62,6 +71,7 @@ class Project extends AbstractEntity
     public function __construct()
     {
         $this->memberships = new ObjectStorage();
+        $this->results = new ObjectStorage();
         $this->leaders = new ObjectStorage();
         $this->similarProjects = new ObjectStorage();
         $this->sponsors = new ObjectStorage();
@@ -165,6 +175,36 @@ class Project extends AbstractEntity
     public function setTitleImage(?FileReference $titleImage): void
     {
         $this->titleImage = $titleImage;
+    }
+
+    public function getHeaderImage(): ?FileReference
+    {
+        return $this->headerImage;
+    }
+
+    public function setHeaderImage(?FileReference $headerImage): void
+    {
+        $this->headerImage = $headerImage;
+    }
+
+    public function getMaxPersons(): int
+    {
+        return $this->maxPersons;
+    }
+
+    public function setMaxPersons(int $maxPersons): void
+    {
+        $this->maxPersons = $maxPersons;
+    }
+
+    public function getContact(): string
+    {
+        return $this->contact;
+    }
+
+    public function setContact(string $contact): void
+    {
+        $this->contact = $contact;
     }
 
     public function getVideoUrl(): string
@@ -302,6 +342,25 @@ class Project extends AbstractEntity
     public function removeMembership(Membership $membership): void
     {
         $this->memberships->detach($membership);
+    }
+
+    /**
+     * @return ObjectStorage<Result>
+     */
+    public function getResults(): ObjectStorage
+    {
+        return $this->results;
+    }
+
+    public function addResult(Result $result): void
+    {
+        $result->setProject($this);
+        $this->results->attach($result);
+    }
+
+    public function removeResult(Result $result): void
+    {
+        $this->results->detach($result);
     }
 
     /**

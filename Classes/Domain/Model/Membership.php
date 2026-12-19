@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Sgmoesv\Sailingprojects\Domain\Model;
 
 use Doctrine\ORM\Mapping as ORM;
+use TYPO3\CMS\Extbase\Domain\Model\FileReference;
 use TYPO3\CMS\Extbase\DomainObject\AbstractEntity;
 
 /**
@@ -20,6 +21,8 @@ class Membership extends AbstractEntity
     protected ?Member $member = null;
 
     protected string $nickname = '';
+
+    protected ?FileReference $portrait = null;
 
     protected ?\DateTimeImmutable $startDate = null;
 
@@ -55,6 +58,16 @@ class Membership extends AbstractEntity
     public function setNickname(string $nickname): void
     {
         $this->nickname = $nickname;
+    }
+
+    public function getPortrait(): ?FileReference
+    {
+        return $this->portrait;
+    }
+
+    public function setPortrait(?FileReference $portrait): void
+    {
+        $this->portrait = $portrait;
     }
 
     public function getStartDate(): ?\DateTimeImmutable

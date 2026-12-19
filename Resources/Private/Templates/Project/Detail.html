@@ -2,6 +2,10 @@
 
 <f:section name="Main">
     <article class="sp-detail">
+        <f:if condition="{project.headerImage}">
+            <f:image image="{project.headerImage}" alt="{project.title}" width="1920c" class="sp-detail__header" />
+        </f:if>
+
         <f:if condition="{project.logo}">
             <f:image image="{project.logo}" alt="{project.title}" width="200c" class="sp-detail__logo" />
         </f:if>
@@ -30,6 +34,14 @@
             </f:if>
             <dt>{f:translate(key: 'list.column.area')}</dt>
             <dd>{f:translate(key: 'area.{project.area}')}</dd>
+            <f:if condition="{project.maxPersons}">
+                <dt>{f:translate(key: 'detail.max_persons')}</dt>
+                <dd>{project.maxPersons}</dd>
+            </f:if>
+            <f:if condition="{project.contact}">
+                <dt>{f:translate(key: 'detail.contact')}</dt>
+                <dd>{project.contact -> f:format.nl2br()}</dd>
+            </f:if>
             <f:if condition="{project.homeBase}">
                 <dt>{f:translate(key: 'detail.home_base')}</dt>
                 <dd>{project.homeBase}</dd>
@@ -77,6 +89,9 @@
                     <f:for each="{project.memberships}" as="membership">
                         <f:if condition="{membership.member}">
                             <li>
+                                <f:if condition="{membership.portrait}">
+                                    <f:image image="{membership.portrait}" alt="{membership.member.fullName}" width="100c" class="sp-detail__portrait" />
+                                </f:if>
                                 {membership.member.fullName}
                                 <f:if condition="{membership.nickname}">
                                     („{membership.nickname}“)
@@ -104,6 +119,57 @@
                         </f:if>
                     </f:for>
                 </ul>
+            </section>
+        </f:if>
+
+        <f:if condition="{project.results}">
+            <section class="sp-detail__results">
+                <h2>{f:translate(key: 'detail.results')}</h2>
+                <table class="sp-table">
+                    <thead>
+                        <tr>
+                            <th>{f:translate(key: 'detail.result.event')}</th>
+                            <th>{f:translate(key: 'detail.result.country')}</th>
+                            <th>{f:translate(key: 'detail.result.period')}</th>
+                            <th>{f:translate(key: 'detail.result.placing')}</th>
+                            <th>{f:translate(key: 'detail.result.links')}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <f:for each="{project.results}" as="result">
+                            <tr>
+                                <td>
+                                    {result.eventTitle}
+                                    <f:if condition="{result.participants}">
+                                        <br /><small>{result.participants -> f:format.nl2br()}</small>
+                                    </f:if>
+                                    <f:if condition="{result.report}">
+                                        <br /><small>{result.report -> f:format.nl2br()}</small>
+                                    </f:if>
+                                </td>
+                                <td>{result.country}</td>
+                                <td>
+                                    <f:if condition="{result.startDate}">
+                                        {result.startDate -> f:format.date(format: 'd.m.Y')}
+                                        <f:if condition="{result.endDate}"> – {result.endDate -> f:format.date(format: 'd.m.Y')}</f:if>
+                                    </f:if>
+                                </td>
+                                <td>{result.placing}</td>
+                                <td>
+                                    <f:if condition="{result.regattaUrl}">
+                                        <a href="{result.regattaUrl}" target="_blank" rel="noopener noreferrer">{f:translate(key: 'detail.result.regatta')}</a><br />
+                                    </f:if>
+                                    <f:if condition="{result.resultUrl}">
+                                        <a href="{result.resultUrl}" target="_blank" rel="noopener noreferrer">{f:translate(key: 'detail.result.result')}</a><br />
+                                    </f:if>
+                                    <f:if condition="{result.resultFile}">
+                                        <a href="{result.resultFile.publicUrl}" target="_blank" rel="noopener noreferrer">{f:translate(key: 'detail.result.file')}</a>
+                                    </f:if>
+                                </td>
+                            </tr>
+                        </f:for>
+                    </tbody>
+                </table>
             </section>
         </f:if>
 

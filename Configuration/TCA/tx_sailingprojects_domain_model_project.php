@@ -23,12 +23,13 @@ return [
             'showitem' => '
                 --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:general,
                     title, slug, short_description, description, start_date, end_date, area, featured,
+                    max_persons, contact,
                 --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:media,
-                    logo, title_image, sponsors, video_url,
+                    logo, title_image, header_image, sponsors, video_url,
                 --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:extended,
                     website, tracking_url, home_base, boat_name, boat_description,
                     social_youtube, social_facebook, social_instagram, social_linkedin,
-                    leaders, members, similar_projects,
+                    leaders, members, results, similar_projects,
                 --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:access,
                     hidden
             ',
@@ -119,6 +120,27 @@ return [
                 'default' => 0,
             ],
         ],
+        'max_persons' => [
+            'label' => 'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_project.max_persons',
+            'config' => [
+                'type' => 'input',
+                'inputType' => 'number',
+                'eval' => 'int',
+                'default' => 0,
+                'range' => [
+                    'lower' => 0,
+                ],
+            ],
+        ],
+        'contact' => [
+            'label' => 'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_project.contact',
+            'config' => [
+                'type' => 'text',
+                'cols' => 40,
+                'rows' => 5,
+                'eval' => 'trim',
+            ],
+        ],
         'logo' => [
             'label' => 'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_project.logo',
             'config' => [
@@ -130,6 +152,15 @@ return [
         ],
         'title_image' => [
             'label' => 'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_project.title_image',
+            'config' => [
+                'type' => 'file',
+                'allowed' => 'common-image-types',
+                'maxitems' => 1,
+                'minitems' => 0,
+            ],
+        ],
+        'header_image' => [
+            'label' => 'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_project.header_image',
             'config' => [
                 'type' => 'file',
                 'allowed' => 'common-image-types',
@@ -260,13 +291,29 @@ return [
                 ],
             ],
         ],
+        'results' => [
+            'label' => 'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_project.results',
+            'config' => [
+                'type' => 'inline',
+                'foreign_table' => 'tx_sailingprojects_domain_model_result',
+                'foreign_field' => 'project',
+                'foreign_sortby' => 'sorting',
+                'maxitems' => 9999,
+                'minitems' => 0,
+                'appearance' => [
+                    'collapseAll' => true,
+                    'expandSingle' => true,
+                    'newRecordLinkAddTitle' => true,
+                ],
+            ],
+        ],
         'similar_projects' => [
             'label' => 'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_project.similar_projects',
             'config' => [
                 'type' => 'select',
                 'renderType' => 'selectMultipleSideBySide',
                 'foreign_table' => 'tx_sailingprojects_domain_model_project',
-                'foreign_table_where' => 'AND tx_sailingprojects_domain_model_project.pid = ###CURRENT_PID### ORDER BY tx_sailingprojects_domain_model_project.title',
+                'foreign_table_where' => 'AND tx_sailingprojects_domain_model_project.pid = ###CURRENT_PID### AND tx_sailingprojects_domain_model_project.uid <> ###THIS_UID### ORDER BY tx_sailingprojects_domain_model_project.title',
                 'MM' => 'tx_sailingprojects_domain_model_project_similar_projects_mm',
                 'size' => 5,
                 'minitems' => 0,

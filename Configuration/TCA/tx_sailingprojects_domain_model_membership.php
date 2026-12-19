@@ -19,7 +19,7 @@ return [
     'types' => [
         '1' => [
             'showitem' => '
-                project, member, nickname, start_date, end_date, tasks
+                project, member, nickname, portrait, start_date, end_date, tasks
             ',
         ],
     ],
@@ -57,6 +57,15 @@ return [
                 'eval' => 'trim',
                 'max' => 255,
                 'placeholder' => 'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_membership.nickname.placeholder',
+            ],
+        ],
+        'portrait' => [
+            'label' => 'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_membership.portrait',
+            'config' => [
+                'type' => 'file',
+                'allowed' => 'common-image-types',
+                'maxitems' => 1,
+                'minitems' => 0,
             ],
         ],
         'start_date' => [

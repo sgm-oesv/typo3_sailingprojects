@@ -154,3 +154,18 @@
     width: auto;
     height: auto;
 }
+
+.sp-detail__header {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin-bottom: 1rem;
+}
+
+.sp-detail__portrait {
+    max-width: 100px;
+    width: auto;
+    height: auto;
+    display: block;
+    margin-bottom: 0.25rem;
+}
