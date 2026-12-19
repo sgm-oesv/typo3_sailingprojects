@@ -7,12 +7,32 @@ use TYPO3\CMS\Extbase\Utility\ExtensionUtility;
 
 defined('TYPO3') or die();
 
+// Ein Plugin pro einfuegbarer Ansicht (eigenes CType im Content-Element-Wizard)
 ExtensionUtility::configurePlugin(
     'Sailingprojects',
     'Project',
-    [
-        ProjectController::class => ['list', 'detail', 'slider', 'featured'],
-    ],
+    [ProjectController::class => ['list']],
+    [],
+    ExtensionUtility::PLUGIN_TYPE_CONTENT_ELEMENT,
+);
+ExtensionUtility::configurePlugin(
+    'Sailingprojects',
+    'ProjectDetail',
+    [ProjectController::class => ['detail']],
+    [],
+    ExtensionUtility::PLUGIN_TYPE_CONTENT_ELEMENT,
+);
+ExtensionUtility::configurePlugin(
+    'Sailingprojects',
+    'ProjectSlider',
+    [ProjectController::class => ['slider']],
+    [],
+    ExtensionUtility::PLUGIN_TYPE_CONTENT_ELEMENT,
+);
+ExtensionUtility::configurePlugin(
+    'Sailingprojects',
+    'ProjectFeatured',
+    [ProjectController::class => ['featured']],
     [],
     ExtensionUtility::PLUGIN_TYPE_CONTENT_ELEMENT,
 );
