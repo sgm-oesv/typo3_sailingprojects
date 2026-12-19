@@ -105,6 +105,9 @@
             <trans-unit id="detail.other_projects" xml:space="preserve">
                 <source>Other projects of the team members</source>
             </trans-unit>
+            <trans-unit id="detail.sponsors" xml:space="preserve">
+                <source>Sponsors</source>
+            </trans-unit>
             <trans-unit id="detail.social" xml:space="preserve">
                 <source>Social media</source>
             </trans-unit>

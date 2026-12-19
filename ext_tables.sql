@@ -17,6 +17,7 @@ CREATE TABLE tx_sailingprojects_domain_model_project (
 	featured tinyint(4) unsigned DEFAULT '0' NOT NULL,
 	logo int(11) unsigned DEFAULT '0' NOT NULL,
 	title_image int(11) unsigned DEFAULT '0' NOT NULL,
+	sponsors int(11) unsigned DEFAULT '0' NOT NULL,
 	video_url text,
 	website text,
 	tracking_url text,
@@ -36,6 +37,7 @@ CREATE TABLE tx_sailingprojects_domain_model_project (
 	KEY slug (slug(191))
 );
 
+# Person (Teammember) – ohne Projektbezug, reiner Personendatensatz
 CREATE TABLE tx_sailingprojects_domain_model_member (
 	uid int(11) NOT NULL auto_increment,
 	pid int(11) DEFAULT '0' NOT NULL,
@@ -44,12 +46,29 @@ CREATE TABLE tx_sailingprojects_domain_model_member (
 	deleted tinyint(4) unsigned DEFAULT '0' NOT NULL,
 	sorting int(11) unsigned DEFAULT '0' NOT NULL,
 
-	project int(11) unsigned DEFAULT '0' NOT NULL,
 	first_name varchar(255) DEFAULT '' NOT NULL,
 	last_name varchar(255) DEFAULT '' NOT NULL,
-	nickname varchar(255) DEFAULT '' NOT NULL,
 	oesv_id varchar(255) DEFAULT '' NOT NULL,
 	world_sailing_id varchar(255) DEFAULT '' NOT NULL,
+
+	PRIMARY KEY (uid),
+	KEY parent (pid),
+	KEY oesv_id (oesv_id(191)),
+	KEY world_sailing_id (world_sailing_id(191))
+);
+
+# Relationsdatensatz: verbindet Projekt + Project Member mit Zusatzdaten
+CREATE TABLE tx_sailingprojects_domain_model_membership (
+	uid int(11) NOT NULL auto_increment,
+	pid int(11) DEFAULT '0' NOT NULL,
+	tstamp int(11) DEFAULT '0' NOT NULL,
+	crdate int(11) DEFAULT '0' NOT NULL,
+	deleted tinyint(4) unsigned DEFAULT '0' NOT NULL,
+	sorting int(11) unsigned DEFAULT '0' NOT NULL,
+
+	project int(11) unsigned DEFAULT '0' NOT NULL,
+	member int(11) unsigned DEFAULT '0' NOT NULL,
+	nickname varchar(255) DEFAULT '' NOT NULL,
 	start_date date DEFAULT NULL,
 	end_date date DEFAULT NULL,
 	tasks text,
@@ -57,8 +76,7 @@ CREATE TABLE tx_sailingprojects_domain_model_member (
 	PRIMARY KEY (uid),
 	KEY parent (pid),
 	KEY project (project),
-	KEY oesv_id (oesv_id(191)),
-	KEY world_sailing_id (world_sailing_id(191))
+	KEY member (member)
 );
 
 CREATE TABLE tx_sailingprojects_domain_model_project_leaders_mm (

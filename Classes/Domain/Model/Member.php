@@ -4,39 +4,21 @@ declare(strict_types=1);
 
 namespace Sgmoesv\Sailingprojects\Domain\Model;
 
-use Doctrine\ORM\Mapping as ORM;
 use TYPO3\CMS\Extbase\DomainObject\AbstractEntity;
 
+/**
+ * Person (Teammember) – reiner Personendatensatz ohne Projektbezug.
+ * Der Projektbezug wird über Membership-Datensätze hergestellt.
+ */
 class Member extends AbstractEntity
 {
-    #[ORM\ManyToOne(targetEntity: Project::class, inversedBy: 'members')]
-    protected ?Project $project = null;
-
     protected string $firstName = '';
 
     protected string $lastName = '';
 
-    protected string $nickname = '';
-
     protected string $oesvId = '';
 
     protected string $worldSailingId = '';
-
-    protected ?\DateTimeImmutable $startDate = null;
-
-    protected ?\DateTimeImmutable $endDate = null;
-
-    protected string $tasks = '';
-
-    public function getProject(): ?Project
-    {
-        return $this->project;
-    }
-
-    public function setProject(?Project $project): void
-    {
-        $this->project = $project;
-    }
 
     public function getFirstName(): string
     {
@@ -63,16 +45,6 @@ class Member extends AbstractEntity
         return trim($this->firstName . ' ' . $this->lastName);
     }
 
-    public function getNickname(): string
-    {
-        return $this->nickname;
-    }
-
-    public function setNickname(string $nickname): void
-    {
-        $this->nickname = $nickname;
-    }
-
     public function getOesvId(): string
     {
         return $this->oesvId;
@@ -91,35 +63,5 @@ class Member extends AbstractEntity
     public function setWorldSailingId(string $worldSailingId): void
     {
         $this->worldSailingId = $worldSailingId;
-    }
-
-    public function getStartDate(): ?\DateTimeImmutable
-    {
-        return $this->startDate;
-    }
-
-    public function setStartDate(?\DateTimeImmutable $startDate): void
-    {
-        $this->startDate = $startDate;
-    }
-
-    public function getEndDate(): ?\DateTimeImmutable
-    {
-        return $this->endDate;
-    }
-
-    public function setEndDate(?\DateTimeImmutable $endDate): void
-    {
-        $this->endDate = $endDate;
-    }
-
-    public function getTasks(): string
-    {
-        return $this->tasks;
-    }
-
-    public function setTasks(string $tasks): void
-    {
-        $this->tasks = $tasks;
     }
 }

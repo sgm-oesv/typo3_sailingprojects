@@ -35,10 +35,15 @@ class Project extends AbstractEntity
     protected string $socialInstagram = '';
     protected string $socialLinkedin = '';
     /**
-     * @var ObjectStorage<Member>
+     * @var ObjectStorage<Membership>
      */
-    #[ORM\OneToMany(targetEntity: Member::class, mappedBy: 'project', cascade: ['persist', 'remove'])]
-    protected ObjectStorage $members;
+    #[ORM\OneToMany(targetEntity: Membership::class, mappedBy: 'project', cascade: ['persist', 'remove'])]
+    protected ObjectStorage $memberships;
+
+    /**
+     * @var ObjectStorage<FileReference>
+     */
+    protected ObjectStorage $sponsors;
 
     /**
      * @var ObjectStorage<Member>
@@ -56,9 +61,10 @@ class Project extends AbstractEntity
 
     public function __construct()
     {
-        $this->members = new ObjectStorage();
+        $this->memberships = new ObjectStorage();
         $this->leaders = new ObjectStorage();
         $this->similarProjects = new ObjectStorage();
+        $this->sponsors = new ObjectStorage();
     }
 
     public function getTitle(): string
@@ -280,22 +286,40 @@ class Project extends AbstractEntity
     }
 
     /**
-     * @return ObjectStorage<Member>
+     * @return ObjectStorage<Membership>
      */
-    public function getMembers(): ObjectStorage
+    public function getMemberships(): ObjectStorage
     {
-        return $this->members;
+        return $this->memberships;
     }
 
-    public function addMember(Member $member): void
+    public function addMembership(Membership $membership): void
     {
-        $member->setProject($this);
-        $this->members->attach($member);
+        $membership->setProject($this);
+        $this->memberships->attach($membership);
     }
 
-    public function removeMember(Member $member): void
+    public function removeMembership(Membership $membership): void
     {
-        $this->members->detach($member);
+        $this->memberships->detach($membership);
+    }
+
+    /**
+     * @return ObjectStorage<FileReference>
+     */
+    public function getSponsors(): ObjectStorage
+    {
+        return $this->sponsors;
+    }
+
+    public function addSponsor(FileReference $sponsor): void
+    {
+        $this->sponsors->attach($sponsor);
+    }
+
+    public function removeSponsor(FileReference $sponsor): void
+    {
+        $this->sponsors->detach($sponsor);
     }
 
     /**

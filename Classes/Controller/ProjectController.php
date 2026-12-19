@@ -38,20 +38,15 @@ final class ProjectController extends ActionController
 
     public function detailAction(Project $project): ResponseInterface
     {
-        $memberIdentifiers = [];
-        foreach ($project->getMembers() as $member) {
-            if ($member->getOesvId() !== '') {
-                $memberIdentifiers[] = $member->getOesvId();
-            }
-            if ($member->getWorldSailingId() !== '') {
-                $memberIdentifiers[] = $member->getWorldSailingId();
-            }
-            if ($member->getFullName() !== '') {
-                $memberIdentifiers[] = $member->getFullName();
+        $memberUids = [];
+        foreach ($project->getMemberships() as $membership) {
+            $member = $membership->getMember();
+            if ($member !== null) {
+                $memberUids[] = $member->getUid();
             }
         }
 
-        $otherProjects = $this->projectRepository->findOtherProjectsOfMembers($memberIdentifiers, $project->getUid());
+        $otherProjects = $this->projectRepository->findOtherProjectsOfMembers($memberUids, $project->getUid());
 
         return $this->htmlResponse(
             $this->view->assignMultiple([

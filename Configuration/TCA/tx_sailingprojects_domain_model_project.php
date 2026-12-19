@@ -24,7 +24,7 @@ return [
                 --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:general,
                     title, slug, short_description, description, start_date, end_date, area, featured,
                 --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:media,
-                    logo, title_image, video_url,
+                    logo, title_image, sponsors, video_url,
                 --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:extended,
                     website, tracking_url, home_base, boat_name, boat_description,
                     social_youtube, social_facebook, social_instagram, social_linkedin,
@@ -137,6 +137,15 @@ return [
                 'minitems' => 0,
             ],
         ],
+        'sponsors' => [
+            'label' => 'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_project.sponsors',
+            'config' => [
+                'type' => 'file',
+                'allowed' => 'common-image-types',
+                'maxitems' => 20,
+                'minitems' => 0,
+            ],
+        ],
         'video_url' => [
             'label' => 'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_project.video_url',
             'config' => [
@@ -239,7 +248,7 @@ return [
             'label' => 'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_project.members',
             'config' => [
                 'type' => 'inline',
-                'foreign_table' => 'tx_sailingprojects_domain_model_member',
+                'foreign_table' => 'tx_sailingprojects_domain_model_membership',
                 'foreign_field' => 'project',
                 'foreign_sortby' => 'sorting',
                 'maxitems' => 9999,

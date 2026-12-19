@@ -13,21 +13,23 @@ Frontend-Ausgaben. Kompatibel mit TYPO3 v13 und v14, ohne Zusatz-Extensions.
 - Projektdauer (Anfangs-/Enddatum)
 - Auswahl Binnen (0) / Hochsee (1)
 - Featured-Flag (für Slider-/Featured-Ausgabe)
-- Projektlogo, Projekttitelfoto (FAL)
+- Projektlogo, Projekttitelfoto, Sponsorenlogos (FAL, Mehrfachauswahl)
 - Projektwebseite, Tracking-URL, Projekt-Video (YouTube-Link)
 - Bootsname, Bootsbeschreibung (RTE)
 - Social-Media-Links: YouTube, Facebook, Instagram, LinkedIn
 - Home-Base (Textfeld)
-- Projektleiter (Mehrfachauswahl aus den Teammember-Datensätzen; Zeitraum/Aufgabe
-  kommen vom jeweiligen Member-Datensatz)
+- Projektleiter (Mehrfachauswahl aus den Teammember-Personendatensätzen)
 - Projektmitglieder (Inline-Datensätze, je Mitglied FE-User + Beginn-/Enddatum)
 - Ähnliche Projekte (Mehrfachauswahl aus bestehenden Projekten)
 
-**Projektmitglied** (`tx_sailingprojects_domain_model_member`): Projekt (Relation, auch
-standalone im Listenmodul anlegbar), Vorname, Nachname, Spitzname im Projekt, OeSV-ID,
-World-Sailing-ID, Beginn, Ende, Aufgabe(n)/Rolle im Projekt. Es werden bewusst keine
-FE-User-Datensätze verknüpft. Die Mitgliedschaft kann sowohl inline am Projekt als auch
-als eigener Datensatz (Projekt + Person + Zeitraum + Aufgaben) gepflegt werden.
+**Project Member** (`tx_sailingprojects_domain_model_member`): reiner Personendatensatz
+ohne Projektbezug — Vorname, Nachname, OeSV-ID, World-Sailing-ID. Es werden bewusst keine
+FE-User-Datensätze verknüpft.
+
+**Membership** (`tx_sailingprojects_domain_model_membership`): Relationsdatensatz, der
+Projekt + Project Member verbindet mit Zusatzdaten: Spitzname im Projekt, Beginndatum,
+Enddatum, Projektaufgabe(n). Wird inline am Projekt gepflegt und kann zusätzlich standalone
+im Listenmodul angelegt werden.
 
 Die Datensätze werden im Backend über das Listenmodul im gewünschten Sysfolder gepflegt.
 

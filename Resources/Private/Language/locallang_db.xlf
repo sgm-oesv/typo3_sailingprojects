@@ -82,7 +82,10 @@
                 <source>Project leader(s) (from team member records, incl. period via the member record)</source>
             </trans-unit>
             <trans-unit id="tx_sailingprojects_domain_model_project.members" xml:space="preserve">
-                <source>Project members (frontend users with start/end date)</source>
+                <source>Project members (relation records: member + period + tasks + nickname)</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_project.sponsors" xml:space="preserve">
+                <source>Sponsor logos</source>
             </trans-unit>
             <trans-unit id="tx_sailingprojects_domain_model_project.similar_projects" xml:space="preserve">
                 <source>Similar projects</source>
@@ -90,20 +93,11 @@
             <trans-unit id="tx_sailingprojects_domain_model_member" xml:space="preserve">
                 <source>Project member</source>
             </trans-unit>
-            <trans-unit id="tx_sailingprojects_domain_model_member.project" xml:space="preserve">
-                <source>Project</source>
-            </trans-unit>
             <trans-unit id="tx_sailingprojects_domain_model_member.first_name" xml:space="preserve">
                 <source>First name</source>
             </trans-unit>
             <trans-unit id="tx_sailingprojects_domain_model_member.last_name" xml:space="preserve">
                 <source>Last name</source>
-            </trans-unit>
-            <trans-unit id="tx_sailingprojects_domain_model_member.nickname" xml:space="preserve">
-                <source>Nickname in the project</source>
-            </trans-unit>
-            <trans-unit id="tx_sailingprojects_domain_model_member.nickname.placeholder" xml:space="preserve">
-                <source>e.g. Skipper, Cookie, ...</source>
             </trans-unit>
             <trans-unit id="tx_sailingprojects_domain_model_member.oesv_id" xml:space="preserve">
                 <source>OeSV-ID</source>
@@ -111,16 +105,31 @@
             <trans-unit id="tx_sailingprojects_domain_model_member.world_sailing_id" xml:space="preserve">
                 <source>World Sailing ID</source>
             </trans-unit>
-            <trans-unit id="tx_sailingprojects_domain_model_member.start_date" xml:space="preserve">
+            <trans-unit id="tx_sailingprojects_domain_model_membership" xml:space="preserve">
+                <source>Project membership (relation project + member)</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_membership.project" xml:space="preserve">
+                <source>Project</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_membership.member" xml:space="preserve">
+                <source>Team member (person)</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_membership.nickname" xml:space="preserve">
+                <source>Nickname in the project</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_membership.nickname.placeholder" xml:space="preserve">
+                <source>e.g. Skipper, Cookie, ...</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_membership.start_date" xml:space="preserve">
                 <source>Member from</source>
             </trans-unit>
-            <trans-unit id="tx_sailingprojects_domain_model_member.end_date" xml:space="preserve">
+            <trans-unit id="tx_sailingprojects_domain_model_membership.end_date" xml:space="preserve">
                 <source>Member until</source>
             </trans-unit>
-            <trans-unit id="tx_sailingprojects_domain_model_member.tasks" xml:space="preserve">
-                <source>Task(s) / role in the project</source>
+            <trans-unit id="tx_sailingprojects_domain_model_membership.tasks" xml:space="preserve">
+                <source>Task(s) in the project</source>
             </trans-unit>
-            <trans-unit id="tx_sailingprojects_domain_model_member.tasks.placeholder" xml:space="preserve">
+            <trans-unit id="tx_sailingprojects_domain_model_membership.tasks.placeholder" xml:space="preserve">
                 <source>e.g. Skipper, Navigator, ...</source>
             </trans-unit>
         </body>
