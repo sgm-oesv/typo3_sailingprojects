@@ -13,7 +13,11 @@ Frontend-Ausgaben. Kompatibel mit TYPO3 v13 und v14, ohne Zusatz-Extensions.
 - Projektdauer (Anfangs-/Enddatum)
 - Auswahl Binnen (0) / Hochsee (1)
 - Featured-Flag (für Slider-/Featured-Ausgabe)
-- Projektlogo, Projekttitelfoto, Sponsorenlogos (FAL, Mehrfachauswahl)
+- Projektlogo, Projekttitelfoto, Seitenheader-Bild, Sponsorenlogos (FAL, Mehrfachauswahl)
+- Max. Personenanzahl on Board, Projekt-Kontaktdaten
+- Regattaergebnisse als Inline-Datensätze: Veranstaltungstitel, Land (3-Letter-Code,
+  Großbuchstaben), Datum von/bis, Platzierung, Teilnehmende, Link zum Ergebnis,
+  Link zur Regatta, Ergebnisupload (Datei), Kurzbericht
 - Projektwebseite, Tracking-URL, Projekt-Video (YouTube-Link)
 - Bootsname, Bootsbeschreibung (RTE)
 - Social-Media-Links: YouTube, Facebook, Instagram, LinkedIn
@@ -27,9 +31,11 @@ ohne Projektbezug — Vorname, Nachname, OeSV-ID, World-Sailing-ID. Es werden be
 FE-User-Datensätze verknüpft.
 
 **Membership** (`tx_sailingprojects_domain_model_membership`): Relationsdatensatz, der
-Projekt + Project Member verbindet mit Zusatzdaten: Spitzname im Projekt, Beginndatum,
-Enddatum, Projektaufgabe(n). Wird inline am Projekt gepflegt und kann zusätzlich standalone
-im Listenmodul angelegt werden.
+Projekt + Project Member verbindet mit Zusatzdaten: Spitzname im Projekt, Portrait-Foto
+(in der Projekt-Relation), Beginndatum, Enddatum, Projektaufgabe(n). Wird inline am Projekt
+gepflegt und kann zusätzlich standalone im Listenmodul angelegt werden.
+
+**Regattaergebnis** (`tx_sailingprojects_domain_model_result`): siehe Projekt oben.
 
 Die Datensätze werden im Backend über das Listenmodul im gewünschten Sysfolder gepflegt.
 
