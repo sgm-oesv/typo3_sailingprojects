@@ -19,17 +19,17 @@ final class ProjectController extends ActionController
 
     public function initializeAction(): void
     {
-        // Storage-PID aus dem FlexForm des Content-Elements (settings.storagePid)
-        $storagePid = (int)($this->settings['storagePid'] ?? 0);
+        // Storage-PID aus dem FlexForm des Content-Elements (settings.storagePage)
+        $storagePid = (int)($this->settings['storagePage'] ?? 0);
         $this->projectRepository->setStoragePid($storagePid > 0 ? $storagePid : null);
     }
 
     /**
-     * Detail-Seiten-PID (settings.detailPid aus dem FlexForm) ans Template reichen.
+     * Detail-Seiten-PID (settings.detailPage aus dem FlexForm) ans Template reichen.
      */
     protected function assignDetailPid(): void
     {
-        $detailPid = (int)($this->settings['detailPid'] ?? 0);
+        $detailPid = (int)($this->settings['detailPage'] ?? 0);
         $this->view->assign('detailPid', $detailPid > 0 ? $detailPid : null);
     }
 

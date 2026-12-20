@@ -8,9 +8,9 @@
                 </TCEforms>
                 <type>array</type>
                 <el>
-                    <settings.storagePid>
+                    <settings.storagePage>
                         <TCEforms>
-                            <label>Storage-Ordner (Seiten-UID mit den Projekt-Datensätzen)</label>
+                            <label>Storage-Ordner (Seite mit den Projekt-Datensätzen)</label>
                             <description>Nur Projekte aus diesem Sysfolder werden ausgegeben. Leer = alle Seiten.</description>
                             <config>
                                 <type>group</type>
@@ -18,13 +18,12 @@
                                 <size>1</size>
                                 <maxitems>1</maxitems>
                                 <minitems>0</minitems>
-                                <default>0</default>
                             </config>
                         </TCEforms>
-                    </settings.storagePid>
-                    <settings.detailPid>
+                    </settings.storagePage>
+                    <settings.detailPage>
                         <TCEforms>
-                            <label>Detail-Seite (Seiten-UID mit dem ProjectDetail-Element)</label>
+                            <label>Detail-Seite (Seite mit dem ProjectDetail-Element)</label>
                             <description>Alle Projekt-Links zeigen auf diese Seite (lesbare URLs /projekt/{slug}). Leer = aktuelle Seite.</description>
                             <config>
                                 <type>group</type>
@@ -32,10 +31,9 @@
                                 <size>1</size>
                                 <maxitems>1</maxitems>
                                 <minitems>0</minitems>
-                                <default>0</default>
                             </config>
                         </TCEforms>
-                    </settings.detailPid>
+                    </settings.detailPage>
                 </el>
             </ROOT>
         </sDEF>
