@@ -26,17 +26,18 @@ final class ProjectController extends ActionController
 
     public function listAction(
         ?string $search = null,
-        ?int $area = null,
+        ?string $area = null,
         string $sort = 'date-desc',
         string $view = 'list',
     ): ResponseInterface {
-        $projects = $this->projectRepository->findFiltered($search, $area, $sort);
+        $areaInt = ($area !== null && $area !== '') ? (int)$area : null;
+        $projects = $this->projectRepository->findFiltered($search, $areaInt, $sort);
 
         return $this->htmlResponse(
             $this->view->assignMultiple([
                 'projects' => $projects,
                 'search' => $search ?? '',
-                'area' => $area,
+                'area' => $area ?? '',
                 'sort' => $sort,
                 'view' => $view === 'grid' ? 'grid' : 'list',
             ])
