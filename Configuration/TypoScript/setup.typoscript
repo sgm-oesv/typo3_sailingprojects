@@ -24,4 +24,30 @@ page {
     }
 }
 
+# News-Liste auf der Projekt-Detailseite, gefiltert auf die Projekt-Kategorien.
+# Wird im Detail-Template per f:cObject gerendert (data.newCategoryUids -> settings.categories).
+# Voraussetzung: EXT:news ist installiert und ein News-Plugin (Pi1) existiert.
+lib.sailingprojectsNews = COA
+lib.sailingprojectsNews {
+    10 = EXTBASEPLUGIN
+    10 {
+        extensionName = News
+        pluginName = Pi1
+        switchableControllerActions {
+            News {
+                1 = list
+            }
+        }
+        settings {
+            # Kategorie-UIDs kommen als kommaseparierte Liste aus dem Detail-Template
+            categories.data = field:newsCategoryUids
+            categoryConjunction = AND
+            limit = 5
+            templateRootPaths {
+                100 = EXT:news/Resources/Private/Templates/
+            }
+        }
+    }
+}
+
 <INCLUDE_TYPOSCRIPT: source="FILE:EXT:sailingprojects/Configuration/TypoScript/Routing.typoscript">

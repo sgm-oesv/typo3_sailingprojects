@@ -198,6 +198,13 @@
             </section>
         </f:if>
 
+        <f:if condition="{newsCategoryUids}">
+            <section class="sp-detail__news">
+                <h2>{f:translate(key: 'detail.news')}</h2>
+                <f:cObject typoscriptObjectPath="lib.sailingprojectsNews" data="{newsCategoryUids: newsCategoryUids}" />
+            </section>
+        </f:if>
+
         <f:if condition="{project.similarProjects}">
             <section class="sp-detail__similar">
                 <h2>{f:translate(key: 'detail.similar_projects')}</h2>

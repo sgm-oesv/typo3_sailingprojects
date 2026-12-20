@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Sgmoesv\Sailingprojects\Domain\Model;
 
 use Doctrine\ORM\Mapping as ORM;
+use TYPO3\CMS\Extbase\Domain\Model\Category;
 use TYPO3\CMS\Extbase\Domain\Model\FileReference;
 use TYPO3\CMS\Extbase\DomainObject\AbstractEntity;
 use TYPO3\CMS\Extbase\Persistence\ObjectStorage;
@@ -64,6 +65,13 @@ class Project extends AbstractEntity
     protected ObjectStorage $leaders;
 
     /**
+     * @var ObjectStorage<Category>
+     */
+    #[ORM\ManyToMany(targetEntity: Category::class)]
+    #[ORM\JoinTable(name: 'tx_sailingprojects_domain_model_project_category_mm')]
+    protected ObjectStorage $categories;
+
+    /**
      * @var ObjectStorage<Project>
      */
     #[ORM\ManyToMany(targetEntity: self::class)]
@@ -77,6 +85,7 @@ class Project extends AbstractEntity
         $this->leaders = new ObjectStorage();
         $this->similarProjects = new ObjectStorage();
         $this->sponsors = new ObjectStorage();
+        $this->categories = new ObjectStorage();
     }
 
     public function getTitle(): string
@@ -381,6 +390,24 @@ class Project extends AbstractEntity
     public function removeSponsor(FileReference $sponsor): void
     {
         $this->sponsors->detach($sponsor);
+    }
+
+    /**
+     * @return ObjectStorage<Category>
+     */
+    public function getCategories(): ObjectStorage
+    {
+        return $this->categories;
+    }
+
+    public function addCategory(Category $category): void
+    {
+        $this->categories->attach($category);
+    }
+
+    public function removeCategory(Category $category): void
+    {
+        $this->categories->detach($category);
     }
 
     /**

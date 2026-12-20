@@ -15,6 +15,9 @@ Frontend-Ausgaben. Kompatibel mit TYPO3 v13 und v14, ohne Zusatz-Extensions.
 - Featured-Flag (für Slider-/Featured-Ausgabe)
 - Projektlogo, Projekttitelfoto, Seitenheader-Bild, Sponsorenlogos (FAL, Mehrfachauswahl)
 - Max. Personenanzahl on Board, Projekt-Kontaktdaten
+- Kategorien (Core sys_category, Mehrfachauswahl) — werden auf der Detailseite an das
+  News-List-Modul (EXT:news, Plugin Pi1) übergeben (`lib.sailingprojectsNews`), sodass
+  passende News unter „News about this project" ausgegeben werden
 - Regattaergebnisse als Inline-Datensätze: Veranstaltungstitel, Land (3-Letter-Code,
   Großbuchstaben), Datum von/bis, Platzierung, Teilnehmende, Link zum Ergebnis,
   Link zur Regatta, Ergebnisupload (Datei), Kurzbericht

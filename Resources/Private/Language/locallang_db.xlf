@@ -99,6 +99,9 @@
             <trans-unit id="tx_sailingprojects_domain_model_project.max_persons" xml:space="preserve">
                 <source>Max. persons on board</source>
             </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_project.categories" xml:space="preserve">
+                <source>Categories (used e.g. for news output on the detail page)</source>
+            </trans-unit>
             <trans-unit id="tx_sailingprojects_domain_model_project.contact" xml:space="preserve">
                 <source>Project contact data</source>
             </trans-unit>

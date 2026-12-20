@@ -35,6 +35,7 @@ CREATE TABLE tx_sailingprojects_domain_model_project (
 	members int(11) unsigned DEFAULT '0' NOT NULL,
 	results int(11) unsigned DEFAULT '0' NOT NULL,
 	similar_projects int(11) unsigned DEFAULT '0' NOT NULL,
+	categories int(11) unsigned DEFAULT '0' NOT NULL,
 
 	PRIMARY KEY (uid),
 	KEY parent (pid),
@@ -108,6 +109,17 @@ CREATE TABLE tx_sailingprojects_domain_model_result (
 	PRIMARY KEY (uid),
 	KEY parent (pid),
 	KEY project (project)
+);
+
+CREATE TABLE tx_sailingprojects_domain_model_project_category_mm (
+	uid_local int(11) unsigned DEFAULT '0' NOT NULL,
+	uid_foreign int(11) unsigned DEFAULT '0' NOT NULL,
+	tablenames varchar(255) DEFAULT '' NOT NULL,
+	fieldname varchar(255) DEFAULT '' NOT NULL,
+	sorting int(11) unsigned DEFAULT '0' NOT NULL,
+
+	KEY uid_local (uid_local),
+	KEY uid_foreign (uid_foreign)
 );
 
 CREATE TABLE tx_sailingprojects_domain_model_project_leaders_mm (

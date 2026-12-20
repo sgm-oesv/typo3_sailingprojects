@@ -48,11 +48,18 @@ final class ProjectController extends ActionController
 
         $otherProjects = $this->projectRepository->findOtherProjectsOfMembers($memberUids, $project->getUid());
 
+        $newsCategoryUids = [];
+        foreach ($project->getCategories() as $category) {
+            $newsCategoryUids[] = $category->getUid();
+        }
+        $newsCategoryUids = implode(',', $newsCategoryUids);
+
         return $this->htmlResponse(
             $this->view->assignMultiple([
                 'project' => $project,
                 'otherProjects' => $otherProjects,
                 'videoEmbedUrl' => self::youtubeEmbedUrl($project->getVideoUrl()),
+                'newsCategoryUids' => $newsCategoryUids,
             ])
         );
     }

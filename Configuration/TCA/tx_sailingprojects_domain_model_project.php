@@ -23,7 +23,7 @@ return [
             'showitem' => '
                 --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:general,
                     title, slug, short_description, description, start_date, end_date, area, featured,
-                    max_persons, contact,
+                    max_persons, contact, categories,
                 --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:media,
                     logo, title_image, header_image, sponsors, video_url,
                 --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:extended,
@@ -138,6 +138,17 @@ return [
                 'range' => [
                     'lower' => 0,
                 ],
+            ],
+        ],
+        'categories' => [
+            'label' => 'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_project.categories',
+            'config' => [
+                'type' => 'category',
+                'relationship' => 'manyToMany',
+                'maxitems' => 20,
+                'minitems' => 0,
+                'MM' => 'tx_sailingprojects_domain_model_project_category_mm',
+                'default' => 0,
             ],
         ],
         'contact' => [
