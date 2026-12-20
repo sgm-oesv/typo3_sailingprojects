@@ -1,9 +1,10 @@
 <tr class="sailingprojects-row">
-    <td>
+    <td class="sailingprojects-row__title">
         <f:link.action action="detail" pageUid="{detailPid}" arguments="{project: project}">{project.title}</f:link.action>
     </td>
     <td>
         <f:if condition="{project.startDate}">
+            <span class="sailingprojects-row__sortdate">{project.startDate -> f:format.date(format: 'Y-m-d')}</span>
             {project.startDate -> f:format.date(format: 'd.m.Y')}
             <f:if condition="{project.endDate}"> – {project.endDate -> f:format.date(format: 'd.m.Y')}</f:if>
         </f:if>
@@ -16,4 +17,9 @@
         </f:for>
     </td>
     <td>{f:translate(key: 'area.{project.area}')}</td>
+    <td class="sailingprojects-row__action">
+        <f:link.action action="detail" pageUid="{detailPid}" arguments="{project: project}" class="sailingprojects-row__arrow" aria-label="{f:translate(key: 'list.row.open', arguments: {0: project.title})}" title="{f:translate(key: 'list.row.open', arguments: {0: project.title})}">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </f:link.action>
+    </td>
 </tr>

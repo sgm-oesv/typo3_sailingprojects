@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="de" datatype="plaintext" original="messages" date="2025-01-01T00:00:00Z" product-name="sailingprojects">
+        <header/>
+        <body>
+            <trans-unit id="list.search" xml:space="preserve">
+                <source>Search</source>
+                <target>Suche</target>
+            </trans-unit>
+            <trans-unit id="list.search.placeholder" xml:space="preserve">
+                <source>Search projects ...</source>
+                <target>Projekte durchsuchen ...</target>
+            </trans-unit>
+            <trans-unit id="list.filter.area" xml:space="preserve">
+                <source>Area</source>
+                <target>Bereich</target>
+            </trans-unit>
+            <trans-unit id="list.filter.area.all" xml:space="preserve">
+                <source>All</source>
+                <target>Alle</target>
+            </trans-unit>
+            <trans-unit id="list.view.list" xml:space="preserve">
+                <source>List view</source>
+                <target>Listenansicht</target>
+            </trans-unit>
+            <trans-unit id="list.view.grid" xml:space="preserve">
+                <source>Tile view</source>
+                <target>Kachelansicht</target>
+            </trans-unit>
+            <trans-unit id="list.column.title" xml:space="preserve">
+                <source>Title</source>
+                <target>Titel</target>
+            </trans-unit>
+            <trans-unit id="list.column.period" xml:space="preserve">
+                <source>Period</source>
+                <target>Zeitraum</target>
+            </trans-unit>
+            <trans-unit id="list.column.members" xml:space="preserve">
+                <source>Members</source>
+                <target>Mitglieder</target>
+            </trans-unit>
+            <trans-unit id="list.column.area" xml:space="preserve">
+                <source>Area</source>
+                <target>Bereich</target>
+            </trans-unit>
+            <trans-unit id="list.empty" xml:space="preserve">
+                <source>No projects found.</source>
+                <target>Keine Projekte gefunden.</target>
+            </trans-unit>
+            <trans-unit id="list.noresult" xml:space="preserve">
+                <source>No projects match your search.</source>
+                <target>Keine Projekte entsprechen der Suche.</target>
+            </trans-unit>
+            <trans-unit id="list.card.cta" xml:space="preserve">
+                <source>Get to know the project</source>
+                <target>Projekt kennenlernen</target>
+            </trans-unit>
+            <trans-unit id="list.row.open" xml:space="preserve">
+                <source>Open project "%s"</source>
+                <target>Projekt „%s“ öffnen</target>
+            </trans-unit>
+            <trans-unit id="area.0" xml:space="preserve">
+                <source>Inland</source>
+                <target>Binnen</target>
+            </trans-unit>
+            <trans-unit id="area.1" xml:space="preserve">
+                <source>Bigboat-Offshore</source>
+                <target>Bigboat-Offshore</target>
+            </trans-unit>
+            <trans-unit id="area.2" xml:space="preserve">
+                <source>Bigboat-Inshore</source>
+                <target>Bigboat-Inshore</target>
+            </trans-unit>
+            <trans-unit id="area.3" xml:space="preserve">
+                <source>Shared-Boat-Projects</source>
+                <target>Shared-Boat-Projekte</target>
+            </trans-unit>
+            <trans-unit id="detail.period" xml:space="preserve">
+                <source>Period</source>
+                <target>Zeitraum</target>
+            </trans-unit>
+            <trans-unit id="detail.website" xml:space="preserve">
+                <source>Website</source>
+                <target>Website</target>
+            </trans-unit>
+            <trans-unit id="detail.video" xml:space="preserve">
+                <source>Video</source>
+                <target>Video</target>
+            </trans-unit>
+            <trans-unit id="detail.boat" xml:space="preserve">
+                <source>Boat</source>
+                <target>Boot</target>
+            </trans-unit>
+            <trans-unit id="detail.home_base" xml:space="preserve">
+                <source>Home base</source>
+                <target>Heimathafen</target>
+            </trans-unit>
+            <trans-unit id="detail.tracking" xml:space="preserve">
+                <source>Live tracking</source>
+                <target>Live-Tracking</target>
+            </trans-unit>
+            <trans-unit id="detail.project_leaders" xml:space="preserve">
+                <source>Project leader(s)</source>
+                <target>Projektleitung</target>
+            </trans-unit>
+            <trans-unit id="detail.members" xml:space="preserve">
+                <source>Team members</source>
+                <target>Teammitglieder</target>
+            </trans-unit>
+            <trans-unit id="detail.member.period" xml:space="preserve">
+                <source>from %s until %s</source>
+                <target>von %s bis %s</target>
+            </trans-unit>
+            <trans-unit id="detail.member.period.open" xml:space="preserve">
+                <source>from %s</source>
+                <target>seit %s</target>
+            </trans-unit>
+            <trans-unit id="detail.member.tasks" xml:space="preserve">
+                <source>Tasks</source>
+                <target>Aufgaben</target>
+            </trans-unit>
+            <trans-unit id="detail.member.oesv_id" xml:space="preserve">
+                <source>OeSV-ID</source>
+                <target>OeSV-ID</target>
+            </trans-unit>
+            <trans-unit id="detail.member.world_sailing_id" xml:space="preserve">
+                <source>World Sailing ID</source>
+                <target>World-Sailing-ID</target>
+            </trans-unit>
+            <trans-unit id="detail.news" xml:space="preserve">
+                <source>News about this project</source>
+                <target>News zu diesem Projekt</target>
+            </trans-unit>
+            <trans-unit id="detail.similar_projects" xml:space="preserve">
+                <source>Similar projects</source>
+                <target>Ähnliche Projekte</target>
+            </trans-unit>
+            <trans-unit id="detail.other_projects" xml:space="preserve">
+                <source>Other projects of the team members</source>
+                <target>Weitere Projekte der Teammitglieder</target>
+            </trans-unit>
+            <trans-unit id="detail.sponsors" xml:space="preserve">
+                <source>Sponsors</source>
+                <target>Sponsoren</target>
+            </trans-unit>
+            <trans-unit id="detail.contact" xml:space="preserve">
+                <source>Contact</source>
+                <target>Kontakt</target>
+            </trans-unit>
+            <trans-unit id="detail.max_persons" xml:space="preserve">
+                <source>Max. persons on board</source>
+                <target>Max. Personen an Bord</target>
+            </trans-unit>
+            <trans-unit id="detail.results" xml:space="preserve">
+                <source>Regatta results</source>
+                <target>Regatta-Ergebnisse</target>
+            </trans-unit>
+            <trans-unit id="detail.result.event" xml:space="preserve">
+                <source>Event</source>
+                <target>Veranstaltung</target>
+            </trans-unit>
+            <trans-unit id="detail.result.country" xml:space="preserve">
+                <source>Country</source>
+                <target>Land</target>
+            </trans-unit>
+            <trans-unit id="detail.result.period" xml:space="preserve">
+                <source>Period</source>
+                <target>Zeitraum</target>
+            </trans-unit>
+            <trans-unit id="detail.result.placing" xml:space="preserve">
+                <source>Placing</source>
+                <target>Platzierung</target>
+            </trans-unit>
+            <trans-unit id="detail.result.links" xml:space="preserve">
+                <source>Links</source>
+                <target>Links</target>
+            </trans-unit>
+            <trans-unit id="detail.result.regatta" xml:space="preserve">
+                <source>Regatta</source>
+                <target>Regatta</target>
+            </trans-unit>
+            <trans-unit id="detail.result.result" xml:space="preserve">
+                <source>Result</source>
+                <target>Ergebnis</target>
+            </trans-unit>
+            <trans-unit id="detail.result.file" xml:space="preserve">
+                <source>Result file</source>
+                <target>Ergebnis-Datei</target>
+            </trans-unit>
+            <trans-unit id="detail.social" xml:space="preserve">
+                <source>Social media</source>
+                <target>Social Media</target>
+            </trans-unit>
+            <trans-unit id="slider.prev" xml:space="preserve">
+                <source>Previous</source>
+                <target>Zurück</target>
+            </trans-unit>
+            <trans-unit id="slider.next" xml:space="preserve">
+                <source>Next</source>
+                <target>Weiter</target>
+            </trans-unit>
+            <trans-unit id="featured.more" xml:space="preserve">
+                <source>More about this project</source>
+                <target>Mehr zu diesem Projekt</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

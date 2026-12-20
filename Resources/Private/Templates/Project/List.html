@@ -1,14 +1,13 @@
 <f:layout name="Default" />
 
 <f:section name="Main">
-    <h1>{f:translate(key: 'list.headline')}</h1>
+    <%-- Titel kommt aus dem Content-Element (Header), nicht aus dem Plugin --%>
+    <form method="get" action="{f:uri.action(action: 'list')}" class="sailingprojects-filter" data-sailingprojects-filter role="search">
+        <input type="search" name="tx_sailingprojects_project[search]" value="{search}" placeholder="{f:translate(key: 'list.search.placeholder')}" aria-label="{f:translate(key: 'list.search')}" data-sailingprojects-search />
 
-    <form method="get" action="{f:uri.action(action: 'list')}" class="sailingprojects-filter">
-        <input type="search" name="tx_sailingprojects_project[search]" value="{search}" placeholder="{f:translate(key: 'list.search.placeholder')}" />
-
-        <label>
+        <label class="sailingprojects-filter__area">
             {f:translate(key: 'list.filter.area')}
-            <select name="tx_sailingprojects_project[area]">
+            <select name="tx_sailingprojects_project[area]" data-sailingprojects-area>
                 <option value="" {f:if(condition: '{area} == \'\'', then: 'selected')}>{f:translate(key: 'list.filter.area.all')}</option>
                 <option value="0" {f:if(condition: '{area} == \'0\'', then: 'selected')}>{f:translate(key: 'area.0')}</option>
                 <option value="1" {f:if(condition: '{area} == \'1\'', then: 'selected')}>{f:translate(key: 'area.1')}</option>
@@ -17,44 +16,36 @@
             </select>
         </label>
 
-        <label>
-            {f:translate(key: 'list.sort')}
-            <select name="tx_sailingprojects_project[sort]">
-                <option value="date-desc" {f:if(condition: '{sort} == \'date-desc\'', then: 'selected')}>{f:translate(key: 'list.sort.date-desc')}</option>
-                <option value="date-asc" {f:if(condition: '{sort} == \'date-asc\'', then: 'selected')}>{f:translate(key: 'list.sort.date-asc')}</option>
-                <option value="title-asc" {f:if(condition: '{sort} == \'title-asc\'', then: 'selected')}>{f:translate(key: 'list.sort.title-asc')}</option>
-                <option value="title-desc" {f:if(condition: '{sort} == \'title-desc\'', then: 'selected')}>{f:translate(key: 'list.sort.title-desc')}</option>
-            </select>
-        </label>
-
         <input type="hidden" name="tx_sailingprojects_project[view]" value="{view}" />
-        <button type="submit">{f:translate(key: 'list.search')}</button>
+        <%-- Submit-Button als Fallback ohne JavaScript; mit JS wird live gefiltert --%>
+        <button type="submit" class="sailingprojects-filter__submit">{f:translate(key: 'list.search')}</button>
     </form>
 
     <p class="sailingprojects-viewtoggle">
-        <f:link.action action="list" arguments="{search: search, area: area, sort: sort, view: 'list'}" class="{f:if(condition: '{view} == \'list\'', then: 'sailingprojects-viewtoggle__active')}">{f:translate(key: 'list.view.list')}</f:link.action>
+        <f:link.action action="list" arguments="{search: search, area: area, view: 'list'}" class="{f:if(condition: '{view} == \'list\'', then: 'sailingprojects-viewtoggle__active')}">{f:translate(key: 'list.view.list')}</f:link.action>
         |
-        <f:link.action action="list" arguments="{search: search, area: area, sort: sort, view: 'grid'}" class="{f:if(condition: '{view} == \'grid\'', then: 'sailingprojects-viewtoggle__active')}">{f:translate(key: 'list.view.grid')}</f:link.action>
+        <f:link.action action="list" arguments="{search: search, area: area, view: 'grid'}" class="{f:if(condition: '{view} == \'grid\'', then: 'sailingprojects-viewtoggle__active')}">{f:translate(key: 'list.view.grid')}</f:link.action>
     </p>
 
     <f:if condition="{projects}">
         <f:then>
             <f:if condition="{view} == 'grid'">
                 <f:then>
-                    <div class="sailingprojects-grid">
+                    <div class="sailingprojects-grid" data-sailingprojects-grid>
                         <f:for each="{projects}" as="project">
                             <f:render partial="Project/Card" arguments="{project: project}" />
                         </f:for>
                     </div>
                 </f:then>
                 <f:else>
-                    <table class="sailingprojects-table">
+                    <table class="sailingprojects-table" data-sailingprojects-table>
                         <thead>
                             <tr>
-                                <th>{f:translate(key: 'list.column.title')}</th>
-                                <th>{f:translate(key: 'list.column.period')}</th>
-                                <th>{f:translate(key: 'list.column.members')}</th>
-                                <th>{f:translate(key: 'list.column.area')}</th>
+                                <th scope="col" data-sort-col="0">{f:translate(key: 'list.column.title')}</th>
+                                <th scope="col" data-sort-col="1">{f:translate(key: 'list.column.period')}</th>
+                                <th scope="col" data-sort-col="2">{f:translate(key: 'list.column.members')}</th>
+                                <th scope="col" data-sort-col="3">{f:translate(key: 'list.column.area')}</th>
+                                <th scope="col" class="sailingprojects-table__action-head"></th>
                             </tr>
                         </thead>
                         <tbody>
@@ -65,6 +56,7 @@
                     </table>
                 </f:else>
             </f:if>
+            <p class="sailingprojects-noresult" hidden>{f:translate(key: 'list.noresult')}</p>
         </f:then>
         <f:else>
             <p>{f:translate(key: 'list.empty')}</p>

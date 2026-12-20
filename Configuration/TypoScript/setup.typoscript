@@ -21,6 +21,7 @@ page {
     }
     includeJSFooter {
         sailingprojects = {$plugin.tx_sailingprojects.settings.jsFile}
+        sailingprojectsList = {$plugin.tx_sailingprojects.settings.jsListFile}
     }
 }
 

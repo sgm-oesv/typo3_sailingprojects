@@ -1,18 +1,16 @@
 <article class="sailingprojects-card">
-    <f:link.action action="detail" pageUid="{detailPid}" arguments="{project: project}" class="sailingprojects-card__link">
+    <div class="sailingprojects-card__media">
         <f:if condition="{project.titleImage}">
-            <f:image image="{project.titleImage}" alt="{project.title}" width="400c" class="sailingprojects-card__image" />
+            <f:image image="{project.titleImage}" alt="{project.title}" width="600c" class="sailingprojects-card__image sailingprojects-card__image--title" />
         </f:if>
-        <h2 class="sailingprojects-card__title">{project.title}</h2>
-    </f:link.action>
-    <p class="sailingprojects-card__period">
-        <f:if condition="{project.startDate}">
-            {project.startDate -> f:format.date(format: 'd.m.Y')}
-            <f:if condition="{project.endDate}"> – {project.endDate -> f:format.date(format: 'd.m.Y')}</f:if>
+        <f:if condition="{project.logo}">
+            <%-- Logo liegt klein in der Ecke; bei MouseOver über der Kachel wechselt es auf volle Fläche --%>
+            <f:image image="{project.logo}" alt="" width="160c" class="sailingprojects-card__image {f:if(condition: '{project.titleImage}', then: 'sailingprojects-card__image--logo', else: 'sailingprojects-card__image--title')}" />
         </f:if>
-    </p>
-    <p class="sailingprojects-card__area">{f:translate(key: 'area.{project.area}')}</p>
+    </div>
+    <h2 class="sailingprojects-card__title">{project.title}</h2>
     <f:if condition="{project.shortDescription}">
         <p class="sailingprojects-card__teaser">{project.shortDescription}</p>
     </f:if>
+    <f:link.action action="detail" pageUid="{detailPid}" arguments="{project: project}" class="sailingprojects-card__cta">{f:translate(key: 'list.card.cta')}</f:link.action>
 </article>

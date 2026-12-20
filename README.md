@@ -84,7 +84,7 @@ Inhaltselemente im Wizard unter dem eigenen Tab **„Sailing Projects"** (via `E
 
 | Inhaltselement (CType) | Plugin / Action | Zweck |
 |---|---|---|
-| Sailingprojects – Project (`sailingprojects_project`) | `Project::list` | Liste aller Projekte mit Suche, Bereichsfilter, Sortierung und umschaltbarer Listen-/Kachelansicht |
+| Sailingprojects – Project (`sailingprojects_project`) | `Project::list` | Liste aller Projekte mit JS-Live-Suche (ohne Seitenaufruf), Bereichsfilter und umschaltbarer Tabellen-/Kachelansicht |
 | Sailingprojects – ProjectDetail (`sailingprojects_projectdetail`) | `Project::detail` | Detailseite eines Projekts inkl. „Ähnliche Projekte" und „Andere Projekte der Teammitglieder" |
 | Sailingprojects – ProjectSlider (`sailingprojects_projectslider`) | `Project::slider` | Slider mit gefeatureten Projekten (Fallback: neueste Projekte), Pfeil-Navigation, verlinkt auf Detail |
 | Sailingprojects – ProjectFeatured (`sailingprojects_projectfeatured`) | `Project::featured` | Ein gefeaturetes Projekt mit mehr Infos und Verlinkung auf die Detailseite |
@@ -103,5 +103,27 @@ Falls das Routing ohne Site-Set eingerichtet werden soll, Datei
 ## Styling
 
 Bewusst schlicht: Für `h1`, `h2`, `p`, `a` etc. werden keine Stile mitgeliefert.
-Nur layoutspezifische Klassen (`.sp-grid`, `.sp-slider`, `.sp-table`, …) sind in
-`Resources/Public/Css/SailingProjects.css` definiert und über Konstanten anpassbar.
+Nur layoutspezifische Klassen (`.sailingprojects-grid`, `.sailingprojects-slider`,
+`.sailingprojects-table`, …) sind in `Resources/Public/Css/SailingProjects.css`
+definiert und über Konstanten anpassbar.
+
+## Listenansicht (Frontend)
+
+- Der Titel kommt **nicht** aus dem Plugin, sondern aus dem Header des Content-Elements.
+- **Tabellenansicht:** schlichte Tabelle; die Suche filtert per JavaScript live
+  (ohne Seitenaufruf, `Resources/Public/JavaScript/List.js`). Sortierung optional per
+  Klick auf die Tabellenheader. Jede Zeile hat einen Pfeil-Button zur Detailseite.
+- **Kachelansicht:** Titelbild füllt die Kachel, Projektlogo liegt klein in der Ecke;
+  bei MouseOver wechselt die Kachel auf das Logo. Darunter Titel, Kurzbeschreibung und
+  ein Button „Projekt kennenlernen“ (deutsche Übersetzung in `locallang.de.xlf`).
+- Die Suche funktioniert in beiden Ansichten.
+
+## Demo-Daten und Demo-Bilder
+
+- `Resources/Private/Sql/demo-seed.sql`: 15 Projekte (PID 9), 15 Personen (PID 10),
+  Mitgliedschaften, Ergebnisse, FAL-Referenzen auf `sys_file` UID 1–10. Import z. B.:
+  `mysql -u USER -p DB < typo3conf/ext/sailingprojects/Resources/Private/Sql/demo-seed.sql`
+- `Resources/Private/DemoImages/`: Dummy-Bilder (Personen m/w hochformat, Projektlogo,
+  Titelbild 2000 px, Header-Bild 980 px, 12 Sponsorenlogos hoch-/querformat). Zum
+  Hochladen nach `fileadmin/` (z. B. `fileadmin/demo/`); neue `sys_file`-UIDs beginnen
+  nach der höchsten vorhandenen UID (bei dir: ab 11).

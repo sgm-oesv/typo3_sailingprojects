@@ -3,9 +3,6 @@
     <file source-language="en" datatype="plaintext" original="messages" date="2025-01-01T00:00:00Z" product-name="sailingprojects">
         <header/>
         <body>
-            <trans-unit id="list.headline" xml:space="preserve">
-                <source>Projects</source>
-            </trans-unit>
             <trans-unit id="list.search" xml:space="preserve">
                 <source>Search</source>
             </trans-unit>
@@ -17,21 +14,6 @@
             </trans-unit>
             <trans-unit id="list.filter.area.all" xml:space="preserve">
                 <source>All</source>
-            </trans-unit>
-            <trans-unit id="list.sort" xml:space="preserve">
-                <source>Sort by</source>
-            </trans-unit>
-            <trans-unit id="list.sort.date-desc" xml:space="preserve">
-                <source>Start date (newest first)</source>
-            </trans-unit>
-            <trans-unit id="list.sort.date-asc" xml:space="preserve">
-                <source>Start date (oldest first)</source>
-            </trans-unit>
-            <trans-unit id="list.sort.title-asc" xml:space="preserve">
-                <source>Title (A-Z)</source>
-            </trans-unit>
-            <trans-unit id="list.sort.title-desc" xml:space="preserve">
-                <source>Title (Z-A)</source>
             </trans-unit>
             <trans-unit id="list.view.list" xml:space="preserve">
                 <source>List view</source>
@@ -53,6 +35,15 @@
             </trans-unit>
             <trans-unit id="list.empty" xml:space="preserve">
                 <source>No projects found.</source>
+            </trans-unit>
+            <trans-unit id="list.noresult" xml:space="preserve">
+                <source>No projects match your search.</source>
+            </trans-unit>
+            <trans-unit id="list.card.cta" xml:space="preserve">
+                <source>Get to know the project</source>
+            </trans-unit>
+            <trans-unit id="list.row.open" xml:space="preserve">
+                <source>Open project "%s"</source>
             </trans-unit>
             <trans-unit id="area.0" xml:space="preserve">
                 <source>Inland</source>

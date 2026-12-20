@@ -5,6 +5,8 @@ return [
         'title' => 'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_member',
         'label' => 'last_name',
         'label_alt' => 'first_name',
+        // Titel überall als "Nachname, Vorname" anzeigen (List-/Records-Modul, Select-Felder)
+        'label_userFunc' => \Sgmoesv\Sailingprojects\Backend\RecordTitle::class . '->member',
         'tstamp' => 'tstamp',
         'crdate' => 'crdate',
         'delete' => 'deleted',

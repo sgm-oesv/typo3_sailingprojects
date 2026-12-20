@@ -4,7 +4,8 @@ return [
     'ctrl' => [
         'title' => 'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_membership',
         'label' => 'member',
-        'label_alt' => 'nickname, project, start_date, end_date',
+        // Titel als "Nachname, Vorname (Spitzename) – Projekt" anzeigen
+        'label_userFunc' => \Sgmoesv\Sailingprojects\Backend\RecordTitle::class . '->membership',
         'tstamp' => 'tstamp',
         'crdate' => 'crdate',
         'delete' => 'deleted',
