@@ -107,6 +107,14 @@ return [
                         'label' => 'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_project.area.1',
                         'value' => 1,
                     ],
+                    [
+                        'label' => 'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_project.area.2',
+                        'value' => 2,
+                    ],
+                    [
+                        'label' => 'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_project.area.3',
+                        'value' => 3,
+                    ],
                 ],
                 'default' => 0,
                 'required' => true,
@@ -136,9 +144,8 @@ return [
             'label' => 'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_project.contact',
             'config' => [
                 'type' => 'text',
-                'cols' => 40,
-                'rows' => 5,
-                'eval' => 'trim',
+                'enableRichtext' => true,
+                'richtextConfiguration' => 'default',
             ],
         ],
         'logo' => [
@@ -235,7 +242,7 @@ return [
                 'type' => 'input',
                 'eval' => 'trim',
                 'max' => 2048,
-            ],
+                'placeholder' => 'https://...',            ],
         ],
         'social_facebook' => [
             'label' => 'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_project.social_facebook',
@@ -243,7 +250,7 @@ return [
                 'type' => 'input',
                 'eval' => 'trim',
                 'max' => 2048,
-            ],
+                'placeholder' => 'https://...',            ],
         ],
         'social_instagram' => [
             'label' => 'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_project.social_instagram',
@@ -251,7 +258,7 @@ return [
                 'type' => 'input',
                 'eval' => 'trim',
                 'max' => 2048,
-            ],
+                'placeholder' => 'https://...',            ],
         ],
         'social_linkedin' => [
             'label' => 'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_project.social_linkedin',
@@ -259,7 +266,7 @@ return [
                 'type' => 'input',
                 'eval' => 'trim',
                 'max' => 2048,
-            ],
+                'placeholder' => 'https://...',            ],
         ],
         'leaders' => [
             'label' => 'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_project.leaders',

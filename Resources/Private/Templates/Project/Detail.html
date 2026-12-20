@@ -40,7 +40,7 @@
             </f:if>
             <f:if condition="{project.contact}">
                 <dt>{f:translate(key: 'detail.contact')}</dt>
-                <dd>{project.contact -> f:format.nl2br()}</dd>
+                <dd>{project.contact -> f:format.html()}</dd>
             </f:if>
             <f:if condition="{project.homeBase}">
                 <dt>{f:translate(key: 'detail.home_base')}</dt>

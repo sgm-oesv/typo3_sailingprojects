@@ -4,7 +4,7 @@ return [
     'ctrl' => [
         'title' => 'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_member',
         'label' => 'last_name',
-        'label_alt' => 'first_name, oesv_id, world_sailing_id',
+        'label_alt' => 'first_name',
         'tstamp' => 'tstamp',
         'crdate' => 'crdate',
         'delete' => 'deleted',

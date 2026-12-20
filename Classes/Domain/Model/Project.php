@@ -12,7 +12,9 @@ use TYPO3\CMS\Extbase\Persistence\ObjectStorage;
 class Project extends AbstractEntity
 {
     public const AREA_INLAND = 0;
-    public const AREA_OFFSHORE = 1;
+    public const AREA_BIGBOAT_OFFSHORE = 1;
+    public const AREA_BIGBOAT_INSHORE = 2;
+    public const AREA_SHARED_BOAT = 3;
 
     protected string $title = '';
     protected string $slug = '';

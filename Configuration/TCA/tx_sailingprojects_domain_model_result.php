@@ -103,7 +103,7 @@ return [
             'label' => 'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_result.result_file',
             'config' => [
                 'type' => 'file',
-                'allowed' => 'common-media-types,common-image-types',
+                'allowed' => 'pdf,jpg,jpeg,png',
                 'maxitems' => 1,
                 'minitems' => 0,
             ],

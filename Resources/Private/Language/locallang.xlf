@@ -58,7 +58,13 @@
                 <source>Inland</source>
             </trans-unit>
             <trans-unit id="area.1" xml:space="preserve">
-                <source>Offshore</source>
+                <source>Bigboat-Offshore</source>
+            </trans-unit>
+            <trans-unit id="area.2" xml:space="preserve">
+                <source>Bigboat-Inshore</source>
+            </trans-unit>
+            <trans-unit id="area.3" xml:space="preserve">
+                <source>Shared-Boat-Projects</source>
             </trans-unit>
             <trans-unit id="detail.period" xml:space="preserve">
                 <source>Period</source>

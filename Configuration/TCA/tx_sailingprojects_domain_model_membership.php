@@ -4,7 +4,7 @@ return [
     'ctrl' => [
         'title' => 'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_membership',
         'label' => 'member',
-        'label_alt' => 'project, start_date, end_date',
+        'label_alt' => 'nickname, project, start_date, end_date',
         'tstamp' => 'tstamp',
         'crdate' => 'crdate',
         'delete' => 'deleted',
