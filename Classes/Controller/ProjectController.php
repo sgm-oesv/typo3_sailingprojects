@@ -43,15 +43,14 @@ final class ProjectController extends ActionController
         $areaInt = ($area !== null && $area !== '') ? (int)$area : null;
         $projects = $this->projectRepository->findFiltered($search, $areaInt, $sort);
 
-        return $this->htmlResponse(
-            $this->view->assignMultiple([
+        $this->view->assignMultiple([
                 'projects' => $projects,
                 'search' => $search ?? '',
                 'area' => $area ?? '',
                 'sort' => $sort,
                 'view' => $view === 'grid' ? 'grid' : 'list',
-            ])
-        );
+            ]);
+        return $this->htmlResponse();
     }
 
     public function detailAction(Project $project): ResponseInterface
@@ -73,14 +72,13 @@ final class ProjectController extends ActionController
         }
         $newsCategoryUids = implode(',', $newsCategoryUids);
 
-        return $this->htmlResponse(
-            $this->view->assignMultiple([
+        $this->view->assignMultiple([
                 'project' => $project,
                 'otherProjects' => $otherProjects,
                 'videoEmbedUrl' => self::youtubeEmbedUrl($project->getVideoUrl()),
                 'newsCategoryUids' => $newsCategoryUids,
-            ])
-        );
+            ]);
+        return $this->htmlResponse();
     }
 
     public function sliderAction(): ResponseInterface
@@ -91,9 +89,8 @@ final class ProjectController extends ActionController
             $projects = $this->projectRepository->findFiltered(null, null, 'date-desc');
         }
 
-        return $this->htmlResponse(
-            $this->view->assign('projects', $projects)
-        );
+        $this->view->assign('projects', $projects);
+        return $this->htmlResponse();
     }
 
     public function featuredAction(?Project $project = null): ResponseInterface
@@ -104,12 +101,11 @@ final class ProjectController extends ActionController
             $project = count($featured) > 0 ? $featured->getFirst() : null;
         }
 
-        return $this->htmlResponse(
-            $this->view->assignMultiple([
+        $this->view->assignMultiple([
                 'project' => $project,
                 'videoEmbedUrl' => $project !== null ? self::youtubeEmbedUrl($project->getVideoUrl()) : null,
-            ])
-        );
+            ]);
+        return $this->htmlResponse();
     }
 
     private static function youtubeEmbedUrl(string $url): ?string
