@@ -66,6 +66,8 @@ hochladen. Ab TYPO3 v14.2 werden Titel, Version und Constraints aus der `compose
  gelesen (`extra.typo3/cms.version`, `extra.typo3/cms.Package.providesPackages` sind gesetzt).
 
 1. Extension installieren und aktivieren.
+2. Pro Content-Element im Tab „Plugin-Einstellungen" (FlexForm) die **Storage-PID**
+   (UID des Sysfolders mit den Projekt-Datensätzen) eintragen — 0 = alle Seiten.
 2. Im Site-Set der gewünschten Website das Set **„Sailing Projects"**
    (`sgm-oesv/sailingprojects`) auswählen. Dadurch werden TypoScript und Routing geladen.
    *Alternativ ohne Site-Set:* `Configuration/TypoScript/constants.typoscript` und

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<T3DataStructure>
+    <sheets>
+        <sDEF>
+            <ROOT>
+                <TCEforms>
+                    <sheetTitle>LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:flexform.sheet.settings</sheetTitle>
+                </TCEforms>
+                <type>array</type>
+                <el>
+                    <settings.storagePid>
+                        <TCEforms>
+                            <label>LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:flexform.storagePid</label>
+                            <description>LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:flexform.storagePid.description</description>
+                            <config>
+                                <type>input</type>
+                                <inputType>number</inputType>
+                                <eval>int</eval>
+                                <default>0</default>
+                                <size>10</size>
+                                <range>
+                                    <lower>0</lower>
+                                </range>
+                            </config>
+                        </TCEforms>
+                    </settings.storagePid>
+                </el>
+            </ROOT>
+        </sDEF>
+    </sheets>
+</T3DataStructure>

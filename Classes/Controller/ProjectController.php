@@ -17,6 +17,13 @@ final class ProjectController extends ActionController
         private readonly ProjectRepository $projectRepository,
     ) {}
 
+    public function initializeAction(): void
+    {
+        // Storage-PID aus dem FlexForm des Content-Elements (settings.storagePid)
+        $storagePid = (int)($this->settings['storagePid'] ?? 0);
+        $this->projectRepository->setStoragePid($storagePid > 0 ? $storagePid : null);
+    }
+
     public function listAction(
         ?string $search = null,
         ?int $area = null,

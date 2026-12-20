@@ -219,6 +219,15 @@
             <trans-unit id="wizard.projectfeatured.description" xml:space="preserve">
                 <source>Single featured project with more info and link to the detail page</source>
             </trans-unit>
+            <trans-unit id="flexform.sheet.settings" xml:space="preserve">
+                <source>Settings</source>
+            </trans-unit>
+            <trans-unit id="flexform.storagePid" xml:space="preserve">
+                <source>Storage folder (page UID with the project records)</source>
+            </trans-unit>
+            <trans-unit id="flexform.storagePid.description" xml:space="preserve">
+                <source>If set, only projects from this sysfolder are shown. 0 = all pages.</source>
+            </trans-unit>
         </body>
     </file>
 </xliff>

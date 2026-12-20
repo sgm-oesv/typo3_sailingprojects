@@ -14,10 +14,26 @@ use TYPO3\CMS\Extbase\Persistence\Repository;
 
 class ProjectRepository extends Repository
 {
+    /**
+     * Storage-PID aus dem Content-Element (FlexForm). null = alle Seiten.
+     */
+    protected ?int $storagePid = null;
+
+    public function setStoragePid(?int $storagePid): void
+    {
+        $this->storagePid = $storagePid;
+    }
+
     public function createQuery(): QueryInterface
     {
         $query = parent::createQuery();
-        $query->getQuerySettings()->setRespectStoragePage(false);
+        if ($this->storagePid !== null && $this->storagePid > 0) {
+            $query->getQuerySettings()
+                ->setRespectStoragePage(true)
+                ->setStoragePageIds([$this->storagePid]);
+        } else {
+            $query->getQuerySettings()->setRespectStoragePage(false);
+        }
         return $query;
     }
 
