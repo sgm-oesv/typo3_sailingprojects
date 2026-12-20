@@ -73,7 +73,7 @@ hochladen. Ab TYPO3 v14.2 werden Titel, Version und Constraints aus der `compose
 
 ## Frontend-Plugins
 
-Inhaltselemente (im Wizard unter „Plugins", je eines pro Ansicht — nach der Installation Caches leeren!):
+Inhaltselemente im Wizard unter dem eigenen Tab **„Sailing Projects"** (Page-TSconfig `Configuration/page.tsconfig`, wird ab v12 automatisch inkludiert; nach der Installation Caches leeren!):
 
 | Inhaltselement (CType) | Plugin / Action | Zweck |
 |---|---|---|

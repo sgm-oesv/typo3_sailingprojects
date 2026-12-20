@@ -189,6 +189,33 @@
             <trans-unit id="tx_sailingprojects_domain_model_result.report" xml:space="preserve">
                 <source>Short report</source>
             </trans-unit>
+            <trans-unit id="wizard.tab.sailingprojects" xml:space="preserve">
+                <source>Sailing Projects</source>
+            </trans-unit>
+            <trans-unit id="wizard.project.title" xml:space="preserve">
+                <source>Project list</source>
+            </trans-unit>
+            <trans-unit id="wizard.project.description" xml:space="preserve">
+                <source>Searchable/sortable list of all projects with list/tile view</source>
+            </trans-unit>
+            <trans-unit id="wizard.projectdetail.title" xml:space="preserve">
+                <source>Project detail</source>
+            </trans-unit>
+            <trans-unit id="wizard.projectdetail.description" xml:space="preserve">
+                <source>Detail page of a project (readable URL /projekt/{slug})</source>
+            </trans-unit>
+            <trans-unit id="wizard.projectslider.title" xml:space="preserve">
+                <source>Project slider</source>
+            </trans-unit>
+            <trans-unit id="wizard.projectslider.description" xml:space="preserve">
+                <source>Slider with featured projects, links to the detail page</source>
+            </trans-unit>
+            <trans-unit id="wizard.projectfeatured.title" xml:space="preserve">
+                <source>Featured project</source>
+            </trans-unit>
+            <trans-unit id="wizard.projectfeatured.description" xml:space="preserve">
+                <source>Single featured project with more info and link to the detail page</source>
+            </trans-unit>
         </body>
     </file>
 </xliff>
