@@ -2,28 +2,28 @@
 
 <f:section name="Main">
     <f:if condition="{projects}">
-        <div class="sp-slider" data-slider>
-            <div class="sp-slider__track" data-slider-track>
+        <div class="sailingprojects-slider" data-slider>
+            <div class="sailingprojects-slider__track" data-slider-track>
                 <f:for each="{projects}" as="project">
-                    <div class="sp-slider__slide" data-slider-slide>
-                        <f:link.action action="detail" pageUid="{detailPid}" arguments="{project: project}" class="sp-slider__link">
+                    <div class="sailingprojects-slider__slide" data-slider-slide>
+                        <f:link.action action="detail" pageUid="{detailPid}" arguments="{project: project}" class="sailingprojects-slider__link">
                             <f:if condition="{project.titleImage}">
-                                <f:image image="{project.titleImage}" alt="{project.title}" width="600c" class="sp-slider__image" />
+                                <f:image image="{project.titleImage}" alt="{project.title}" width="600c" class="sailingprojects-slider__image" />
                             </f:if>
-                            <h2 class="sp-slider__title">{project.title}</h2>
+                            <h2 class="sailingprojects-slider__title">{project.title}</h2>
                         </f:link.action>
-                        <p class="sp-slider__period">
+                        <p class="sailingprojects-slider__period">
                             <f:if condition="{project.startDate}">
                                 {project.startDate -> f:format.date(format: 'd.m.Y')}
                                 <f:if condition="{project.endDate}"> – {project.endDate -> f:format.date(format: 'd.m.Y')}</f:if>
                             </f:if>
                         </p>
-                        <p class="sp-slider__area">{f:translate(key: 'area.{project.area}')}</p>
+                        <p class="sailingprojects-slider__area">{f:translate(key: 'area.{project.area}')}</p>
                     </div>
                 </f:for>
             </div>
-            <button type="button" class="sp-slider__nav sp-slider__nav--prev" data-slider-prev aria-label="{f:translate(key: 'slider.prev')}">&#8592;</button>
-            <button type="button" class="sp-slider__nav sp-slider__nav--next" data-slider-next aria-label="{f:translate(key: 'slider.next')}">&#8594;</button>
+            <button type="button" class="sailingprojects-slider__nav sailingprojects-slider__nav--prev" data-slider-prev aria-label="{f:translate(key: 'slider.prev')}">&#8592;</button>
+            <button type="button" class="sailingprojects-slider__nav sailingprojects-slider__nav--next" data-slider-next aria-label="{f:translate(key: 'slider.next')}">&#8594;</button>
         </div>
     </f:if>
 </f:section>

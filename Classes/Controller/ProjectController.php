@@ -6,6 +6,8 @@ namespace Sgmoesv\Sailingprojects\Controller;
 
 use Psr\Http\Message\ResponseInterface;
 use Sgmoesv\Sailingprojects\Domain\Model\Project;
+use TYPO3\CMS\Core\Service\FlexFormService;
+use TYPO3\CMS\Core\Utility\GeneralUtility;
 use Sgmoesv\Sailingprojects\Domain\Repository\ProjectRepository;
 use TYPO3\CMS\Extbase\Attribute\AsController;
 use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
@@ -19,9 +21,28 @@ final class ProjectController extends ActionController
 
     public function initializeAction(): void
     {
-        // Storage-PID aus dem FlexForm des Content-Elements (settings.storagePage)
+        // Storage-PID aus TypoScript-Settings oder FlexForm des Content-Elements
         $storagePid = (int)($this->settings['storagePage'] ?? 0);
+        if ($storagePid <= 0) {
+            $storagePid = (int)($this->getFlexformSetting('storagePage') ?? 0);
+        }
         $this->projectRepository->setStoragePid($storagePid > 0 ? $storagePid : null);
+    }
+
+    /**
+     * Wert aus dem pi_flexform des aktuellen Content-Elements lesen
+     * (settings.<key>), falls er nicht ueber die TypoScript-Settings gemerged wurde.
+     */
+    protected function getFlexformSetting(string $key): ?string
+    {
+        $contentObject = $this->request->getAttribute('currentContentObject');
+        $flexformXml = (string)($contentObject?->data['pi_flexform'] ?? '');
+        if ($flexformXml === '') {
+            return null;
+        }
+        $data = GeneralUtility::makeInstance(FlexFormService::class)->convertFlexFormContentToArray($flexformXml);
+        $value = $data['settings'][$key] ?? null;
+        return $value === null ? null : (string)$value;
     }
 
     /**
@@ -29,7 +50,11 @@ final class ProjectController extends ActionController
      */
     protected function assignDetailPid(): void
     {
+        // Detail-Seiten-PID aus TypoScript-Settings oder FlexForm des Content-Elements
         $detailPid = (int)($this->settings['detailPage'] ?? 0);
+        if ($detailPid <= 0) {
+            $detailPid = (int)($this->getFlexformSetting('detailPage') ?? 0);
+        }
         $this->view->assign('detailPid', $detailPid > 0 ? $detailPid : null);
     }
 

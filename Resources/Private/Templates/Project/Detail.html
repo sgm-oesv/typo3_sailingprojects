@@ -1,30 +1,30 @@
 <f:layout name="Default" />
 
 <f:section name="Main">
-    <article class="sp-detail">
+    <article class="sailingprojects-detail">
         <f:if condition="{project.headerImage}">
-            <f:image image="{project.headerImage}" alt="{project.title}" width="1920c" class="sp-detail__header" />
+            <f:image image="{project.headerImage}" alt="{project.title}" width="1920c" class="sailingprojects-detail__header" />
         </f:if>
 
         <f:if condition="{project.logo}">
-            <f:image image="{project.logo}" alt="{project.title}" width="200c" class="sp-detail__logo" />
+            <f:image image="{project.logo}" alt="{project.title}" width="200c" class="sailingprojects-detail__logo" />
         </f:if>
 
         <h1>{project.title}</h1>
 
         <f:if condition="{project.titleImage}">
-            <f:image image="{project.titleImage}" alt="{project.title}" width="1200c" class="sp-detail__image" />
+            <f:image image="{project.titleImage}" alt="{project.title}" width="1200c" class="sailingprojects-detail__image" />
         </f:if>
 
         <f:if condition="{project.shortDescription}">
-            <p class="sp-detail__short">{project.shortDescription}</p>
+            <p class="sailingprojects-detail__short">{project.shortDescription}</p>
         </f:if>
 
         <f:if condition="{project.description}">
-            <div class="sp-detail__description">{project.description -> f:format.html()}</div>
+            <div class="sailingprojects-detail__description">{project.description -> f:format.html()}</div>
         </f:if>
 
-        <dl class="sp-detail__facts">
+        <dl class="sailingprojects-detail__facts">
             <f:if condition="{project.startDate}">
                 <dt>{f:translate(key: 'detail.period')}</dt>
                 <dd>
@@ -65,7 +65,7 @@
         </dl>
 
         <f:if condition="{project.boatName}">
-            <section class="sp-detail__boat">
+            <section class="sailingprojects-detail__boat">
                 <h2>{f:translate(key: 'detail.boat')}: {project.boatName}</h2>
                 <f:if condition="{project.boatDescription}">
                     <div>{project.boatDescription -> f:format.html()}</div>
@@ -74,23 +74,23 @@
         </f:if>
 
         <f:if condition="{videoEmbedUrl}">
-            <section class="sp-detail__video">
+            <section class="sailingprojects-detail__video">
                 <h2>{f:translate(key: 'detail.video')}</h2>
-                <div class="sp-video">
+                <div class="sailingprojects-video">
                     <iframe src="{videoEmbedUrl}" title="{project.title}" allowfullscreen loading="lazy"></iframe>
                 </div>
             </section>
         </f:if>
 
         <f:if condition="{project.memberships}">
-            <section class="sp-detail__members">
+            <section class="sailingprojects-detail__members">
                 <h2>{f:translate(key: 'detail.members')}</h2>
                 <ul>
                     <f:for each="{project.memberships}" as="membership">
                         <f:if condition="{membership.member}">
                             <li>
                                 <f:if condition="{membership.portrait}">
-                                    <f:image image="{membership.portrait}" alt="{membership.member.fullName}" width="100c" class="sp-detail__portrait" />
+                                    <f:image image="{membership.portrait}" alt="{membership.member.fullName}" width="100c" class="sailingprojects-detail__portrait" />
                                 </f:if>
                                 {membership.member.fullName}
                                 <f:if condition="{membership.nickname}">
@@ -123,9 +123,9 @@
         </f:if>
 
         <f:if condition="{project.results}">
-            <section class="sp-detail__results">
+            <section class="sailingprojects-detail__results">
                 <h2>{f:translate(key: 'detail.results')}</h2>
-                <table class="sp-table">
+                <table class="sailingprojects-table">
                     <thead>
                         <tr>
                             <th>{f:translate(key: 'detail.result.event')}</th>
@@ -174,11 +174,11 @@
         </f:if>
 
         <f:if condition="{project.sponsors}">
-            <section class="sp-detail__sponsors">
+            <section class="sailingprojects-detail__sponsors">
                 <h2>{f:translate(key: 'detail.sponsors')}</h2>
-                <ul class="sp-sponsors">
+                <ul class="sailingprojects-sponsors">
                     <f:for each="{project.sponsors}" as="sponsor">
-                        <li><f:image image="{sponsor}" alt="" width="200c" class="sp-sponsors__logo" /></li>
+                        <li><f:image image="{sponsor}" alt="" width="200c" class="sailingprojects-sponsors__logo" /></li>
                     </f:for>
                 </ul>
             </section>
@@ -186,7 +186,7 @@
 
         <f:variable name="socialLinks" value="{0: {label: 'YouTube', url: project.socialYoutube}, 1: {label: 'Facebook', url: project.socialFacebook}, 2: {label: 'Instagram', url: project.socialInstagram}, 3: {label: 'LinkedIn', url: project.socialLinkedin}}" />
         <f:if condition="{project.socialYoutube} || {project.socialFacebook} || {project.socialInstagram} || {project.socialLinkedin}">
-            <section class="sp-detail__social">
+            <section class="sailingprojects-detail__social">
                 <h2>{f:translate(key: 'detail.social')}</h2>
                 <ul>
                     <f:for each="{socialLinks}" as="link">
@@ -199,14 +199,14 @@
         </f:if>
 
         <f:if condition="{newsCategoryUids}">
-            <section class="sp-detail__news">
+            <section class="sailingprojects-detail__news">
                 <h2>{f:translate(key: 'detail.news')}</h2>
                 <f:cObject typoscriptObjectPath="lib.sailingprojectsNews" data="{newsCategoryUids: newsCategoryUids}" />
             </section>
         </f:if>
 
         <f:if condition="{project.similarProjects}">
-            <section class="sp-detail__similar">
+            <section class="sailingprojects-detail__similar">
                 <h2>{f:translate(key: 'detail.similar_projects')}</h2>
                 <ul>
                     <f:for each="{project.similarProjects}" as="similar">
@@ -217,7 +217,7 @@
         </f:if>
 
         <f:if condition="{otherProjects}">
-            <section class="sp-detail__other">
+            <section class="sailingprojects-detail__other">
                 <h2>{f:translate(key: 'detail.other_projects')}</h2>
                 <ul>
                     <f:for each="{otherProjects}" as="other">

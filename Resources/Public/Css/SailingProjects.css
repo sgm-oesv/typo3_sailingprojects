@@ -1,6 +1,6 @@
 /* Nur layoutspezifische Anpassungen – H1, H2, p, a etc. werden bewusst nicht gestylt. */
 
-.sp-filter {
+.sailingprojects-filter {
     display: flex;
     flex-wrap: wrap;
     gap: 1rem;
@@ -8,77 +8,77 @@
     margin-bottom: 1rem;
 }
 
-.sp-filter label {
+.sailingprojects-filter label {
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
 }
 
-.sp-viewtoggle {
+.sailingprojects-viewtoggle {
     margin-bottom: 1rem;
 }
 
-.sp-viewtoggle__active {
+.sailingprojects-viewtoggle__active {
     font-weight: bold;
     text-decoration: none;
 }
 
-.sp-table {
+.sailingprojects-table {
     border-collapse: collapse;
     width: 100%;
 }
 
-.sp-table th,
-.sp-table td {
+.sailingprojects-table th,
+.sailingprojects-table td {
     text-align: left;
     padding: 0.5rem 0.75rem;
     border-bottom: 1px solid #ddd;
     vertical-align: top;
 }
 
-.sp-grid {
+.sailingprojects-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
     gap: 1.5rem;
 }
 
-.sp-card__link {
+.sailingprojects-card__link {
     text-decoration: none;
     color: inherit;
 }
 
-.sp-card__image {
+.sailingprojects-card__image {
     width: 100%;
     height: auto;
     display: block;
     margin-bottom: 0.5rem;
 }
 
-.sp-detail__logo {
+.sailingprojects-detail__logo {
     max-width: 200px;
     height: auto;
 }
 
-.sp-detail__image {
+.sailingprojects-detail__image {
     max-width: 100%;
     height: auto;
 }
 
-.sp-detail__facts dt {
+.sailingprojects-detail__facts dt {
     font-weight: bold;
 }
 
-.sp-detail__facts dd {
+.sailingprojects-detail__facts dd {
     margin: 0 0 0.5rem 0;
 }
 
-.sp-video {
+.sailingprojects-video {
     position: relative;
     max-width: 800px;
     aspect-ratio: 16 / 9;
 }
 
-.sp-video iframe {
+.sailingprojects-video iframe {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -86,34 +86,34 @@
     border: 0;
 }
 
-.sp-slider {
+.sailingprojects-slider {
     position: relative;
     overflow: hidden;
 }
 
-.sp-slider__track {
+.sailingprojects-slider__track {
     display: flex;
     transition: transform 0.4s ease;
 }
 
-.sp-slider__slide {
+.sailingprojects-slider__slide {
     flex: 0 0 100%;
     padding: 0 2.5rem;
     box-sizing: border-box;
 }
 
-.sp-slider__link {
+.sailingprojects-slider__link {
     text-decoration: none;
     color: inherit;
 }
 
-.sp-slider__image {
+.sailingprojects-slider__image {
     width: 100%;
     height: auto;
     display: block;
 }
 
-.sp-slider__nav {
+.sailingprojects-slider__nav {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
@@ -126,20 +126,20 @@
     line-height: 1;
 }
 
-.sp-slider__nav--prev {
+.sailingprojects-slider__nav--prev {
     left: 0;
 }
 
-.sp-slider__nav--next {
+.sailingprojects-slider__nav--next {
     right: 0;
 }
 
-.sp-featured__image {
+.sailingprojects-featured__image {
     max-width: 100%;
     height: auto;
 }
 
-.sp-sponsors {
+.sailingprojects-sponsors {
     display: flex;
     flex-wrap: wrap;
     gap: 1.5rem;
@@ -149,20 +149,20 @@
     margin: 0;
 }
 
-.sp-sponsors__logo {
+.sailingprojects-sponsors__logo {
     max-width: 200px;
     width: auto;
     height: auto;
 }
 
-.sp-detail__header {
+.sailingprojects-detail__header {
     max-width: 100%;
     height: auto;
     display: block;
     margin-bottom: 1rem;
 }
 
-.sp-detail__portrait {
+.sailingprojects-detail__portrait {
     max-width: 100px;
     width: auto;
     height: auto;

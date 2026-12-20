@@ -1,18 +1,18 @@
-<article class="sp-card">
-    <f:link.action action="detail" pageUid="{detailPid}" arguments="{project: project}" class="sp-card__link">
+<article class="sailingprojects-card">
+    <f:link.action action="detail" pageUid="{detailPid}" arguments="{project: project}" class="sailingprojects-card__link">
         <f:if condition="{project.titleImage}">
-            <f:image image="{project.titleImage}" alt="{project.title}" width="400c" class="sp-card__image" />
+            <f:image image="{project.titleImage}" alt="{project.title}" width="400c" class="sailingprojects-card__image" />
         </f:if>
-        <h2 class="sp-card__title">{project.title}</h2>
+        <h2 class="sailingprojects-card__title">{project.title}</h2>
     </f:link.action>
-    <p class="sp-card__period">
+    <p class="sailingprojects-card__period">
         <f:if condition="{project.startDate}">
             {project.startDate -> f:format.date(format: 'd.m.Y')}
             <f:if condition="{project.endDate}"> – {project.endDate -> f:format.date(format: 'd.m.Y')}</f:if>
         </f:if>
     </p>
-    <p class="sp-card__area">{f:translate(key: 'area.{project.area}')}</p>
+    <p class="sailingprojects-card__area">{f:translate(key: 'area.{project.area}')}</p>
     <f:if condition="{project.shortDescription}">
-        <p class="sp-card__teaser">{project.shortDescription}</p>
+        <p class="sailingprojects-card__teaser">{project.shortDescription}</p>
     </f:if>
 </article>

@@ -3,7 +3,7 @@
 <f:section name="Main">
     <h1>{f:translate(key: 'list.headline')}</h1>
 
-    <form method="get" action="{f:uri.action(action: 'list')}" class="sp-filter">
+    <form method="get" action="{f:uri.action(action: 'list')}" class="sailingprojects-filter">
         <input type="search" name="tx_sailingprojects_project[search]" value="{search}" placeholder="{f:translate(key: 'list.search.placeholder')}" />
 
         <label>
@@ -31,24 +31,24 @@
         <button type="submit">{f:translate(key: 'list.search')}</button>
     </form>
 
-    <p class="sp-viewtoggle">
-        <f:link.action action="list" arguments="{search: search, area: area, sort: sort, view: 'list'}" class="{f:if(condition: '{view} == \'list\'', then: 'sp-viewtoggle__active')}">{f:translate(key: 'list.view.list')}</f:link.action>
+    <p class="sailingprojects-viewtoggle">
+        <f:link.action action="list" arguments="{search: search, area: area, sort: sort, view: 'list'}" class="{f:if(condition: '{view} == \'list\'', then: 'sailingprojects-viewtoggle__active')}">{f:translate(key: 'list.view.list')}</f:link.action>
         |
-        <f:link.action action="list" arguments="{search: search, area: area, sort: sort, view: 'grid'}" class="{f:if(condition: '{view} == \'grid\'', then: 'sp-viewtoggle__active')}">{f:translate(key: 'list.view.grid')}</f:link.action>
+        <f:link.action action="list" arguments="{search: search, area: area, sort: sort, view: 'grid'}" class="{f:if(condition: '{view} == \'grid\'', then: 'sailingprojects-viewtoggle__active')}">{f:translate(key: 'list.view.grid')}</f:link.action>
     </p>
 
     <f:if condition="{projects}">
         <f:then>
             <f:if condition="{view} == 'grid'">
                 <f:then>
-                    <div class="sp-grid">
+                    <div class="sailingprojects-grid">
                         <f:for each="{projects}" as="project">
                             <f:render partial="Project/Card" arguments="{project: project}" />
                         </f:for>
                     </div>
                 </f:then>
                 <f:else>
-                    <table class="sp-table">
+                    <table class="sailingprojects-table">
                         <thead>
                             <tr>
                                 <th>{f:translate(key: 'list.column.title')}</th>
