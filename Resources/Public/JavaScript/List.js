@@ -1,6 +1,6 @@
 /**
- * Frontend-Liste: clientseitige Suche (ohne Seitenaufruf) in Tabellen- und
- * Kachelansicht sowie optionale Sortierung über die Tabellenheader.
+ * Frontend-Liste: clientseitige Suche und Bereichsfilter (ohne Seitenaufruf)
+ * in Tabellen- und Kachelansicht sowie optionale Sortierung über die Tabellenheader.
  */
 document.addEventListener('DOMContentLoaded', function () {
     var form = document.querySelector('[data-sailingprojects-filter]');
@@ -10,12 +10,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
     var searchInput = form.querySelector('[data-sailingprojects-search]');
     var areaSelect = form.querySelector('[data-sailingprojects-area]');
-    if (areaSelect) {
-        // Bereich-Filter bleibt serverseitig (lädt die Seite neu)
-        areaSelect.addEventListener('change', function () {
-            form.submit();
-        });
-    }
+
+    // Enter / Submit darf die Seite nicht neu laden – es wird nur live gefiltert
+    form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        applyFilter();
+    });
 
     var table = document.querySelector('[data-sailingprojects-table]');
     var grid = document.querySelector('[data-sailingprojects-grid]');
@@ -30,9 +30,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function applyFilter() {
         var q = searchInput ? searchInput.value.trim().toLowerCase() : '';
+        var area = areaSelect ? areaSelect.value : '';
         var visible = 0;
         items.forEach(function (el) {
-            var match = q === '' || el.textContent.toLowerCase().indexOf(q) !== -1;
+            var textMatch = q === '' || el.textContent.toLowerCase().indexOf(q) !== -1;
+            var areaMatch = area === '' || el.getAttribute('data-area') === area;
+            var match = textMatch && areaMatch;
             el.style.display = match ? '' : 'none';
             if (match) {
                 visible++;
@@ -46,6 +49,10 @@ document.addEventListener('DOMContentLoaded', function () {
     if (searchInput) {
         searchInput.addEventListener('input', applyFilter);
     }
+    if (areaSelect) {
+        areaSelect.addEventListener('change', applyFilter);
+    }
+    applyFilter();
 
     // Optionale Sortierung über die Tabellenheader
     if (table) {

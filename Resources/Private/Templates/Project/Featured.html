@@ -1,39 +1,10 @@
 <f:layout name="Default" />
 
 <f:section name="Main">
+    <f:comment>Featured wird immer als Kachel (Tile view) ausgegeben – ohne Suche/Umschaltung</f:comment>
     <f:if condition="{project}">
-        <article class="sailingprojects-featured">
-            <f:if condition="{project.titleImage}">
-                <f:link.action action="detail" pageUid="{detailPid}" arguments="{project: project}">
-                    <f:image image="{project.titleImage}" alt="{project.title}" width="800c" class="sailingprojects-featured__image" />
-                </f:link.action>
-            </f:if>
-            <h2 class="sailingprojects-featured__title">{project.title}</h2>
-            <f:if condition="{project.shortDescription}">
-                <p class="sailingprojects-featured__teaser">{project.shortDescription}</p>
-            </f:if>
-            <p class="sailingprojects-featured__period">
-                <f:if condition="{project.startDate}">
-                    {project.startDate -> f:format.date(format: 'd.m.Y')}
-                    <f:if condition="{project.endDate}"> – {project.endDate -> f:format.date(format: 'd.m.Y')}</f:if>
-                </f:if>
-                — {f:translate(key: 'area.{project.area}')}
-            </p>
-            <f:if condition="{project.memberships}">
-                <p class="sailingprojects-featured__members">
-                    {f:translate(key: 'detail.members')}:
-                    <f:for each="{project.memberships}" as="membership" iteration="memberIterator">
-                        <f:if condition="{membership.member}">
-                            {membership.member.fullName}<f:if condition="{memberIterator.isLast} == 0">, </f:if>
-                        </f:if>
-                    </f:for>
-                </p>
-            </f:if>
-            <p>
-                <f:link.action action="detail" pageUid="{detailPid}" arguments="{project: project}" class="sailingprojects-featured__more">
-                    {f:translate(key: 'featured.more')}
-                </f:link.action>
-            </p>
-        </article>
+        <div class="sailingprojects-featured">
+            <f:render partial="Project/Card" arguments="{project: project}" />
+        </div>
     </f:if>
 </f:section>

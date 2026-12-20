@@ -1,16 +1,11 @@
-<article class="sailingprojects-card">
-    <div class="sailingprojects-card__media">
-        <f:if condition="{project.titleImage}">
-            <f:image image="{project.titleImage}" alt="{project.title}" width="600c" class="sailingprojects-card__image sailingprojects-card__image--title" />
+<f:comment>Wird als Kachel (Listen-Kachelansicht, Featured) und querformatig (Slider, layout='horizontal') verwendet.</f:comment>
+<article class="sailingprojects-card {f:if(condition: '{layout} == \'horizontal\'', then: 'sailingprojects-card--horizontal')}" data-area="{project.area}">
+    <f:render partial="Project/CardMedia" arguments="{project: project}" />
+    <div class="sailingprojects-card__body">
+        <h2 class="sailingprojects-card__title">{project.title}</h2>
+        <f:if condition="{project.shortDescription}">
+            <p class="sailingprojects-card__teaser">{project.shortDescription}</p>
         </f:if>
-        <f:if condition="{project.logo}">
-            <%-- Logo liegt klein in der Ecke; bei MouseOver über der Kachel wechselt es auf volle Fläche --%>
-            <f:image image="{project.logo}" alt="" width="160c" class="sailingprojects-card__image {f:if(condition: '{project.titleImage}', then: 'sailingprojects-card__image--logo', else: 'sailingprojects-card__image--title')}" />
-        </f:if>
+        <f:link.action action="detail" pageUid="{detailPid}" arguments="{project: project}" class="sailingprojects-card__cta">{f:translate(key: 'list.card.cta')}</f:link.action>
     </div>
-    <h2 class="sailingprojects-card__title">{project.title}</h2>
-    <f:if condition="{project.shortDescription}">
-        <p class="sailingprojects-card__teaser">{project.shortDescription}</p>
-    </f:if>
-    <f:link.action action="detail" pageUid="{detailPid}" arguments="{project: project}" class="sailingprojects-card__cta">{f:translate(key: 'list.card.cta')}</f:link.action>
 </article>

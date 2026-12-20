@@ -1,13 +1,13 @@
 <f:layout name="Default" />
 
 <f:section name="Main">
-    <%-- Titel kommt aus dem Content-Element (Header), nicht aus dem Plugin --%>
+    <f:comment>Titel kommt aus dem Content-Element (Header), nicht aus dem Plugin</f:comment>
     <form method="get" action="{f:uri.action(action: 'list')}" class="sailingprojects-filter" data-sailingprojects-filter role="search">
-        <input type="search" name="tx_sailingprojects_project[search]" value="{search}" placeholder="{f:translate(key: 'list.search.placeholder')}" aria-label="{f:translate(key: 'list.search')}" data-sailingprojects-search />
+        <input type="search" name="tx_sailingprojects_project[search]" value="{search}" placeholder="{f:translate(key: 'list.search.placeholder')}" aria-label="{f:translate(key: 'list.search')}" data-sailingprojects-search class="sailingprojects-filter__input" />
 
         <label class="sailingprojects-filter__area">
             {f:translate(key: 'list.filter.area')}
-            <select name="tx_sailingprojects_project[area]" data-sailingprojects-area>
+            <select name="tx_sailingprojects_project[area]" data-sailingprojects-area class="sailingprojects-filter__input">
                 <option value="" {f:if(condition: '{area} == \'\'', then: 'selected')}>{f:translate(key: 'list.filter.area.all')}</option>
                 <option value="0" {f:if(condition: '{area} == \'0\'', then: 'selected')}>{f:translate(key: 'area.0')}</option>
                 <option value="1" {f:if(condition: '{area} == \'1\'', then: 'selected')}>{f:translate(key: 'area.1')}</option>
@@ -17,7 +17,7 @@
         </label>
 
         <input type="hidden" name="tx_sailingprojects_project[view]" value="{view}" />
-        <%-- Submit-Button als Fallback ohne JavaScript; mit JS wird live gefiltert --%>
+        <f:comment>Submit nur als Fallback ohne JavaScript; mit JS wird live gefiltert, Enter lädt nicht neu</f:comment>
         <button type="submit" class="sailingprojects-filter__submit">{f:translate(key: 'list.search')}</button>
     </form>
 

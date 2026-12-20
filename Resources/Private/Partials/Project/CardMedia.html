@@ -1,0 +1,23 @@
+<f:comment>Bildbereich der Kachel: Titelbild füllt die Fläche, Logo liegt klein in der Ecke; bei MouseOver wechselt die Kachel auf das Logo. Ohne Bilder: dezenter Platzhalter.</f:comment>
+<div class="sailingprojects-card__media">
+    <f:if condition="{project.titleImage}">
+        <f:then>
+            <f:image image="{project.titleImage}" alt="{project.title}" width="600c" class="sailingprojects-card__image sailingprojects-card__image--title" />
+            <f:if condition="{project.logo}">
+                <f:image image="{project.logo}" alt="" width="160c" class="sailingprojects-card__image sailingprojects-card__image--logo" />
+            </f:if>
+        </f:then>
+        <f:else>
+            <f:if condition="{project.logo}">
+                <f:then>
+                    <f:image image="{project.logo}" alt="{project.title}" width="600c" class="sailingprojects-card__image sailingprojects-card__image--title" />
+                </f:then>
+                <f:else>
+                    <div class="sailingprojects-card__media-placeholder">
+                        <span>{f:translate(key: 'area.{project.area}')}</span>
+                    </div>
+                </f:else>
+            </f:if>
+        </f:else>
+    </f:if>
+</div>

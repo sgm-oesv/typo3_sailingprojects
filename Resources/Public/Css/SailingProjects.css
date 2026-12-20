@@ -6,6 +6,10 @@
     gap: 1rem;
     align-items: end;
     margin-bottom: 1rem;
+    padding: 0.75rem 1rem;
+    background: #f5f7fa;
+    border: 1px solid #e3e8ee;
+    border-radius: 8px;
 }
 
 .sailingprojects-filter label {
@@ -14,13 +18,33 @@
     gap: 0.25rem;
 }
 
+.sailingprojects-filter__input {
+    padding: 0.4rem 0.6rem;
+    border: 1px solid #c8cfd8;
+    border-radius: 4px;
+    background: #fff;
+    font: inherit;
+}
+
 .sailingprojects-viewtoggle {
+    display: flex;
+    gap: 0.5rem;
     margin-bottom: 1rem;
 }
 
-.sailingprojects-viewtoggle__active {
-    font-weight: bold;
+.sailingprojects-viewtoggle a {
+    display: inline-block;
+    padding: 0.35rem 0.9rem;
+    border: 1px solid #c8cfd8;
+    border-radius: 999px;
     text-decoration: none;
+    color: inherit;
+}
+
+.sailingprojects-viewtoggle__active {
+    background: #0b2f5c;
+    border-color: #0b2f5c;
+    color: #fff;
 }
 
 .sailingprojects-filter__submit {
@@ -101,6 +125,18 @@
 .sailingprojects-card {
     display: flex;
     flex-direction: column;
+    height: 100%;
+    box-sizing: border-box;
+    border: 1px solid #e3e8ee;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fff;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.sailingprojects-card:hover {
+    box-shadow: 0 4px 16px rgba(11, 47, 92, 0.12);
+    transform: translateY(-2px);
 }
 
 /* Bildbereich der Kachel: Titelbild füllt die Fläche, Logo liegt klein in der Ecke */
@@ -163,14 +199,57 @@
     margin: 0 0 0.75rem;
 }
 
+.sailingprojects-card__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 0.75rem 1rem 1rem;
+}
+
 .sailingprojects-card__cta {
     align-self: flex-start;
     display: inline-block;
     padding: 0.4rem 0.9rem;
-    border: 1px solid currentColor;
+    border: 1px solid #0b2f5c;
     border-radius: 4px;
+    background: #0b2f5c;
+    color: #fff;
     text-decoration: none;
     margin-top: auto;
+}
+
+.sailingprojects-card__cta:hover {
+    background: #123f7a;
+}
+
+/* Platzhalter, wenn weder Titelbild noch Logo hinterlegt ist */
+.sailingprojects-card__media-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e8edf3;
+    color: #0b2f5c;
+}
+
+/* Querformatige Kachel (Slider): Bild links, Infos rechts, ca. 200px hoch */
+.sailingprojects-card--horizontal {
+    flex-direction: row;
+    gap: 1rem;
+    height: 200px;
+}
+
+.sailingprojects-card--horizontal .sailingprojects-card__media {
+    flex: 0 0 300px;
+    aspect-ratio: auto;
+    height: 200px;
+    margin-bottom: 0;
+}
+
+.sailingprojects-card--horizontal .sailingprojects-card__body {
+    overflow: hidden;
+    padding: 0.5rem 1rem 0.5rem 0;
 }
 
 .sailingprojects-detail__logo {
@@ -217,32 +296,30 @@
 
 .sailingprojects-slider__slide {
     flex: 0 0 100%;
-    padding: 0 2.5rem;
+    padding: 0 3rem;
     box-sizing: border-box;
-}
-
-.sailingprojects-slider__link {
-    text-decoration: none;
-    color: inherit;
-}
-
-.sailingprojects-slider__image {
-    width: 100%;
-    height: auto;
-    display: block;
 }
 
 .sailingprojects-slider__nav {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    border: 1px solid #ccc;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #c8cfd8;
+    border-radius: 50%;
     background: #fff;
     width: 2.25rem;
     height: 2.25rem;
     cursor: pointer;
-    font-size: 1rem;
-    line-height: 1;
+    color: #0b2f5c;
+}
+
+.sailingprojects-slider__nav:hover {
+    background: #0b2f5c;
+    border-color: #0b2f5c;
+    color: #fff;
 }
 
 .sailingprojects-slider__nav--prev {
@@ -253,9 +330,9 @@
     right: 0;
 }
 
-.sailingprojects-featured__image {
-    max-width: 100%;
-    height: auto;
+/* Featured wird als einzelne Kachel (Tile view) ausgegeben */
+.sailingprojects-featured {
+    max-width: 360px;
 }
 
 .sailingprojects-sponsors {
@@ -287,4 +364,78 @@
     height: auto;
     display: block;
     margin-bottom: 0.25rem;
+}
+
+/* --- Tabellen: dezente Hover-Darstellung --- */
+.sailingprojects-table tbody tr:hover {
+    background: #f5f7fa;
+}
+
+.sailingprojects-table thead th {
+    background: #f5f7fa;
+    border-bottom: 2px solid #d5dce4;
+}
+
+/* --- Detailseite --- */
+.sailingprojects-detail__header {
+    border-radius: 8px;
+}
+
+.sailingprojects-detail__logo {
+    border: 1px solid #e3e8ee;
+    border-radius: 8px;
+    padding: 0.5rem;
+    background: #fff;
+}
+
+.sailingprojects-detail__image {
+    border-radius: 8px;
+}
+
+.sailingprojects-detail__short {
+    font-size: 1.1em;
+}
+
+.sailingprojects-detail__facts {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.35rem 1.25rem;
+    padding: 1rem;
+    background: #f5f7fa;
+    border: 1px solid #e3e8ee;
+    border-radius: 8px;
+}
+
+.sailingprojects-detail section {
+    margin-top: 1.5rem;
+}
+
+.sailingprojects-detail__members ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.sailingprojects-detail__members li {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    max-width: 220px;
+    padding: 0.75rem;
+    border: 1px solid #e3e8ee;
+    border-radius: 8px;
+}
+
+.sailingprojects-detail__sponsors {
+    margin-top: 1.5rem;
+}
+
+.sailingprojects-detail__social ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    gap: 1rem;
 }

@@ -6,6 +6,7 @@ namespace Sgmoesv\Sailingprojects\Controller;
 
 use Psr\Http\Message\ResponseInterface;
 use Sgmoesv\Sailingprojects\Domain\Model\Project;
+use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Service\FlexFormService;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use Sgmoesv\Sailingprojects\Domain\Repository\ProjectRepository;
@@ -55,7 +56,34 @@ final class ProjectController extends ActionController
         if ($detailPid <= 0) {
             $detailPid = (int)($this->getFlexformSetting('detailPage') ?? 0);
         }
+        if ($detailPid <= 0) {
+            // Fallback: Seite suchen, auf der ein ProjectDetail-Content-Element liegt
+            $detailPid = $this->findDetailPagePid();
+        }
         $this->view->assign('detailPid', $detailPid > 0 ? $detailPid : null);
+    }
+
+    /**
+     * PID der ersten Seite mit einem ProjectDetail-Content-Element (damit Detail-Links
+     * auch ohne konfigurierte Detail-Seite funktionieren).
+     */
+    private function findDetailPagePid(): int
+    {
+        $queryBuilder = GeneralUtility::makeInstance(ConnectionPool::class)
+            ->getQueryBuilderForTable('tt_content');
+        $row = $queryBuilder
+            ->select('pid')
+            ->from('tt_content')
+            ->where(
+                $queryBuilder->expr()->eq('CType', $queryBuilder->createNamedParameter('sailingprojects_projectdetail')),
+                $queryBuilder->expr()->eq('deleted', 0),
+                $queryBuilder->expr()->eq('hidden', 0)
+            )
+            ->orderBy('uid')
+            ->setMaxResults(1)
+            ->executeQuery()
+            ->fetchAssociative();
+        return is_array($row) ? (int)$row['pid'] : 0;
     }
 
     public function listAction(
