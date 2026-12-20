@@ -1,5 +1,5 @@
 <article class="sp-card">
-    <f:link.action action="detail" arguments="{project: project}" class="sp-card__link">
+    <f:link.action action="detail" pageUid="{detailPid}" arguments="{project: project}" class="sp-card__link">
         <f:if condition="{project.titleImage}">
             <f:image image="{project.titleImage}" alt="{project.title}" width="400c" class="sp-card__image" />
         </f:if>

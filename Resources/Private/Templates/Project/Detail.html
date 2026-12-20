@@ -210,7 +210,7 @@
                 <h2>{f:translate(key: 'detail.similar_projects')}</h2>
                 <ul>
                     <f:for each="{project.similarProjects}" as="similar">
-                        <li><f:link.action action="detail" arguments="{project: similar}">{similar.title}</f:link.action></li>
+                        <li><f:link.action action="detail" pageUid="{detailPid}" arguments="{project: similar}">{similar.title}</f:link.action></li>
                     </f:for>
                 </ul>
             </section>
@@ -221,7 +221,7 @@
                 <h2>{f:translate(key: 'detail.other_projects')}</h2>
                 <ul>
                     <f:for each="{otherProjects}" as="other">
-                        <li><f:link.action action="detail" arguments="{project: other}">{other.title}</f:link.action></li>
+                        <li><f:link.action action="detail" pageUid="{detailPid}" arguments="{project: other}">{other.title}</f:link.action></li>
                     </f:for>
                 </ul>
             </section>

@@ -4,7 +4,7 @@
     <f:if condition="{project}">
         <article class="sp-featured">
             <f:if condition="{project.titleImage}">
-                <f:link.action action="detail" arguments="{project: project}">
+                <f:link.action action="detail" pageUid="{detailPid}" arguments="{project: project}">
                     <f:image image="{project.titleImage}" alt="{project.title}" width="800c" class="sp-featured__image" />
                 </f:link.action>
             </f:if>
@@ -30,7 +30,7 @@
                 </p>
             </f:if>
             <p>
-                <f:link.action action="detail" arguments="{project: project}" class="sp-featured__more">
+                <f:link.action action="detail" pageUid="{detailPid}" arguments="{project: project}" class="sp-featured__more">
                     {f:translate(key: 'featured.more')}
                 </f:link.action>
             </p>

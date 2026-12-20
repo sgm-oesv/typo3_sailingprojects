@@ -2,36 +2,34 @@
 
 declare(strict_types=1);
 
+use TYPO3\CMS\Extbase\Utility\ExtensionUtility;
+
 defined('TYPO3') or die();
 
-// Labels/Icons fuer die eigenen CTypes setzen (configurePlugin registriert die
-// CTypes automatisch, aber ohne sprechendes Label -> "Missing label" im Wizard).
-$ctypeLabels = [
-    'sailingprojects_project' => 'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:wizard.project.title',
-    'sailingprojects_projectdetail' => 'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:wizard.projectdetail.title',
-    'sailingprojects_projectslider' => 'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:wizard.projectslider.title',
-    'sailingprojects_projectfeatured' => 'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:wizard.projectfeatured.title',
+// Offizielle Registrierung der CTypes inkl. Label, Icon, Wizard-Tab ("Sailing Projects")
+// und FlexForm. configurePlugin() allein traegt in v13/v14 keinen TCA-Eintrag mehr ein.
+$plugins = [
+    'Project' => ['wizard.project.title', 'wizard.project.description'],
+    'ProjectDetail' => ['wizard.projectdetail.title', 'wizard.projectdetail.description'],
+    'ProjectSlider' => ['wizard.projectslider.title', 'wizard.projectslider.description'],
+    'ProjectFeatured' => ['wizard.projectfeatured.title', 'wizard.projectfeatured.description'],
 ];
 
-$items = &$GLOBALS['TCA']['tt_content']['columns']['CType']['config']['items'];
-foreach ($ctypeLabels as $ctype => $label) {
-    $found = false;
-    foreach ($items as &$item) {
-        if (($item['value'] ?? $item[1] ?? null) === $ctype) {
-            $item['label'] = $label;
-            $item[0] = $label;
-            $item['icon'] = 'ext-sailingprojects';
-            $found = true;
-            break;
-        }
-    }
-    unset($item);
-    if (!$found) {
-        $items[] = [
-            'label' => $label,
-            'value' => $ctype,
-            'icon' => 'ext-sailingprojects',
-        ];
+$flexForm = 'FILE:EXT:sailingprojects/Configuration/FlexForms/Plugin.xml';
+
+foreach ($plugins as $pluginName => [$titleKey, $descriptionKey]) {
+    $ctype = ExtensionUtility::registerPlugin(
+        'Sailingprojects',
+        $pluginName,
+        'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:' . $titleKey,
+        'ext-sailingprojects',
+        'sailingprojects',
+        'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:' . $descriptionKey,
+        $flexForm,
+    );
+    // FlexForm-Feld ans Content-Element haengen
+    $showitem = $GLOBALS['TCA']['tt_content']['types'][$ctype]['showitem'] ?? '';
+    if (!str_contains($showitem, 'pi_flexform')) {
+        $GLOBALS['TCA']['tt_content']['types'][$ctype]['showitem'] = trim($showitem . ', pi_flexform', ', ');
     }
 }
-unset($items);

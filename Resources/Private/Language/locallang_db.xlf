@@ -228,6 +228,12 @@
             <trans-unit id="flexform.storagePid.description" xml:space="preserve">
                 <source>If set, only projects from this sysfolder are shown. 0 = all pages.</source>
             </trans-unit>
+            <trans-unit id="flexform.detailPid" xml:space="preserve">
+                <source>Detail page (page UID with the project detail view)</source>
+            </trans-unit>
+            <trans-unit id="flexform.detailPid.description" xml:space="preserve">
+                <source>All project links point to this page (readable URLs /projekt/{slug}). 0 = current page.</source>
+            </trans-unit>
         </body>
     </file>
 </xliff>

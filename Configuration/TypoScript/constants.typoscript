@@ -11,5 +11,7 @@ plugin.tx_sailingprojects {
     settings {
         cssFile = EXT:sailingprojects/Resources/Public/Css/SailingProjects.css
         jsFile = EXT:sailingprojects/Resources/Public/JavaScript/Slider.js
+        # UID der Seite mit dem Detail-View (0 = aktuelle Seite); pro Content-Element im FlexForm uebersteuerbar
+        detailPid =
     }
 }

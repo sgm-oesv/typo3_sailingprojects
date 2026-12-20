@@ -24,12 +24,22 @@ final class ProjectController extends ActionController
         $this->projectRepository->setStoragePid($storagePid > 0 ? $storagePid : null);
     }
 
+    /**
+     * Detail-Seiten-PID (settings.detailPid aus dem FlexForm) ans Template reichen.
+     */
+    protected function assignDetailPid(): void
+    {
+        $detailPid = (int)($this->settings['detailPid'] ?? 0);
+        $this->view->assign('detailPid', $detailPid > 0 ? $detailPid : null);
+    }
+
     public function listAction(
         ?string $search = null,
         ?string $area = null,
         string $sort = 'date-desc',
         string $view = 'list',
     ): ResponseInterface {
+        $this->assignDetailPid();
         $areaInt = ($area !== null && $area !== '') ? (int)$area : null;
         $projects = $this->projectRepository->findFiltered($search, $areaInt, $sort);
 
@@ -46,6 +56,7 @@ final class ProjectController extends ActionController
 
     public function detailAction(Project $project): ResponseInterface
     {
+        $this->assignDetailPid();
         $memberUids = [];
         foreach ($project->getMemberships() as $membership) {
             $member = $membership->getMember();
@@ -74,6 +85,7 @@ final class ProjectController extends ActionController
 
     public function sliderAction(): ResponseInterface
     {
+        $this->assignDetailPid();
         $projects = $this->projectRepository->findFeatured();
         if (count($projects) === 0) {
             $projects = $this->projectRepository->findFiltered(null, null, 'date-desc');
@@ -86,6 +98,7 @@ final class ProjectController extends ActionController
 
     public function featuredAction(?Project $project = null): ResponseInterface
     {
+        $this->assignDetailPid();
         if ($project === null) {
             $featured = $this->projectRepository->findFeatured('date-desc');
             $project = count($featured) > 0 ? $featured->getFirst() : null;
