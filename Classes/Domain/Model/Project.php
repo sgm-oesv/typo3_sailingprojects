@@ -323,7 +323,7 @@ class Project extends AbstractEntity
      */
     public function getLeaders(): ObjectStorage
     {
-        return $this->leaders;
+        return $this->leaders ??= new ObjectStorage();
     }
 
     public function addLeader(Member $leader): void
@@ -341,7 +341,7 @@ class Project extends AbstractEntity
      */
     public function getMemberships(): ObjectStorage
     {
-        return $this->memberships;
+        return $this->memberships ??= new ObjectStorage();
     }
 
     public function addMembership(Membership $membership): void
@@ -360,7 +360,7 @@ class Project extends AbstractEntity
      */
     public function getResults(): ObjectStorage
     {
-        return $this->results;
+        return $this->results ??= new ObjectStorage();
     }
 
     public function addResult(Result $result): void
@@ -379,7 +379,7 @@ class Project extends AbstractEntity
      */
     public function getSponsors(): ObjectStorage
     {
-        return $this->sponsors;
+        return $this->sponsors ??= new ObjectStorage();
     }
 
     public function addSponsor(FileReference $sponsor): void
@@ -397,7 +397,7 @@ class Project extends AbstractEntity
      */
     public function getCategories(): ObjectStorage
     {
-        return $this->categories;
+        return $this->categories ??= new ObjectStorage();
     }
 
     public function addCategory(Category $category): void
@@ -415,7 +415,7 @@ class Project extends AbstractEntity
      */
     public function getSimilarProjects(): ObjectStorage
     {
-        return $this->similarProjects;
+        return $this->similarProjects ??= new ObjectStorage();
     }
 
     public function addSimilarProject(Project $similarProject): void
