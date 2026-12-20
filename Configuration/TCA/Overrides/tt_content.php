@@ -27,8 +27,10 @@ foreach ($plugins as $pluginName => [$titleKey, $descriptionKey]) {
         'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:' . $descriptionKey,
         $flexForm,
     );
-    // FlexForm-Feld ans Content-Element haengen
-    $showitem = $GLOBALS['TCA']['tt_content']['types'][$ctype]['showitem'] ?? '';
+    // FlexForm-Feld ans Content-Element haengen (bei leerem showitem Default-Type als Basis)
+    $showitem = $GLOBALS['TCA']['tt_content']['types'][$ctype]['showitem']
+        ?? $GLOBALS['TCA']['tt_content']['types']['default']['showitem']
+        ?? '';
     if (!str_contains($showitem, 'pi_flexform')) {
         $GLOBALS['TCA']['tt_content']['types'][$ctype]['showitem'] = trim($showitem . ', pi_flexform', ', ');
     }
