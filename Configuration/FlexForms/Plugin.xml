@@ -61,6 +61,25 @@
                             <cols>1</cols>
                         </config>
                     </settings.areas>
+                    <settings.defaultView>
+                        <label>LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:flexform.settings.defaultView</label>
+                        <description>LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:flexform.settings.defaultView.description</description>
+                        <config>
+                            <type>select</type>
+                            <renderType>selectSingle</renderType>
+                            <items type="array">
+                                <numIndex index="0">
+                                    <label>LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:flexform.view.list</label>
+                                    <value>list</value>
+                                </numIndex>
+                                <numIndex index="1">
+                                    <label>LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:flexform.view.grid</label>
+                                    <value>grid</value>
+                                </numIndex>
+                            </items>
+                            <default>list</default>
+                        </config>
+                    </settings.defaultView>
                     <settings.detailPage>
                         <label>Detail-Seite (Seite mit dem ProjectDetail-Element)</label>
                         <description>Alle Projekt-Links zeigen auf diese Seite (lesbare URLs /projekt/{slug}). Leer = aktuelle Seite.</description>

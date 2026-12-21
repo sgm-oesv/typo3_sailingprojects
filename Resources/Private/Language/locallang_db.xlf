@@ -54,6 +54,18 @@
             <trans-unit id="flexform.settings.areas" xml:space="preserve">
                 <source>Project types / areas (empty = all)</source>
             </trans-unit>
+            <trans-unit id="flexform.settings.defaultView" xml:space="preserve">
+                <source>Default view (project list)</source>
+            </trans-unit>
+            <trans-unit id="flexform.settings.defaultView.description" xml:space="preserve">
+                <source>Which view the project list shows first: list or tile view.</source>
+            </trans-unit>
+            <trans-unit id="flexform.view.list" xml:space="preserve">
+                <source>List view</source>
+            </trans-unit>
+            <trans-unit id="flexform.view.grid" xml:space="preserve">
+                <source>Tile view</source>
+            </trans-unit>
             <trans-unit id="tx_sailingprojects_domain_model_project.featured" xml:space="preserve">
                 <source>Featured project (for slider / featured output)</source>
             </trans-unit>

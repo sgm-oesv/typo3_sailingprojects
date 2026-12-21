@@ -126,17 +126,33 @@ final class ProjectController extends ActionController
                 $areas[] = (int)$value;
             }
         }
-        return array_values(array_unique($areas));
+        // nur definierte Bereichswerte (0-6); ungültige/leere Auswahl = alle ausgeben
+        $areas = array_intersect(array_unique($areas), range(0, 6));
+        return array_values($areas);
+    }
+
+    /**
+     * Standard-Ansicht der Projektliste (list|grid) aus TypoScript-Settings oder FlexForm.
+     */
+    protected function getDefaultView(): string
+    {
+        $raw = $this->settings['defaultView'] ?? null;
+        if ($raw === null || $raw === '') {
+            $raw = $this->getFlexformSetting('defaultView');
+        }
+        return $raw === 'grid' ? 'grid' : 'list';
     }
 
     public function listAction(
         ?string $search = null,
         ?string $area = null,
-        string $view = 'list',
+        ?string $view = null,
     ): ResponseInterface {
         $this->assignDetailPid();
         $areaInt = ($area !== null && $area !== '') ? (int)$area : null;
         $allowedAreas = $this->getSelectedAreas();
+        // ohne expliziten view-Parameter die im FlexForm gewählte Standard-Ansicht
+        $view = ($view === 'grid' || $view === 'list') ? $view : $this->getDefaultView();
         // Sortierung läuft clientseitig über die Tabellenheader (List.js)
         $projects = $this->projectRepository->findFiltered($search, $areaInt, 'date-desc', $allowedAreas);
 
