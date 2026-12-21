@@ -23,10 +23,7 @@ final class ProjectController extends ActionController
     public function initializeAction(): void
     {
         // Storage-PID aus TypoScript-Settings oder FlexForm des Content-Elements
-        $storagePid = (int)($this->settings['storagePage'] ?? 0);
-        if ($storagePid <= 0) {
-            $storagePid = (int)($this->getFlexformSetting('storagePage') ?? 0);
-        }
+        $storagePid = (int)($this->getEffectiveSetting('storagePage') ?? 0);
         $this->projectRepository->setStoragePid($storagePid > 0 ? $storagePid : null);
     }
 
@@ -46,6 +43,19 @@ final class ProjectController extends ActionController
         }
         $value = trim((string)$value, ',');
         return $value === '' ? null : $value;
+    }
+
+    /**
+     * Effektiver Einstellungswert: FlexForm-Rohwert (pi_flexform) hat Vorrang,
+     * TypoScript-Settings nur als Fallback. Liefert string|array|null.
+     */
+    protected function getEffectiveSetting(string $key): mixed
+    {
+        $flexformValue = $this->getFlexformValue($key);
+        if ($flexformValue !== null && $flexformValue !== '' && $flexformValue !== []) {
+            return $flexformValue;
+        }
+        return $this->settings[$key] ?? null;
     }
 
     /**
@@ -69,10 +79,7 @@ final class ProjectController extends ActionController
     protected function assignDetailPid(): void
     {
         // Detail-Seiten-PID aus TypoScript-Settings oder FlexForm des Content-Elements
-        $detailPid = (int)($this->settings['detailPage'] ?? 0);
-        if ($detailPid <= 0) {
-            $detailPid = (int)($this->getFlexformSetting('detailPage') ?? 0);
-        }
+        $detailPid = (int)($this->getEffectiveSetting('detailPage') ?? 0);
         if ($detailPid <= 0) {
             // Fallback: Seite suchen, auf der ein ProjectDetail-Content-Element liegt
             $detailPid = $this->findDetailPagePid();
@@ -110,10 +117,7 @@ final class ProjectController extends ActionController
      */
     protected function getSelectedAreas(): array
     {
-        $raw = $this->settings['areas'] ?? null;
-        if ($raw === null || $raw === '' || $raw === []) {
-            $raw = $this->getFlexformValue('areas');
-        }
+        $raw = $this->getEffectiveSetting('areas');
         if (is_array($raw)) {
             $values = $raw;
         } else {
@@ -136,10 +140,7 @@ final class ProjectController extends ActionController
      */
     protected function getDefaultView(): string
     {
-        $raw = $this->settings['defaultView'] ?? null;
-        if ($raw === null || $raw === '') {
-            $raw = $this->getFlexformSetting('defaultView');
-        }
+        $raw = $this->getEffectiveSetting('defaultView');
         return $raw === 'grid' ? 'grid' : 'list';
     }
 
@@ -148,10 +149,7 @@ final class ProjectController extends ActionController
      */
     protected function isOnlyOngoing(): bool
     {
-        $raw = $this->settings['onlyOngoing'] ?? null;
-        if ($raw === null || $raw === '' || $raw === false) {
-            $raw = $this->getFlexformSetting('onlyOngoing');
-        }
+        $raw = $this->getEffectiveSetting('onlyOngoing');
         return in_array($raw, ['1', 1, true, 'on'], true);
     }
 
