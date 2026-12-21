@@ -296,7 +296,8 @@
 
 .sailingprojects-slider__slide {
     flex: 0 0 100%;
-    padding: 0 3rem;
+    /* 3.5rem Padding - 2.25rem Button = ~20px Abstand zwischen Kachel und < > */
+    padding: 0 3.5rem;
     box-sizing: border-box;
 }
 

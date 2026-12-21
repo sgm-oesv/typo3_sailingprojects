@@ -5,16 +5,17 @@
         <f:if condition="{project.headerImage}">
             <f:image image="{project.headerImage}" alt="{project.title}" width="1920c" class="sailingprojects-detail__header" />
         </f:if>
+        <f:else>
+            <f:if condition="{project.titleImage}">
+                <f:image image="{project.titleImage}" alt="{project.title}" width="1920c" class="sailingprojects-detail__header" />
+            </f:if>
+        </f:else>
 
         <f:if condition="{project.logo}">
             <f:image image="{project.logo}" alt="{project.title}" width="200c" class="sailingprojects-detail__logo" />
         </f:if>
 
         <h1>{project.title}</h1>
-
-        <f:if condition="{project.titleImage}">
-            <f:image image="{project.titleImage}" alt="{project.title}" width="1200c" class="sailingprojects-detail__image" />
-        </f:if>
 
         <f:if condition="{project.shortDescription}">
             <p class="sailingprojects-detail__short">{project.shortDescription}</p>
@@ -217,22 +218,34 @@
         <f:if condition="{project.similarProjects}">
             <section class="sailingprojects-detail__similar">
                 <h2>{f:translate(key: 'detail.similar_projects')}</h2>
-                <ul>
-                    <f:for each="{project.similarProjects}" as="similar">
-                        <li><f:link.action action="detail" pageUid="{detailPid}" arguments="{project: similar}">{similar.title}</f:link.action></li>
-                    </f:for>
-                </ul>
+                <div class="sailingprojects-slider sailingprojects-slider--cards" data-slider>
+                    <div class="sailingprojects-slider__track" data-slider-track>
+                        <f:for each="{project.similarProjects}" as="similar">
+                            <div class="sailingprojects-slider__slide" data-slider-slide>
+                                <f:render partial="Project/Card" arguments="{project: similar, detailPid: detailPid}" />
+                            </div>
+                        </f:for>
+                    </div>
+                    <button type="button" class="sailingprojects-slider__nav sailingprojects-slider__nav--prev" data-slider-prev aria-label="{f:translate(key: 'slider.prev')}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                    <button type="button" class="sailingprojects-slider__nav sailingprojects-slider__nav--next" data-slider-next aria-label="{f:translate(key: 'slider.next')}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                </div>
             </section>
         </f:if>
 
         <f:if condition="{otherProjects}">
             <section class="sailingprojects-detail__other">
                 <h2>{f:translate(key: 'detail.other_projects')}</h2>
-                <ul>
-                    <f:for each="{otherProjects}" as="other">
-                        <li><f:link.action action="detail" pageUid="{detailPid}" arguments="{project: other}">{other.title}</f:link.action></li>
-                    </f:for>
-                </ul>
+                <div class="sailingprojects-slider sailingprojects-slider--cards" data-slider>
+                    <div class="sailingprojects-slider__track" data-slider-track>
+                        <f:for each="{otherProjects}" as="other">
+                            <div class="sailingprojects-slider__slide" data-slider-slide>
+                                <f:render partial="Project/Card" arguments="{project: other, detailPid: detailPid}" />
+                            </div>
+                        </f:for>
+                    </div>
+                    <button type="button" class="sailingprojects-slider__nav sailingprojects-slider__nav--prev" data-slider-prev aria-label="{f:translate(key: 'slider.prev')}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                    <button type="button" class="sailingprojects-slider__nav sailingprojects-slider__nav--next" data-slider-next aria-label="{f:translate(key: 'slider.next')}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                </div>
             </section>
         </f:if>
         <f:comment>Lightbox je Person (wird per Klick auf den Avatar geöffnet)</f:comment>
@@ -241,13 +254,17 @@
                 <div class="sailingprojects-lightbox__backdrop" data-lightbox-close></div>
                 <div class="sailingprojects-lightbox__box">
                     <button type="button" class="sailingprojects-lightbox__close" data-lightbox-close aria-label="{f:translate(key: 'detail.lightbox.close')}">×</button>
-                    <f:if condition="{personDetail.portrait}">
-                        <f:image image="{personDetail.portrait}" alt="{personDetail.member.fullName}" width="320c" class="sailingprojects-lightbox__image" />
-                    </f:if>
-                    <h3 class="sailingprojects-lightbox__name">{personDetail.member.fullName}<f:if condition="{personDetail.isLeader}"> ★</f:if></h3>
-                    <f:if condition="{personDetail.nickname}">
-                        <p class="sailingprojects-lightbox__nickname">„{personDetail.nickname}“</p>
-                    </f:if>
+                    <div class="sailingprojects-lightbox__head">
+                        <f:if condition="{personDetail.portrait}">
+                            <f:image image="{personDetail.portrait}" alt="{personDetail.member.fullName}" width="320c" class="sailingprojects-lightbox__image" />
+                        </f:if>
+                        <div>
+                            <h3 class="sailingprojects-lightbox__name">{personDetail.member.fullName}<f:if condition="{personDetail.isLeader}"> ★</f:if></h3>
+                            <f:if condition="{personDetail.nickname}">
+                                <p class="sailingprojects-lightbox__nickname">„{personDetail.nickname}“</p>
+                            </f:if>
+                        </div>
+                    </div>
                     <f:if condition="{personDetail.tasks}">
                         <p class="sailingprojects-lightbox__tasks"><strong>{f:translate(key: 'detail.member.tasks')}:</strong> {personDetail.tasks -> f:format.nl2br()}</p>
                     </f:if>
@@ -280,7 +297,7 @@
                         <ul class="sailingprojects-lightbox__results">
                             <f:for each="{personDetail.results}" as="result">
                                 <li>
-                                    <f:if condition="{result.placing}"><strong>{result.placing}.</strong> </f:if>
+                                    <f:if condition="{result.placing}"><span class="sailingprojects-lightbox__placing">{result.placing}.</span> </f:if>
                                     {result.eventTitle}<f:if condition="{result.country}"> ({result.country})</f:if><f:if condition="{result.dateLabel}"> – {result.dateLabel}</f:if>
                                     <f:if condition="{result.projectTitle}"><br /><small>{result.projectTitle}</small></f:if>
                                 </li>
