@@ -647,24 +647,3 @@
     padding: 0.25rem 0;
     border-bottom: 1px solid #e3e8ee;
 }
-
-/* --- Filter: Checkbox-Liste der Typen/Bereiche --- */
-.sailingprojects-filter__areas {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 1rem;
-    border: 0;
-    padding: 0;
-    margin: 0;
-}
-
-.sailingprojects-filter__areas legend {
-    padding: 0;
-    margin-bottom: 0.25rem;
-}
-
-.sailingprojects-filter__areas label {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-}

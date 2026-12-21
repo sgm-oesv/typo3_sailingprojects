@@ -3,18 +3,7 @@
     <form method="get" action="{f:uri.action(action: 'list')}" class="sailingprojects-filter" data-sailingprojects-filter role="search">
         <input type="search" name="tx_sailingprojects_project[search]" value="{search}" placeholder="{f:translate(key: 'list.search.placeholder')}" aria-label="{f:translate(key: 'list.search')}" data-sailingprojects-search class="sailingprojects-filter__input" />
 
-        <fieldset class="sailingprojects-filter__areas">
-            <legend>{f:translate(key: 'list.filter.area')}</legend>
-            <label><input type="checkbox" value="0" data-sailingprojects-area {f:if(condition: '{areaChecked.0}', then: 'checked')} /> {f:translate(key: 'area.0')}</label>
-            <label><input type="checkbox" value="1" data-sailingprojects-area {f:if(condition: '{areaChecked.1}', then: 'checked')} /> {f:translate(key: 'area.1')}</label>
-            <label><input type="checkbox" value="2" data-sailingprojects-area {f:if(condition: '{areaChecked.2}', then: 'checked')} /> {f:translate(key: 'area.2')}</label>
-            <label><input type="checkbox" value="3" data-sailingprojects-area {f:if(condition: '{areaChecked.3}', then: 'checked')} /> {f:translate(key: 'area.3')}</label>
-            <label><input type="checkbox" value="4" data-sailingprojects-area {f:if(condition: '{areaChecked.4}', then: 'checked')} /> {f:translate(key: 'area.4')}</label>
-            <label><input type="checkbox" value="5" data-sailingprojects-area {f:if(condition: '{areaChecked.5}', then: 'checked')} /> {f:translate(key: 'area.5')}</label>
-            <label><input type="checkbox" value="6" data-sailingprojects-area {f:if(condition: '{areaChecked.6}', then: 'checked')} /> {f:translate(key: 'area.6')}</label>
-        </fieldset>
-
-        <input type="hidden" name="tx_sailingprojects_project[view]" value="{view}" />
+                <input type="hidden" name="tx_sailingprojects_project[view]" value="{view}" />
         <f:comment>Submit nur als Fallback ohne JavaScript; mit JS wird live gefiltert, Enter lädt nicht neu</f:comment>
         <button type="submit" class="sailingprojects-filter__submit">{f:translate(key: 'list.search')}</button>
     </form>

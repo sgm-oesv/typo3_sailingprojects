@@ -117,16 +117,10 @@ final class ProjectController extends ActionController
         $projects = $this->projectRepository->findFiltered($search, $areaInt, 'date-desc', $allowedAreas);
 
         // Checkbox-Zustand der Bereichs-/Typen-Filter im Frontend
-        $areaChecked = [];
-        foreach (range(0, 6) as $a) {
-            $areaChecked[$a] = ($areaInt !== null && $areaInt === $a);
-        }
-
         $this->view->assignMultiple([
                 'projects' => $projects,
                 'search' => $search ?? '',
                 'area' => $area ?? '',
-                'areaChecked' => $areaChecked,
                 'view' => $view === 'grid' ? 'grid' : 'list',
                 'showViewToggle' => true,
             ]);
@@ -143,16 +137,10 @@ final class ProjectController extends ActionController
         $allowedAreas = $this->getSelectedAreas();
         $projects = $this->projectRepository->findFiltered($search, $areaInt, 'date-desc', $allowedAreas);
 
-        $areaChecked = [];
-        foreach (range(0, 6) as $a) {
-            $areaChecked[$a] = ($areaInt !== null && $areaInt === $a);
-        }
-
         $this->view->assignMultiple([
                 'projects' => $projects,
                 'search' => $search ?? '',
                 'area' => $area ?? '',
-                'areaChecked' => $areaChecked,
                 'view' => 'grid',
                 'showViewToggle' => false,
             ]);
