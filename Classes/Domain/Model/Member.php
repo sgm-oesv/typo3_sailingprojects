@@ -53,6 +53,17 @@ class Member extends AbstractEntity
         return trim($this->firstName . ' ' . $this->lastName);
     }
 
+    /**
+     * Initialen für Avatar-Platzhalter (z. B. "MM"), falls kein Portrait hinterlegt ist.
+     */
+    public function getInitials(): string
+    {
+        $first = mb_substr(trim($this->firstName), 0, 1);
+        $last = mb_substr(trim($this->lastName), 0, 1);
+        $initials = mb_strtoupper($first . $last);
+        return $initials !== '' ? $initials : '?';
+    }
+
     public function getOesvId(): string
     {
         return $this->oesvId;

@@ -4,9 +4,7 @@
         <f:image image="{person.portrait}" alt="{person.member.fullName}" width="72c" class="sailingprojects-avatar__img" />
     </f:if>
     <f:else>
-        <span class="sailingprojects-avatar__img sailingprojects-avatar__img--placeholder" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="60%" height="60%" focusable="false"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6" fill="currentColor"/></svg>
-        </span>
+        <span class="sailingprojects-avatar__img sailingprojects-avatar__img--placeholder" aria-hidden="true">{person.member.initials}</span>
     </f:else>
     <span class="sailingprojects-avatar__name">{person.member.fullName}<f:if condition="{person.isLeader}"> ★</f:if></span>
 </span>

@@ -643,3 +643,21 @@
     padding: 0.25rem 0;
     border-bottom: 1px solid #e3e8ee;
 }
+
+/* Avatar-Platzhalter: Initialen statt Bild */
+.sailingprojects-avatar__img--placeholder {
+    font-weight: 600;
+    line-height: 1;
+}
+
+.sailingprojects-card__team .sailingprojects-avatar__img--placeholder {
+    font-size: 14px;
+}
+
+.sailingprojects-table .sailingprojects-avatar__img--placeholder {
+    font-size: 11px;
+}
+
+.sailingprojects-detail__team .sailingprojects-avatar__img--placeholder {
+    font-size: 22px;
+}
