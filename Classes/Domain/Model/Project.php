@@ -16,6 +16,9 @@ class Project extends AbstractEntity
     public const AREA_BIGBOAT_OFFSHORE = 1;
     public const AREA_BIGBOAT_INSHORE = 2;
     public const AREA_SHARED_BOAT = 3;
+    public const AREA_NATIONAL_TEAM = 4;
+    public const AREA_YOUTH_NATIONAL_TEAM = 5;
+    public const AREA_YOUTH_TEAM = 6;
 
     protected string $title = '';
     protected string $slug = '';

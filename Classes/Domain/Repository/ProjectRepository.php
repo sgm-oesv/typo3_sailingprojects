@@ -40,7 +40,10 @@ class ProjectRepository extends Repository
     /**
      * @return QueryResultInterface|Project[]
      */
-    public function findFiltered(?string $search = null, ?int $area = null, string $sort = 'date-desc'): QueryResultInterface
+    /**
+     * @param int[] $allowedAreas aus dem Content-Element (FlexForm); leer = alle
+     */
+    public function findFiltered(?string $search = null, ?int $area = null, string $sort = 'date-desc', array $allowedAreas = []): QueryResultInterface
     {
         $query = $this->createQuery();
 
@@ -56,6 +59,9 @@ class ProjectRepository extends Repository
         if ($area !== null) {
             $constraints[] = $query->equals('area', $area);
         }
+        if ($allowedAreas !== []) {
+            $constraints[] = $query->in('area', array_map('intval', $allowedAreas));
+        }
         if ($constraints !== []) {
             $query->matching($query->logicalAnd(...$constraints));
         }
@@ -68,10 +74,17 @@ class ProjectRepository extends Repository
     /**
      * @return QueryResultInterface|Project[]
      */
-    public function findFeatured(string $sort = 'date-desc'): QueryResultInterface
+    /**
+     * @param int[] $allowedAreas aus dem Content-Element (FlexForm); leer = alle
+     */
+    public function findFeatured(string $sort = 'date-desc', array $allowedAreas = []): QueryResultInterface
     {
         $query = $this->createQuery();
-        $query->matching($query->equals('featured', true));
+        $constraints = [$query->equals('featured', true)];
+        if ($allowedAreas !== []) {
+            $constraints[] = $query->in('area', array_map('intval', $allowedAreas));
+        }
+        $query->matching($query->logicalAnd(...$constraints));
         $query->setOrderings($this->getOrderings($sort));
         return $query->execute();
     }

@@ -42,6 +42,18 @@
             <trans-unit id="tx_sailingprojects_domain_model_project.area.3" xml:space="preserve">
                 <source>Shared-Boat-Projects</source>
             </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_project.area.4" xml:space="preserve">
+                <source>National Team</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_project.area.5" xml:space="preserve">
+                <source>Youth National Team</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_project.area.6" xml:space="preserve">
+                <source>Youth Team</source>
+            </trans-unit>
+            <trans-unit id="flexform.settings.areas" xml:space="preserve">
+                <source>Project types / areas (empty = all)</source>
+            </trans-unit>
             <trans-unit id="tx_sailingprojects_domain_model_project.featured" xml:space="preserve">
                 <source>Featured project (for slider / featured output)</source>
             </trans-unit>

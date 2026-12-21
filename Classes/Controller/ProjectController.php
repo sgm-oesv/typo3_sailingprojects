@@ -86,6 +86,25 @@ final class ProjectController extends ActionController
         return is_array($row) ? (int)$row['pid'] : 0;
     }
 
+    /**
+     * Im Content-Element (FlexForm) ausgewählte Typen/Bereiche; leer = alle.
+     *
+     * @return int[]
+     */
+    protected function getSelectedAreas(): array
+    {
+        $raw = $this->settings['areas'] ?? null;
+        if ($raw === null || $raw === '' || $raw === []) {
+            $raw = $this->getFlexformSetting('areas');
+        }
+        if (is_array($raw)) {
+            $values = $raw;
+        } else {
+            $values = GeneralUtility::trimExplode(',', (string)$raw, true);
+        }
+        return array_values(array_unique(array_map('intval', $values)));
+    }
+
     public function listAction(
         ?string $search = null,
         ?string $area = null,
@@ -93,13 +112,21 @@ final class ProjectController extends ActionController
     ): ResponseInterface {
         $this->assignDetailPid();
         $areaInt = ($area !== null && $area !== '') ? (int)$area : null;
+        $allowedAreas = $this->getSelectedAreas();
         // Sortierung läuft clientseitig über die Tabellenheader (List.js)
-        $projects = $this->projectRepository->findFiltered($search, $areaInt);
+        $projects = $this->projectRepository->findFiltered($search, $areaInt, 'date-desc', $allowedAreas);
+
+        // Checkbox-Zustand der Bereichs-/Typen-Filter im Frontend
+        $areaChecked = [];
+        foreach (range(0, 6) as $a) {
+            $areaChecked[$a] = ($areaInt !== null && $areaInt === $a);
+        }
 
         $this->view->assignMultiple([
                 'projects' => $projects,
                 'search' => $search ?? '',
                 'area' => $area ?? '',
+                'areaChecked' => $areaChecked,
                 'view' => $view === 'grid' ? 'grid' : 'list',
             ]);
         return $this->htmlResponse();
@@ -196,9 +223,10 @@ final class ProjectController extends ActionController
     public function sliderAction(): ResponseInterface
     {
         $this->assignDetailPid();
-        $projects = $this->projectRepository->findFeatured();
+        $allowedAreas = $this->getSelectedAreas();
+        $projects = $this->projectRepository->findFeatured('date-desc', $allowedAreas);
         if (count($projects) === 0) {
-            $projects = $this->projectRepository->findFiltered(null, null, 'date-desc');
+            $projects = $this->projectRepository->findFiltered(null, null, 'date-desc', $allowedAreas);
         }
 
         $this->view->assign('projects', $projects);
@@ -209,7 +237,7 @@ final class ProjectController extends ActionController
     {
         $this->assignDetailPid();
         if ($project === null) {
-            $featured = $this->projectRepository->findFeatured('date-desc');
+            $featured = $this->projectRepository->findFeatured('date-desc', $this->getSelectedAreas());
             $project = count($featured) > 0 ? $featured->getFirst() : null;
         }
 

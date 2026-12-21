@@ -115,6 +115,18 @@ return [
                         'label' => 'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_project.area.3',
                         'value' => 3,
                     ],
+                    [
+                        'label' => 'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_project.area.4',
+                        'value' => 4,
+                    ],
+                    [
+                        'label' => 'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_project.area.5',
+                        'value' => 5,
+                    ],
+                    [
+                        'label' => 'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_project.area.6',
+                        'value' => 6,
+                    ],
                 ],
                 'default' => 0,
                 'required' => true,

@@ -210,3 +210,8 @@ UPDATE tx_sailingprojects_domain_model_project p SET
   results = (SELECT COUNT(*) FROM tx_sailingprojects_domain_model_result r WHERE r.project = p.uid AND r.deleted = 0),
   leaders = (SELECT COUNT(*) FROM tx_sailingprojects_domain_model_project_leaders_mm l WHERE l.uid_local = p.uid),
   similar_projects = (SELECT COUNT(*) FROM tx_sailingprojects_domain_model_project_similar_projects_mm s WHERE s.uid_local = p.uid);
+
+-- Demo: Projekttypen (Bereich) National Team / Youth National Team / Youth Team
+UPDATE tx_sailingprojects_domain_model_project SET area = 4 WHERE uid IN (1, 2);
+UPDATE tx_sailingprojects_domain_model_project SET area = 5 WHERE uid IN (3, 4, 5);
+UPDATE tx_sailingprojects_domain_model_project SET area = 6 WHERE uid IN (6, 7, 8);

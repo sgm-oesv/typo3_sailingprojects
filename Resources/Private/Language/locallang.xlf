@@ -57,6 +57,15 @@
             <trans-unit id="area.3" xml:space="preserve">
                 <source>Shared-Boat-Projects</source>
             </trans-unit>
+            <trans-unit id="area.4" xml:space="preserve">
+                <source>National Team</source>
+            </trans-unit>
+            <trans-unit id="area.5" xml:space="preserve">
+                <source>Youth National Team</source>
+            </trans-unit>
+            <trans-unit id="area.6" xml:space="preserve">
+                <source>Youth Team</source>
+            </trans-unit>
             <trans-unit id="detail.period" xml:space="preserve">
                 <source>Period</source>
             </trans-unit>

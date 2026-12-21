@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     var searchInput = form.querySelector('[data-sailingprojects-search]');
-    var areaSelect = form.querySelector('[data-sailingprojects-area]');
+    var areaCheckboxes = Array.prototype.slice.call(form.querySelectorAll('input[data-sailingprojects-area]'));
 
     // Enter / Submit darf die Seite nicht neu laden – es wird nur live gefiltert
     form.addEventListener('submit', function (event) {
@@ -30,11 +30,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function applyFilter() {
         var q = searchInput ? searchInput.value.trim().toLowerCase() : '';
-        var area = areaSelect ? areaSelect.value : '';
+        var checkedAreas = areaCheckboxes
+            .filter(function (cb) { return cb.checked; })
+            .map(function (cb) { return cb.value; });
         var visible = 0;
         items.forEach(function (el) {
             var textMatch = q === '' || el.textContent.toLowerCase().indexOf(q) !== -1;
-            var areaMatch = area === '' || el.getAttribute('data-area') === area;
+            var areaMatch = checkedAreas.length === 0 || checkedAreas.indexOf(el.getAttribute('data-area')) !== -1;
             var match = textMatch && areaMatch;
             el.style.display = match ? '' : 'none';
             if (match) {
@@ -49,9 +51,9 @@ document.addEventListener('DOMContentLoaded', function () {
     if (searchInput) {
         searchInput.addEventListener('input', applyFilter);
     }
-    if (areaSelect) {
-        areaSelect.addEventListener('change', applyFilter);
-    }
+    areaCheckboxes.forEach(function (cb) {
+        cb.addEventListener('change', applyFilter);
+    });
     applyFilter();
 
     // Optionale Sortierung über die Tabellenheader

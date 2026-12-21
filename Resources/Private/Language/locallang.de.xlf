@@ -75,6 +75,18 @@
                 <source>Shared-Boat-Projects</source>
                 <target>Shared-Boat-Projekte</target>
             </trans-unit>
+            <trans-unit id="area.4" xml:space="preserve">
+                <source>National Team</source>
+                <target>Nationalteam</target>
+            </trans-unit>
+            <trans-unit id="area.5" xml:space="preserve">
+                <source>Youth National Team</source>
+                <target>Jugend-Nationalteam</target>
+            </trans-unit>
+            <trans-unit id="area.6" xml:space="preserve">
+                <source>Youth Team</source>
+                <target>Jugendteam</target>
+            </trans-unit>
             <trans-unit id="detail.period" xml:space="preserve">
                 <source>Period</source>
                 <target>Zeitraum</target>
