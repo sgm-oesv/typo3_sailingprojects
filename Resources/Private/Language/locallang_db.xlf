@@ -66,6 +66,12 @@
             <trans-unit id="flexform.view.grid" xml:space="preserve">
                 <source>Tile view</source>
             </trans-unit>
+            <trans-unit id="flexform.settings.onlyOngoing" xml:space="preserve">
+                <source>Only ongoing projects (no end date)</source>
+            </trans-unit>
+            <trans-unit id="flexform.settings.onlyOngoing.description" xml:space="preserve">
+                <source>Only projects without an end date are output.</source>
+            </trans-unit>
             <trans-unit id="tx_sailingprojects_domain_model_project.featured" xml:space="preserve">
                 <source>Featured project (for slider / featured output)</source>
             </trans-unit>

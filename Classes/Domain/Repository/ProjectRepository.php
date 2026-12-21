@@ -43,11 +43,15 @@ class ProjectRepository extends Repository
     /**
      * @param int[] $allowedAreas aus dem Content-Element (FlexForm); leer = alle
      */
-    public function findFiltered(?string $search = null, ?int $area = null, string $sort = 'date-desc', array $allowedAreas = []): QueryResultInterface
+    public function findFiltered(?string $search = null, ?int $area = null, string $sort = 'date-desc', array $allowedAreas = [], bool $onlyOngoing = false): QueryResultInterface
     {
         $query = $this->createQuery();
 
         $constraints = [];
+        if ($onlyOngoing) {
+            // nur laufende Projekte: kein Enddatum gesetzt
+            $constraints[] = $query->equals('endDate', null);
+        }
         if ($search !== null && trim($search) !== '') {
             $constraints[] = $query->logicalOr(
                 $query->like('title', '%' . trim($search) . '%'),
@@ -77,12 +81,15 @@ class ProjectRepository extends Repository
     /**
      * @param int[] $allowedAreas aus dem Content-Element (FlexForm); leer = alle
      */
-    public function findFeatured(string $sort = 'date-desc', array $allowedAreas = []): QueryResultInterface
+    public function findFeatured(string $sort = 'date-desc', array $allowedAreas = [], bool $onlyOngoing = false): QueryResultInterface
     {
         $query = $this->createQuery();
         $constraints = [$query->equals('featured', true)];
         if ($allowedAreas !== []) {
             $constraints[] = $query->in('area', array_map('intval', $allowedAreas));
+        }
+        if ($onlyOngoing) {
+            $constraints[] = $query->equals('endDate', null);
         }
         $query->matching($query->logicalAnd(...$constraints));
         $query->setOrderings($this->getOrderings($sort));

@@ -143,6 +143,18 @@ final class ProjectController extends ActionController
         return $raw === 'grid' ? 'grid' : 'list';
     }
 
+    /**
+     * FlexForm-Option "nur laufende Projekte" (settings.onlyOngoing) als bool.
+     */
+    protected function isOnlyOngoing(): bool
+    {
+        $raw = $this->settings['onlyOngoing'] ?? null;
+        if ($raw === null || $raw === '' || $raw === false) {
+            $raw = $this->getFlexformSetting('onlyOngoing');
+        }
+        return in_array($raw, ['1', 1, true, 'on'], true);
+    }
+
     public function listAction(
         ?string $search = null,
         ?string $area = null,
@@ -154,7 +166,7 @@ final class ProjectController extends ActionController
         // ohne expliziten view-Parameter die im FlexForm gewählte Standard-Ansicht
         $view = ($view === 'grid' || $view === 'list') ? $view : $this->getDefaultView();
         // Sortierung läuft clientseitig über die Tabellenheader (List.js)
-        $projects = $this->projectRepository->findFiltered($search, $areaInt, 'date-desc', $allowedAreas);
+        $projects = $this->projectRepository->findFiltered($search, $areaInt, 'date-desc', $allowedAreas, $this->isOnlyOngoing());
 
         // Checkbox-Zustand der Bereichs-/Typen-Filter im Frontend
         $this->view->assignMultiple([
@@ -175,7 +187,7 @@ final class ProjectController extends ActionController
         $this->assignDetailPid();
         $areaInt = ($area !== null && $area !== '') ? (int)$area : null;
         $allowedAreas = $this->getSelectedAreas();
-        $projects = $this->projectRepository->findFiltered($search, $areaInt, 'date-desc', $allowedAreas);
+        $projects = $this->projectRepository->findFiltered($search, $areaInt, 'date-desc', $allowedAreas, $this->isOnlyOngoing());
 
         $this->view->assignMultiple([
                 'projects' => $projects,
@@ -279,9 +291,9 @@ final class ProjectController extends ActionController
     {
         $this->assignDetailPid();
         $allowedAreas = $this->getSelectedAreas();
-        $projects = $this->projectRepository->findFeatured('date-desc', $allowedAreas);
+        $projects = $this->projectRepository->findFeatured('date-desc', $allowedAreas, $this->isOnlyOngoing());
         if (count($projects) === 0) {
-            $projects = $this->projectRepository->findFiltered(null, null, 'date-desc', $allowedAreas);
+            $projects = $this->projectRepository->findFiltered(null, null, 'date-desc', $allowedAreas, $this->isOnlyOngoing());
         }
 
         $this->view->assign('projects', $projects);
@@ -292,7 +304,7 @@ final class ProjectController extends ActionController
     {
         $this->assignDetailPid();
         if ($project === null) {
-            $featured = $this->projectRepository->findFeatured('date-desc', $this->getSelectedAreas());
+            $featured = $this->projectRepository->findFeatured('date-desc', $this->getSelectedAreas(), $this->isOnlyOngoing());
             $project = count($featured) > 0 ? $featured->getFirst() : null;
         }
 
