@@ -96,6 +96,17 @@
                             <default>0</default>
                         </config>
                     </settings.onlyOngoing>
+                    <settings.limit>
+                        <label>LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:flexform.settings.limit</label>
+                        <description>LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:flexform.settings.limit.description</description>
+                        <config>
+                            <type>input</type>
+                            <inputType>number</inputType>
+                            <eval>int</eval>
+                            <default>0</default>
+                            <size>5</size>
+                        </config>
+                    </settings.limit>
                     <settings.detailPage>
                         <label>Detail-Seite (Seite mit dem ProjectDetail-Element)</label>
                         <description>Alle Projekt-Links zeigen auf diese Seite (lesbare URLs /projekt/{slug}). Leer = aktuelle Seite.</description>

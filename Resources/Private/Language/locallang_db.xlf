@@ -72,6 +72,12 @@
             <trans-unit id="flexform.settings.onlyOngoing.description" xml:space="preserve">
                 <source>Only projects without an end date are output.</source>
             </trans-unit>
+            <trans-unit id="flexform.settings.limit" xml:space="preserve">
+                <source>Maximum number of projects (slider)</source>
+            </trans-unit>
+            <trans-unit id="flexform.settings.limit.description" xml:space="preserve">
+                <source>Maximum number of projects output by the slider. 0 = no limit.</source>
+            </trans-unit>
             <trans-unit id="tx_sailingprojects_domain_model_project.featured" xml:space="preserve">
                 <source>Featured project (for slider / featured output)</source>
             </trans-unit>
