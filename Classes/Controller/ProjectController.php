@@ -36,14 +36,31 @@ final class ProjectController extends ActionController
      */
     protected function getFlexformSetting(string $key): ?string
     {
+        $value = $this->getFlexformValue($key);
+        if ($value === null) {
+            return null;
+        }
+        if (is_array($value)) {
+            // Checkbox-/Mehrfachfelder liefern ein Array – als kommaseparierten String zurück
+            $value = implode(',', array_map('strval', $value));
+        }
+        $value = trim((string)$value, ',');
+        return $value === '' ? null : $value;
+    }
+
+    /**
+     * Rohwert aus dem pi_flexform des aktuellen Content-Elements (settings.<key>),
+     * unbearbeitet (string|array|null) – Checkbox-Felder kommen als Array.
+     */
+    protected function getFlexformValue(string $key): mixed
+    {
         $contentObject = $this->request->getAttribute('currentContentObject');
         $flexformXml = (string)($contentObject?->data['pi_flexform'] ?? '');
         if ($flexformXml === '') {
             return null;
         }
         $data = GeneralUtility::makeInstance(FlexFormService::class)->convertFlexFormContentToArray($flexformXml);
-        $value = $data['settings'][$key] ?? null;
-        return $value === null ? null : (string)$value;
+        return $data['settings'][$key] ?? null;
     }
 
     /**
@@ -95,14 +112,21 @@ final class ProjectController extends ActionController
     {
         $raw = $this->settings['areas'] ?? null;
         if ($raw === null || $raw === '' || $raw === []) {
-            $raw = $this->getFlexformSetting('areas');
+            $raw = $this->getFlexformValue('areas');
         }
         if (is_array($raw)) {
             $values = $raw;
         } else {
             $values = GeneralUtility::trimExplode(',', (string)$raw, true);
         }
-        return array_values(array_unique(array_map('intval', $values)));
+        // nur numerische Werte zulassen (verhindert z. B. intval('Array') = 0)
+        $areas = [];
+        foreach ($values as $value) {
+            if (is_numeric($value)) {
+                $areas[] = (int)$value;
+            }
+        }
+        return array_values(array_unique($areas));
     }
 
     public function listAction(
