@@ -310,7 +310,7 @@ final class ProjectController extends ActionController
             return null;
         }
         $videoId = null;
-        if (preg_match('#(?:youtube\.com/(?:watch\?[^#]*v=|embed/|shorts/)|youtu\.be/)([A-Za-z0-9_-]{11})#', $url, $matches)) {
+        if (preg_match('~(?:youtube\.com/(?:watch\?[^#]*v=|embed/|shorts/)|youtu\.be/)([A-Za-z0-9_-]{11})~', $url, $matches)) {
             $videoId = $matches[1];
         }
         if ($videoId === null) {

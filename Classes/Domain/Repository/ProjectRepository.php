@@ -123,6 +123,13 @@ class ProjectRepository extends Repository
             ->executeQuery()
             ->fetchFirstColumn();
 
+        // keine weiteren Projekte gefunden -> leere Ergebnisliste ohne IN-Constraint
+        // (IN mit leerer Liste wirft BadConstraintException, sobald count() aufgerufen wird)
+        if ($uids === []) {
+            $emptyQuery = $this->createQuery();
+            return $emptyQuery->matching($emptyQuery->equals('uid', 0))->execute();
+        }
+
         $query = $this->createQuery();
         $query->matching($query->in('uid', $uids));
         $query->setOrderings($this->getOrderings('date-desc'));
