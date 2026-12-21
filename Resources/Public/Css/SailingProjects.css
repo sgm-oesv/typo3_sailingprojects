@@ -761,3 +761,58 @@
     padding: 0.15rem 0.7rem;
     text-decoration: none;
 }
+
+/* --- Slider: Platz oben für Avatare-Tooltips (sonst am overflow:hidden-Rand abgeschnitten) --- */
+.sailingprojects-slider {
+    padding-top: 2.25rem;
+}
+
+.sailingprojects-slider__nav {
+    top: calc(50% + 1.125rem);
+}
+
+.sailingprojects-card--horizontal:hover .sailingprojects-card__body {
+    overflow: visible;
+}
+
+/* --- Slider mobil: Pfeile oben drüber, Kachel hochformatig wie im Tile-View --- */
+@media (max-width: 640px) {
+    .sailingprojects-slider {
+        padding-top: 3rem;
+    }
+
+    .sailingprojects-slider__nav {
+        top: 0.25rem;
+        transform: none;
+    }
+
+    .sailingprojects-slider__nav--prev {
+        left: 0.5rem;
+    }
+
+    .sailingprojects-slider__nav--next {
+        right: 0.5rem;
+    }
+
+    .sailingprojects-slider__slide {
+        padding: 0 0.5rem;
+    }
+
+    .sailingprojects-slider__slide .sailingprojects-card--horizontal {
+        flex-direction: column;
+        height: auto;
+        gap: 0;
+    }
+
+    .sailingprojects-slider__slide .sailingprojects-card--horizontal .sailingprojects-card__media {
+        flex: none;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 3 / 2;
+        border-radius: 7px 7px 0 0;
+    }
+
+    .sailingprojects-slider__slide .sailingprojects-card--horizontal .sailingprojects-card__body {
+        padding: 0.75rem 1rem 1rem;
+    }
+}
