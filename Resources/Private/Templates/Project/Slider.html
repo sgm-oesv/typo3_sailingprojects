@@ -9,7 +9,7 @@
             <div class="sailingprojects-slider__track" data-slider-track>
                 <f:for each="{projects}" as="project">
                     <div class="sailingprojects-slider__slide" data-slider-slide>
-                        <f:render partial="Project/Card" arguments="{project: project, layout: 'horizontal'}" />
+                        <f:render partial="Project/Card" arguments="{project: project, layout: 'horizontal', detailPid: detailPid}" />
                     </div>
                 </f:for>
             </div>

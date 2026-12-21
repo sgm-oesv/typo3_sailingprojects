@@ -106,7 +106,7 @@ Falls das Routing ohne Site-Set eingerichtet werden soll, Datei
 Bewusst schlicht: Für `h1`, `h2`, `p`, `a` etc. werden keine Stile mitgeliefert.
 Nur layoutspezifische Klassen (`.sailingprojects-grid`, `.sailingprojects-slider`,
 `.sailingprojects-table`, …) sind in `Resources/Public/Css/SailingProjects.css`
-definiert und über Konstanten anpassbar.
+definiert; geladen werden sie site-set-unabhängig über `f:asset.css` / `f:asset.script` im Layout (`Resources/Private/Layouts/Default.html`).
 
 ## Listenansicht (Frontend)
 

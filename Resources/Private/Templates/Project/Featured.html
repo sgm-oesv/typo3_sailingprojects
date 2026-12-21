@@ -4,7 +4,7 @@
     <f:comment>Featured wird immer als Kachel (Tile view) ausgegeben – ohne Suche/Umschaltung</f:comment>
     <f:if condition="{project}">
         <div class="sailingprojects-featured">
-            <f:render partial="Project/Card" arguments="{project: project}" />
+            <f:render partial="Project/Card" arguments="{project: project, detailPid: detailPid}" />
         </div>
     </f:if>
 </f:section>

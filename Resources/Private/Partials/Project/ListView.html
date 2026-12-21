@@ -33,7 +33,7 @@
                 <f:then>
                     <div class="sailingprojects-grid" data-sailingprojects-grid>
                         <f:for each="{projects}" as="project">
-                            <f:render partial="Project/Card" arguments="{project: project}" />
+                            <f:render partial="Project/Card" arguments="{project: project, detailPid: detailPid}" />
                         </f:for>
                     </div>
                 </f:then>
@@ -50,7 +50,7 @@
                         </thead>
                         <tbody>
                             <f:for each="{projects}" as="project">
-                                <f:render partial="Project/Row" arguments="{project: project}" />
+                                <f:render partial="Project/Row" arguments="{project: project, detailPid: detailPid}" />
                             </f:for>
                         </tbody>
                     </table>
