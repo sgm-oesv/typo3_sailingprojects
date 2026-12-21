@@ -3,7 +3,7 @@
 # Ohne Set: siehe Resources/Private/Routing/route-enhancers.yaml (in die config.yaml der Site kopieren).
 routeEnhancers:
   SailingprojectsDetail:
-    type: Plugin
+    type: Extbase
     extension: Sailingprojects
     plugin: ProjectDetail
     routes:

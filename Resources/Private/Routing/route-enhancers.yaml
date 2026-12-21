@@ -4,7 +4,7 @@
 # Nach dem Eintragen: TYPO3-Caches leeren (Maintenance -> Flush TYPO3 and PHP caches).
 routeEnhancers:
   SailingprojectsDetail:
-    type: Plugin
+    type: Extbase
     extension: Sailingprojects
     plugin: ProjectDetail
     routes:
