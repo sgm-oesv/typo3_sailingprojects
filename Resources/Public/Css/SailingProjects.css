@@ -123,9 +123,9 @@
     flex-direction: column;
     height: 100%;
     box-sizing: border-box;
+    position: relative;
     border: 1px solid #e3e8ee;
     border-radius: 8px;
-    overflow: hidden;
     background: #fff;
     transition: box-shadow 0.2s ease, transform 0.2s ease;
 }
@@ -133,6 +133,8 @@
 .sailingprojects-card:hover {
     box-shadow: 0 4px 16px rgba(11, 47, 92, 0.12);
     transform: translateY(-2px);
+    /* gehobene Kachel inkl. Tooltip über die Nachbarn legen */
+    z-index: 5;
 }
 
 /* Bildbereich der Kachel: Titelbild füllt die Fläche, Logo liegt klein in der Ecke */
@@ -140,6 +142,7 @@
     position: relative;
     aspect-ratio: 3 / 2;
     overflow: hidden;
+    border-radius: 7px 7px 0 0;
     background: #f2f2f2;
     margin-bottom: 0.75rem;
 }
@@ -241,6 +244,7 @@
     aspect-ratio: auto;
     height: 200px;
     margin-bottom: 0;
+    border-radius: 7px 0 0 7px;
 }
 
 .sailingprojects-card--horizontal .sailingprojects-card__body {
@@ -513,7 +517,7 @@
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.15s ease;
-    z-index: 2;
+    z-index: 10;
 }
 
 .sailingprojects-avatar:hover .sailingprojects-avatar__name,
