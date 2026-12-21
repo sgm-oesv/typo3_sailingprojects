@@ -47,7 +47,7 @@ class Project extends AbstractEntity
      * @var ObjectStorage<Membership>
      */
     #[ORM\OneToMany(targetEntity: Membership::class, mappedBy: 'project', cascade: ['persist', 'remove'])]
-    protected ObjectStorage $memberships;
+    protected ObjectStorage $members;
 
     /**
      * @var ObjectStorage<Result>
@@ -83,7 +83,7 @@ class Project extends AbstractEntity
 
     public function __construct()
     {
-        $this->memberships = new ObjectStorage();
+        $this->members = new ObjectStorage();
         $this->results = new ObjectStorage();
         $this->leaders = new ObjectStorage();
         $this->similarProjects = new ObjectStorage();
@@ -342,9 +342,9 @@ class Project extends AbstractEntity
     /**
      * @return ObjectStorage<Membership>
      */
-    public function getMemberships(): ObjectStorage
+    public function getMembers(): ObjectStorage
     {
-        return $this->memberships ??= new ObjectStorage();
+        return $this->members ??= new ObjectStorage();
     }
 
     public function addMembership(Membership $membership): void
@@ -353,9 +353,9 @@ class Project extends AbstractEntity
         $this->memberships->attach($membership);
     }
 
-    public function removeMembership(Membership $membership): void
+    public function removeMember(Membership $membership): void
     {
-        $this->memberships->detach($membership);
+        $this->members->detach($membership);
     }
 
     /**
@@ -443,7 +443,7 @@ class Project extends AbstractEntity
                 $seen[$uid] = true;
             }
             $portrait = null;
-            foreach ($this->getMemberships() as $membership) {
+            foreach ($this->getMembers() as $membership) {
                 if ($membership->getMember()?->getUid() === $leader->getUid()) {
                     $portrait = $membership->getPortrait();
                     break;
@@ -451,7 +451,7 @@ class Project extends AbstractEntity
             }
             $persons[] = ['member' => $leader, 'portrait' => $portrait, 'isLeader' => true];
         }
-        foreach ($this->getMemberships() as $membership) {
+        foreach ($this->getMembers() as $membership) {
             $member = $membership->getMember();
             if (!$member instanceof Member) {
                 continue;

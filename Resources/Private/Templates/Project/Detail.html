@@ -82,7 +82,7 @@
             </section>
         </f:if>
 
-        <f:if condition="{project.memberships}">
+        <f:if condition="{project.members}">
             <section class="sailingprojects-detail__members">
                 <h2>{f:translate(key: 'detail.members')}</h2>
                 <f:comment>Eine Zeile mit allen Teammitgliedern nebeneinander; Name per Mouseover-Tooltip. Klick öffnet eine Lightbox mit Personendetails.</f:comment>
@@ -98,7 +98,7 @@
                     </ul>
                 </f:if>
                 <ul>
-                    <f:for each="{project.memberships}" as="membership">
+                    <f:for each="{project.members}" as="membership">
                         <f:if condition="{membership.member}">
                             <li>
                                 {membership.member.fullName}

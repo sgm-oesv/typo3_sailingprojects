@@ -14,7 +14,7 @@ use TYPO3\CMS\Extbase\DomainObject\AbstractEntity;
  */
 class Membership extends AbstractEntity
 {
-    #[ORM\ManyToOne(targetEntity: Project::class, inversedBy: 'memberships')]
+    #[ORM\ManyToOne(targetEntity: Project::class, inversedBy: 'members')]
     protected ?Project $project = null;
 
     #[ORM\ManyToOne(targetEntity: Member::class)]

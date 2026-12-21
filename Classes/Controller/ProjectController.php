@@ -191,7 +191,7 @@ final class ProjectController extends ActionController
     {
         $this->assignDetailPid();
         $memberUids = [];
-        foreach ($project->getMemberships() as $membership) {
+        foreach ($project->getMembers() as $membership) {
             $member = $membership->getMember();
             if ($member !== null) {
                 $memberUids[] = $member->getUid();
@@ -256,7 +256,7 @@ final class ProjectController extends ActionController
         // 1) Leader (mit Membership-Daten, falls vorhanden)
         foreach ($project->getLeaders() as $leader) {
             $membership = null;
-            foreach ($project->getMemberships() as $m) {
+            foreach ($project->getMembers() as $m) {
                 if ($m->getMember()?->getUid() === $leader->getUid()) {
                     $membership = $m;
                     break;
@@ -265,7 +265,7 @@ final class ProjectController extends ActionController
             $addPerson($leader, $membership, true);
         }
         // 2) Alle übrigen Mitglieder
-        foreach ($project->getMemberships() as $membership) {
+        foreach ($project->getMembers() as $membership) {
             $member = $membership->getMember();
             if ($member !== null) {
                 $addPerson($member, $membership, isset($leaderUids[(int)$member->getUid()]));
