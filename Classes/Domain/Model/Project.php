@@ -347,10 +347,10 @@ class Project extends AbstractEntity
         return $this->members ??= new ObjectStorage();
     }
 
-    public function addMembership(Membership $membership): void
+    public function addMember(Membership $membership): void
     {
         $membership->setProject($this);
-        $this->memberships->attach($membership);
+        $this->members->attach($membership);
     }
 
     public function removeMember(Membership $membership): void
