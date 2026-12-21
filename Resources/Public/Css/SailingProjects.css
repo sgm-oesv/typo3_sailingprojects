@@ -470,8 +470,10 @@
 .sailingprojects-avatar {
     position: relative;
     display: inline-flex;
+    flex: 0 0 auto;
     width: 36px;
     height: 36px;
+    aspect-ratio: 1 / 1;
 }
 
 .sailingprojects-table .sailingprojects-avatar {
@@ -665,4 +667,19 @@
 
 .sailingprojects-detail__team .sailingprojects-avatar__img--placeholder {
     font-size: 22px;
+}
+
+/* --- Runde Buttons/Avatare immer 1:1 (nie Oval) --- */
+.sailingprojects-slider__nav,
+.sailingprojects-lightbox__close,
+.sailingprojects-row__arrow {
+    padding: 0;
+    box-sizing: border-box;
+    aspect-ratio: 1 / 1;
+    flex: 0 0 auto;
+}
+
+.sailingprojects-avatar__img,
+.sailingprojects-lightbox__image {
+    aspect-ratio: 1 / 1;
 }

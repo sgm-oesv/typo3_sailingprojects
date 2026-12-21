@@ -1,7 +1,7 @@
 <f:comment>Runder Personen-Avatar (Portrait oder Platzhalter); Name erscheint bei Mouseover als Tooltip. Wird in Kachel (Card) und Tabellenzeile (Row) verwendet.</f:comment>
 <span class="sailingprojects-avatar {f:if(condition: '{person.isLeader}', then: 'sailingprojects-avatar--leader')}">
     <f:if condition="{person.portrait}">
-        <f:image image="{person.portrait}" alt="{person.member.fullName}" width="72c" class="sailingprojects-avatar__img" />
+        <f:image image="{person.portrait}" alt="{person.member.fullName}" width="72c" height="72c" class="sailingprojects-avatar__img" />
     </f:if>
     <f:else>
         <span class="sailingprojects-avatar__img sailingprojects-avatar__img--placeholder" aria-hidden="true">{person.member.initials}</span>
