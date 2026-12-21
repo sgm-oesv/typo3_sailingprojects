@@ -85,13 +85,18 @@
         <f:if condition="{project.memberships}">
             <section class="sailingprojects-detail__members">
                 <h2>{f:translate(key: 'detail.members')}</h2>
+                <f:comment>Eine Zeile mit allen Teammitgliedern nebeneinander; Name per Mouseover-Tooltip. Klick-Verhalten (Personen-Detail) folgt später.</f:comment>
+                <f:if condition="{project.teamPersons}">
+                    <ul class="sailingprojects-detail__team">
+                        <f:for each="{project.teamPersons}" as="person">
+                            <li><f:render partial="Project/PersonAvatar" arguments="{person: person}" /></li>
+                        </f:for>
+                    </ul>
+                </f:if>
                 <ul>
                     <f:for each="{project.memberships}" as="membership">
                         <f:if condition="{membership.member}">
                             <li>
-                                <f:if condition="{membership.portrait}">
-                                    <f:image image="{membership.portrait}" alt="{membership.member.fullName}" width="100c" class="sailingprojects-detail__portrait" />
-                                </f:if>
                                 {membership.member.fullName}
                                 <f:if condition="{membership.nickname}">
                                     („{membership.nickname}“)
