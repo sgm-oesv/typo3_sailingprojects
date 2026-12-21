@@ -40,3 +40,10 @@ ExtensionUtility::configurePlugin(
     [],
     ExtensionUtility::PLUGIN_TYPE_CONTENT_ELEMENT,
 );
+ExtensionUtility::configurePlugin(
+    'Sailingprojects',
+    'ProjectUisvKader',
+    [ProjectController::class => ['uisv']],
+    [],
+    ExtensionUtility::PLUGIN_TYPE_CONTENT_ELEMENT,
+);

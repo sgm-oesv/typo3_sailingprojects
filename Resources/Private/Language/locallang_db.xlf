@@ -258,6 +258,12 @@
             <trans-unit id="flexform.detailPid.description" xml:space="preserve">
                 <source>All project links point to this page (readable URLs /projekt/{slug}). 0 = current page.</source>
             </trans-unit>
+            <trans-unit id="wizard.projectuisvkader.title" xml:space="preserve">
+                <source>UISV-Kader</source>
+            </trans-unit>
+            <trans-unit id="wizard.projectuisvkader.description" xml:space="preserve">
+                <source>Tile view of projects (no list-view toggle)</source>
+            </trans-unit>
         </body>
     </file>
 </xliff>

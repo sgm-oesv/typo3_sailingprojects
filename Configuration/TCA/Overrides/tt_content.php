@@ -13,6 +13,7 @@ $plugins = [
     'ProjectDetail' => ['wizard.projectdetail.title', 'wizard.projectdetail.description'],
     'ProjectSlider' => ['wizard.projectslider.title', 'wizard.projectslider.description'],
     'ProjectFeatured' => ['wizard.projectfeatured.title', 'wizard.projectfeatured.description'],
+    'ProjectUisvKader' => ['wizard.projectuisvkader.title', 'wizard.projectuisvkader.description'],
 ];
 
 $flexForm = 'FILE:EXT:sailingprojects/Configuration/FlexForms/Plugin.xml';

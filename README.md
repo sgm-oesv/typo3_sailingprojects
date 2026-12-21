@@ -88,6 +88,7 @@ Inhaltselemente im Wizard unter dem eigenen Tab **„Sailing Projects"** (via `E
 | Sailingprojects – ProjectDetail (`sailingprojects_projectdetail`) | `Project::detail` | Detailseite eines Projekts inkl. „Ähnliche Projekte" und „Andere Projekte der Teammitglieder" |
 | Sailingprojects – ProjectSlider (`sailingprojects_projectslider`) | `Project::slider` | Slider mit gefeatureten Projekten (Fallback: neueste Projekte), Pfeil-Navigation, verlinkt auf Detail |
 | Sailingprojects – ProjectFeatured (`sailingprojects_projectfeatured`) | `Project::featured` | Ein gefeaturetes Projekt mit mehr Infos und Verlinkung auf die Detailseite |
+| Sailingprojects – UISV-Kader (`sailingprojects_projectuisvkader`) | `Project::uisv` | Kachelansicht (Tile view) ohne Umschaltung zum List-View; Projekttypen über FlexForm-Checkboxen wählbar |
 
 ## Lesbare URLs (Routing)
 

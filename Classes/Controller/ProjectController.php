@@ -128,6 +128,33 @@ final class ProjectController extends ActionController
                 'area' => $area ?? '',
                 'areaChecked' => $areaChecked,
                 'view' => $view === 'grid' ? 'grid' : 'list',
+                'showViewToggle' => true,
+            ]);
+        return $this->htmlResponse();
+    }
+
+    /**
+     * UISV-Kader: immer Kachelansicht (Tile view), ohne Umschaltmöglichkeit zum List-View.
+     */
+    public function uisvAction(?string $search = null, ?string $area = null): ResponseInterface
+    {
+        $this->assignDetailPid();
+        $areaInt = ($area !== null && $area !== '') ? (int)$area : null;
+        $allowedAreas = $this->getSelectedAreas();
+        $projects = $this->projectRepository->findFiltered($search, $areaInt, 'date-desc', $allowedAreas);
+
+        $areaChecked = [];
+        foreach (range(0, 6) as $a) {
+            $areaChecked[$a] = ($areaInt !== null && $areaInt === $a);
+        }
+
+        $this->view->assignMultiple([
+                'projects' => $projects,
+                'search' => $search ?? '',
+                'area' => $area ?? '',
+                'areaChecked' => $areaChecked,
+                'view' => 'grid',
+                'showViewToggle' => false,
             ]);
         return $this->htmlResponse();
     }
