@@ -7,6 +7,7 @@ namespace Sgmoesv\Sailingprojects\Controller;
 use Psr\Http\Message\ResponseInterface;
 use Sgmoesv\Sailingprojects\Domain\Model\Project;
 use TYPO3\CMS\Core\Database\ConnectionPool;
+use TYPO3\CMS\Core\Log\LogManager;
 use TYPO3\CMS\Core\Service\FlexFormService;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use Sgmoesv\Sailingprojects\Domain\Repository\ProjectRepository;
@@ -64,8 +65,15 @@ final class ProjectController extends ActionController
      */
     protected function getFlexformValue(string $key): mixed
     {
+        $flexformXml = '';
         $contentObject = $this->request->getAttribute('currentContentObject');
-        $flexformXml = (string)($contentObject?->data['pi_flexform'] ?? '');
+        if ($contentObject !== null) {
+            $flexformXml = (string)($contentObject->data['pi_flexform'] ?? '');
+        }
+        if ($flexformXml === '' && method_exists($this->configurationManager, 'getContentObject')) {
+            $cObj = $this->configurationManager->getContentObject();
+            $flexformXml = (string)($cObj?->data['pi_flexform'] ?? '');
+        }
         if ($flexformXml === '') {
             return null;
         }
@@ -131,8 +139,14 @@ final class ProjectController extends ActionController
             }
         }
         // nur definierte Bereichswerte (0-6); ungültige/leere Auswahl = alle ausgeben
-        $areas = array_intersect(array_unique($areas), range(0, 6));
-        return array_values($areas);
+        $valid = array_intersect(array_unique($areas), range(0, 6));
+        if ($areas !== [] && $valid === []) {
+            GeneralUtility::makeInstance(LogManager::class)->getLogger(__CLASS__)->warning(
+                'sailingprojects: ungueltiger FlexForm-Wert settings.areas wird ignoriert (erwartet: 0-6). Rohwert: ' . json_encode($raw),
+                ['raw' => $raw]
+            );
+        }
+        return array_values($valid);
     }
 
     /**

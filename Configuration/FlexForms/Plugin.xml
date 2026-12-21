@@ -27,7 +27,9 @@
                         <label>LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:flexform.settings.areas</label>
                         <description>Nur Projekte dieser Typen/Bereiche werden ausgegeben. Leer = alle.</description>
                         <config>
-                            <type>check</type>
+                            <type>select</type>
+                            <renderType>selectCheckBox</renderType>
+                            <multiple>1</multiple>
                             <items type="array">
                                 <numIndex index="0">
                                     <label>LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_project.area.0</label>
