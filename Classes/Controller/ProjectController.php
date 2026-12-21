@@ -134,9 +134,9 @@ final class ProjectController extends ActionController
     }
 
     /**
-     * UISV-Kader: immer Kachelansicht (Tile view), ohne Umschaltmöglichkeit zum List-View.
+     * OeSV-Kader: immer Kachelansicht (Tile view), ohne Umschaltmöglichkeit zum List-View.
      */
-    public function uisvAction(?string $search = null, ?string $area = null): ResponseInterface
+    public function oesvAction(?string $search = null, ?string $area = null): ResponseInterface
     {
         $this->assignDetailPid();
         $areaInt = ($area !== null && $area !== '') ? (int)$area : null;

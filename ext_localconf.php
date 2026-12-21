@@ -42,8 +42,8 @@ ExtensionUtility::configurePlugin(
 );
 ExtensionUtility::configurePlugin(
     'Sailingprojects',
-    'ProjectUisvKader',
-    [ProjectController::class => ['uisv']],
+    'ProjectOesvKader',
+    [ProjectController::class => ['oesv']],
     [],
     ExtensionUtility::PLUGIN_TYPE_CONTENT_ELEMENT,
 );
