@@ -167,6 +167,7 @@ final class ProjectController extends ActionController
                 'endDate' => $membership?->getEndDate(),
                 'isLeader' => $isLeader,
                 'otherProjects' => $this->projectRepository->findOtherProjectsOfMembers([$uid], $project->getUid()),
+                'results' => $this->projectRepository->findResultsOfMember($uid),
             ];
         };
 

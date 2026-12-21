@@ -126,6 +126,18 @@
             <trans-unit id="tx_sailingprojects_domain_model_member.world_sailing_id" xml:space="preserve">
                 <source>World Sailing ID</source>
             </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_member.social_youtube" xml:space="preserve">
+                <source>YouTube</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_member.social_facebook" xml:space="preserve">
+                <source>Facebook</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_member.social_instagram" xml:space="preserve">
+                <source>Instagram</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_member.social_linkedin" xml:space="preserve">
+                <source>LinkedIn</source>
+            </trans-unit>
             <trans-unit id="tx_sailingprojects_domain_model_membership" xml:space="preserve">
                 <source>Project membership (relation project + member)</source>
             </trans-unit>

@@ -215,6 +215,10 @@
                 <source>Other projects of this person</source>
                 <target>Weitere Projekte dieser Person</target>
             </trans-unit>
+            <trans-unit id="detail.lightbox.results" xml:space="preserve">
+                <source>Regatta results</source>
+                <target>Regatta-Ergebnisse</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>

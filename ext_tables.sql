@@ -55,6 +55,10 @@ CREATE TABLE tx_sailingprojects_domain_model_member (
 	last_name varchar(255) DEFAULT '' NOT NULL,
 	oesv_id varchar(255) DEFAULT '' NOT NULL,
 	world_sailing_id varchar(255) DEFAULT '' NOT NULL,
+	social_youtube text,
+	social_facebook text,
+	social_instagram text,
+	social_linkedin text,
 
 	PRIMARY KEY (uid),
 	KEY parent (pid),

@@ -20,6 +20,14 @@ class Member extends AbstractEntity
 
     protected string $worldSailingId = '';
 
+    protected string $socialYoutube = '';
+
+    protected string $socialFacebook = '';
+
+    protected string $socialInstagram = '';
+
+    protected string $socialLinkedin = '';
+
     public function getFirstName(): string
     {
         return $this->firstName;
@@ -63,5 +71,45 @@ class Member extends AbstractEntity
     public function setWorldSailingId(string $worldSailingId): void
     {
         $this->worldSailingId = $worldSailingId;
+    }
+
+    public function getSocialYoutube(): string
+    {
+        return $this->socialYoutube;
+    }
+
+    public function setSocialYoutube(string $socialYoutube): void
+    {
+        $this->socialYoutube = $socialYoutube;
+    }
+
+    public function getSocialFacebook(): string
+    {
+        return $this->socialFacebook;
+    }
+
+    public function setSocialFacebook(string $socialFacebook): void
+    {
+        $this->socialFacebook = $socialFacebook;
+    }
+
+    public function getSocialInstagram(): string
+    {
+        return $this->socialInstagram;
+    }
+
+    public function setSocialInstagram(string $socialInstagram): void
+    {
+        $this->socialInstagram = $socialInstagram;
+    }
+
+    public function getSocialLinkedin(): string
+    {
+        return $this->socialLinkedin;
+    }
+
+    public function setSocialLinkedin(string $socialLinkedin): void
+    {
+        $this->socialLinkedin = $socialLinkedin;
     }
 }

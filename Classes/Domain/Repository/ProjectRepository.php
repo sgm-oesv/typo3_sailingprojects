@@ -117,6 +117,69 @@ class ProjectRepository extends Repository
     }
 
     /**
+     * Regatta-Ergebnisse einer Person über alle Projekte, in denen sie eine
+     * Membership hat – eingeschränkt auf den Zeitraum der jeweiligen
+     * Mitgliedschaft: Ergebnis-Datum muss zwischen m.start_date und m.end_date
+     * liegen; ohne m.end_date werden alle Ergebnisse ab m.start_date genommen
+     * (bzw. alle, wenn auch m.start_date fehlt). Ergebnisse ohne Datum werden
+     * übernommen (Projektbezug genügt).
+     *
+     * @return array<int, array{eventTitle: string, country: string, placing: ?int, dateLabel: string, projectTitle: string}>
+     */
+    public function findResultsOfMember(int $memberUid): array
+    {
+        $queryBuilder = GeneralUtility::makeInstance(ConnectionPool::class)
+            ->getQueryBuilderForTable('tx_sailingprojects_domain_model_result');
+        $rows = $queryBuilder
+            ->select(
+                'r.event_title', 'r.country', 'r.placing', 'r.start_date', 'r.end_date',
+                'p.title AS project_title', 'm.start_date AS m_start', 'm.end_date AS m_end'
+            )
+            ->from('tx_sailingprojects_domain_model_result', 'r')
+            ->innerJoin('r', 'tx_sailingprojects_domain_model_membership', 'm', 'm.project = r.project')
+            ->innerJoin('r', 'tx_sailingprojects_domain_model_project', 'p', 'p.uid = r.project')
+            ->where(
+                $queryBuilder->expr()->eq('m.member', $queryBuilder->createNamedParameter($memberUid)),
+                $queryBuilder->expr()->eq('r.deleted', 0),
+                $queryBuilder->expr()->eq('m.deleted', 0),
+                $queryBuilder->expr()->eq('p.deleted', 0),
+                $queryBuilder->expr()->eq('p.hidden', 0)
+            )
+            ->orderBy('r.start_date', 'DESC')
+            ->addOrderBy('r.uid', 'DESC')
+            ->executeQuery()
+            ->fetchAllAssociative();
+
+        $results = [];
+        foreach ($rows as $row) {
+            $resDate = null;
+            if (!empty($row['start_date'])) {
+                $resDate = new \DateTimeImmutable((string)$row['start_date']);
+            } elseif (!empty($row['end_date'])) {
+                $resDate = new \DateTimeImmutable((string)$row['end_date']);
+            }
+            $mStart = !empty($row['m_start']) ? new \DateTimeImmutable((string)$row['m_start']) : null;
+            $mEnd = !empty($row['m_end']) ? new \DateTimeImmutable((string)$row['m_end']) : null;
+            if ($resDate !== null) {
+                if ($mStart !== null && $resDate < $mStart) {
+                    continue;
+                }
+                if ($mEnd !== null && $resDate > $mEnd) {
+                    continue;
+                }
+            }
+            $results[] = [
+                'eventTitle' => (string)$row['event_title'],
+                'country' => (string)$row['country'],
+                'placing' => ($row['placing'] !== null && $row['placing'] !== '') ? (int)$row['placing'] : null,
+                'dateLabel' => $resDate !== null ? $resDate->format('d.m.Y') : '',
+                'projectTitle' => (string)$row['project_title'],
+            ];
+        }
+        return $results;
+    }
+
+    /**
      * @return array<string, string>
      */
     private function getOrderings(string $sort): array

@@ -267,6 +267,26 @@
                             <f:if condition="{personDetail.member.worldSailingId}"> \u2014 {f:translate(key: 'detail.member.world_sailing_id')}: {personDetail.member.worldSailingId}</f:if>
                         </p>
                     </f:if>
+                    <f:if condition="{personDetail.member.socialYoutube} || {personDetail.member.socialFacebook} || {personDetail.member.socialInstagram} || {personDetail.member.socialLinkedin}">
+                        <p class="sailingprojects-lightbox__social">
+                            <f:if condition="{personDetail.member.socialYoutube}"><a href="{personDetail.member.socialYoutube}" target="_blank" rel="noopener noreferrer">YouTube</a> </f:if>
+                            <f:if condition="{personDetail.member.socialFacebook}"><a href="{personDetail.member.socialFacebook}" target="_blank" rel="noopener noreferrer">Facebook</a> </f:if>
+                            <f:if condition="{personDetail.member.socialInstagram}"><a href="{personDetail.member.socialInstagram}" target="_blank" rel="noopener noreferrer">Instagram</a> </f:if>
+                            <f:if condition="{personDetail.member.socialLinkedin}"><a href="{personDetail.member.socialLinkedin}" target="_blank" rel="noopener noreferrer">LinkedIn</a></f:if>
+                        </p>
+                    </f:if>
+                    <f:if condition="{personDetail.results}">
+                        <h4>{f:translate(key: 'detail.lightbox.results')}</h4>
+                        <ul class="sailingprojects-lightbox__results">
+                            <f:for each="{personDetail.results}" as="result">
+                                <li>
+                                    <f:if condition="{result.placing}"><strong>{result.placing}.</strong> </f:if>
+                                    {result.eventTitle}<f:if condition="{result.country}"> ({result.country})</f:if><f:if condition="{result.dateLabel}"> – {result.dateLabel}</f:if>
+                                    <f:if condition="{result.projectTitle}"><br /><small>{result.projectTitle}</small></f:if>
+                                </li>
+                            </f:for>
+                        </ul>
+                    </f:if>
                     <f:if condition="{personDetail.otherProjects}">
                         <h4>{f:translate(key: 'detail.lightbox.other_projects')}</h4>
                         <ul class="sailingprojects-lightbox__projects">

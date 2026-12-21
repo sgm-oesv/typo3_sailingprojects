@@ -21,7 +21,8 @@ return [
     'types' => [
         '1' => [
             'showitem' => '
-                first_name, last_name, oesv_id, world_sailing_id
+                first_name, last_name, oesv_id, world_sailing_id,
+                --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:social, social_youtube, social_facebook, social_instagram, social_linkedin
             ',
         ],
     ],
@@ -56,6 +57,42 @@ return [
                 'type' => 'input',
                 'eval' => 'trim',
                 'max' => 255,
+            ],
+        ],
+        'social_youtube' => [
+            'label' => 'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_member.social_youtube',
+            'config' => [
+                'type' => 'input',
+                'eval' => 'trim',
+                'max' => 2048,
+                'placeholder' => 'https://...',
+            ],
+        ],
+        'social_facebook' => [
+            'label' => 'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_member.social_facebook',
+            'config' => [
+                'type' => 'input',
+                'eval' => 'trim',
+                'max' => 2048,
+                'placeholder' => 'https://...',
+            ],
+        ],
+        'social_instagram' => [
+            'label' => 'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_member.social_instagram',
+            'config' => [
+                'type' => 'input',
+                'eval' => 'trim',
+                'max' => 2048,
+                'placeholder' => 'https://...',
+            ],
+        ],
+        'social_linkedin' => [
+            'label' => 'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_member.social_linkedin',
+            'config' => [
+                'type' => 'input',
+                'eval' => 'trim',
+                'max' => 2048,
+                'placeholder' => 'https://...',
             ],
         ],
     ],

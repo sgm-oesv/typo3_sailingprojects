@@ -162,6 +162,9 @@
             <trans-unit id="detail.lightbox.other_projects" xml:space="preserve">
                 <source>Other projects of this person</source>
             </trans-unit>
+            <trans-unit id="detail.lightbox.results" xml:space="preserve">
+                <source>Regatta results</source>
+            </trans-unit>
         </body>
     </file>
 </xliff>
