@@ -1,20 +1,16 @@
 <f:comment>Inhalt der Projektliste (List-View und OeSV-Kader) – wird von List.html und Oesv.html gerendert.</f:comment>
     <f:comment>Titel kommt aus dem Content-Element (Header), nicht aus dem Plugin</f:comment>
+    <f:comment>Eine Zeile: Suche + Ansicht-Umschaltung; mit JS wird live gefiltert (Enter laedt nicht neu)</f:comment>
     <form method="get" action="{f:uri.action(action: 'list')}" class="sailingprojects-filter" data-sailingprojects-filter role="search">
         <input type="search" name="tx_sailingprojects_project[search]" value="{search}" placeholder="{f:translate(key: 'list.search.placeholder')}" aria-label="{f:translate(key: 'list.search')}" data-sailingprojects-search class="sailingprojects-filter__input" />
-
-                <input type="hidden" name="tx_sailingprojects_project[view]" value="{view}" />
-        <f:comment>Submit nur als Fallback ohne JavaScript; mit JS wird live gefiltert, Enter lädt nicht neu</f:comment>
-        <button type="submit" class="sailingprojects-filter__submit">{f:translate(key: 'list.search')}</button>
+        <input type="hidden" name="tx_sailingprojects_project[view]" value="{view}" />
+        <f:if condition="{showViewToggle}">
+            <span class="sailingprojects-viewtoggle">
+                <f:link.action action="list" arguments="{search: search, area: area, view: 'list'}" class="{f:if(condition: '{view} == \'list\'', then: 'sailingprojects-viewtoggle__active')}">{f:translate(key: 'list.view.list')}</f:link.action>
+                <f:link.action action="list" arguments="{search: search, area: area, view: 'grid'}" class="{f:if(condition: '{view} == \'grid\'', then: 'sailingprojects-viewtoggle__active')}">{f:translate(key: 'list.view.grid')}</f:link.action>
+            </span>
+        </f:if>
     </form>
-
-    <f:if condition="{showViewToggle}">
-        <p class="sailingprojects-viewtoggle">
-            <f:link.action action="list" arguments="{search: search, area: area, view: 'list'}" class="{f:if(condition: '{view} == \'list\'', then: 'sailingprojects-viewtoggle__active')}">{f:translate(key: 'list.view.list')}</f:link.action>
-            |
-            <f:link.action action="list" arguments="{search: search, area: area, view: 'grid'}" class="{f:if(condition: '{view} == \'grid\'', then: 'sailingprojects-viewtoggle__active')}">{f:translate(key: 'list.view.grid')}</f:link.action>
-        </p>
-    </f:if>
 
     <f:if condition="{projects}">
         <f:then>

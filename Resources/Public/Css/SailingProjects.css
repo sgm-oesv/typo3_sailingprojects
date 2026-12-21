@@ -4,7 +4,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: 1rem;
-    align-items: end;
+    align-items: center;
     margin-bottom: 1rem;
     padding: 0.75rem 1rem;
     background: #f5f7fa;
@@ -27,9 +27,9 @@
 }
 
 .sailingprojects-viewtoggle {
-    display: flex;
+    display: inline-flex;
     gap: 0.5rem;
-    margin-bottom: 1rem;
+    align-items: center;
 }
 
 .sailingprojects-viewtoggle a {
@@ -45,10 +45,6 @@
     background: #0b2f5c;
     border-color: #0b2f5c;
     color: #fff;
-}
-
-.sailingprojects-filter__submit {
-    cursor: pointer;
 }
 
 .sailingprojects-table {

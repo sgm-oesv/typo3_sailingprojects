@@ -31,7 +31,9 @@ document.addEventListener('DOMContentLoaded', function () {
         var q = searchInput ? searchInput.value.trim().toLowerCase() : '';
         var visible = 0;
         items.forEach(function (el) {
-            var match = q === '' || el.textContent.toLowerCase().indexOf(q) !== -1;
+            // data-search enthaelt Projekttitel, Bereich und Personennamen; Fallback: sichtbarer Text
+            var haystack = (el.getAttribute('data-search') || el.textContent).toLowerCase();
+            var match = q === '' || haystack.indexOf(q) !== -1;
             el.style.display = match ? '' : 'none';
             if (match) {
                 visible++;
