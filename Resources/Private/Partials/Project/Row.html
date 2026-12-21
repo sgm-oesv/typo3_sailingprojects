@@ -10,11 +10,13 @@
         </f:if>
     </td>
     <td>
-        <f:for each="{project.memberships}" as="membership" iteration="memberIterator">
-            <f:if condition="{membership.member}">
-                {membership.member.fullName}<f:if condition="{memberIterator.isLast} == 0">, </f:if>
-            </f:if>
-        </f:for>
+        <f:if condition="{project.teamPersons}">
+            <span class="sailingprojects-row__team">
+                <f:for each="{project.teamPersons}" as="person">
+                    <f:render partial="Project/PersonAvatar" arguments="{person: person}" />
+                </f:for>
+            </span>
+        </f:if>
     </td>
     <td>{f:translate(key: 'area.{project.area}')}</td>
     <td class="sailingprojects-row__action">
