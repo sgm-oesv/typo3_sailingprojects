@@ -85,11 +85,15 @@
         <f:if condition="{project.memberships}">
             <section class="sailingprojects-detail__members">
                 <h2>{f:translate(key: 'detail.members')}</h2>
-                <f:comment>Eine Zeile mit allen Teammitgliedern nebeneinander; Name per Mouseover-Tooltip. Klick-Verhalten (Personen-Detail) folgt später.</f:comment>
-                <f:if condition="{project.teamPersons}">
+                <f:comment>Eine Zeile mit allen Teammitgliedern nebeneinander; Name per Mouseover-Tooltip. Klick öffnet eine Lightbox mit Personendetails.</f:comment>
+                <f:if condition="{personDetails}">
                     <ul class="sailingprojects-detail__team">
-                        <f:for each="{project.teamPersons}" as="person">
-                            <li><f:render partial="Project/PersonAvatar" arguments="{person: person}" /></li>
+                        <f:for each="{personDetails}" as="personDetail" key="memberUid">
+                            <li>
+                                <button type="button" class="sailingprojects-detail__team-open" data-lightbox-target="sp-person-{memberUid}" aria-label="{f:translate(key: 'detail.lightbox.open', arguments: {0: personDetail.member.fullName})}">
+                                    <f:render partial="Project/PersonAvatar" arguments="{person: personDetail}" />
+                                </button>
+                            </li>
                         </f:for>
                     </ul>
                 </f:if>
@@ -231,5 +235,48 @@
                 </ul>
             </section>
         </f:if>
+        <f:comment>Lightbox je Person (wird per Klick auf den Avatar geöffnet)</f:comment>
+        <f:for each="{personDetails}" as="personDetail" key="memberUid">
+            <div class="sailingprojects-lightbox" id="sp-person-{memberUid}" hidden role="dialog" aria-modal="true" aria-label="{personDetail.member.fullName}">
+                <div class="sailingprojects-lightbox__backdrop" data-lightbox-close></div>
+                <div class="sailingprojects-lightbox__box">
+                    <button type="button" class="sailingprojects-lightbox__close" data-lightbox-close aria-label="{f:translate(key: 'detail.lightbox.close')}">×</button>
+                    <f:if condition="{personDetail.portrait}">
+                        <f:image image="{personDetail.portrait}" alt="{personDetail.member.fullName}" width="320c" class="sailingprojects-lightbox__image" />
+                    </f:if>
+                    <h3 class="sailingprojects-lightbox__name">{personDetail.member.fullName}<f:if condition="{personDetail.isLeader}"> ★</f:if></h3>
+                    <f:if condition="{personDetail.nickname}">
+                        <p class="sailingprojects-lightbox__nickname">„{personDetail.nickname}“</p>
+                    </f:if>
+                    <f:if condition="{personDetail.tasks}">
+                        <p class="sailingprojects-lightbox__tasks"><strong>{f:translate(key: 'detail.member.tasks')}:</strong> {personDetail.tasks -> f:format.nl2br()}</p>
+                    </f:if>
+                    <f:if condition="{personDetail.startDate}">
+                        <p class="sailingprojects-lightbox__period">
+                            <f:if condition="{personDetail.endDate}">
+                                {f:translate(key: 'detail.member.period', arguments: {0: '{personDetail.startDate -> f:format.date(format: \'d.m.Y\')}', 1: '{personDetail.endDate -> f:format.date(format: \'d.m.Y\')}'})}
+                            </f:if>
+                            <f:else>
+                                {f:translate(key: 'detail.member.period.open', arguments: {0: '{personDetail.startDate -> f:format.date(format: \'d.m.Y\')}'})}
+                            </f:else>
+                        </p>
+                    </f:if>
+                    <f:if condition="{personDetail.member.oesvId} || {personDetail.member.worldSailingId}">
+                        <p class="sailingprojects-lightbox__ids">
+                            <f:if condition="{personDetail.member.oesvId}">\u2014 {f:translate(key: 'detail.member.oesv_id')}: {personDetail.member.oesvId}</f:if>
+                            <f:if condition="{personDetail.member.worldSailingId}"> \u2014 {f:translate(key: 'detail.member.world_sailing_id')}: {personDetail.member.worldSailingId}</f:if>
+                        </p>
+                    </f:if>
+                    <f:if condition="{personDetail.otherProjects}">
+                        <h4>{f:translate(key: 'detail.lightbox.other_projects')}</h4>
+                        <ul class="sailingprojects-lightbox__projects">
+                            <f:for each="{personDetail.otherProjects}" as="otherProject">
+                                <li><f:link.action action="detail" pageUid="{detailPid}" arguments="{project: otherProject}">{otherProject.title}</f:link.action></li>
+                            </f:for>
+                        </ul>
+                    </f:if>
+                </div>
+            </div>
+        </f:for>
     </article>
 </f:section>

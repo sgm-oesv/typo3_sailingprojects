@@ -153,6 +153,15 @@
             <trans-unit id="featured.more" xml:space="preserve">
                 <source>More about this project</source>
             </trans-unit>
+            <trans-unit id="detail.lightbox.open" xml:space="preserve">
+                <source>Show details for %s</source>
+            </trans-unit>
+            <trans-unit id="detail.lightbox.close" xml:space="preserve">
+                <source>Close</source>
+            </trans-unit>
+            <trans-unit id="detail.lightbox.other_projects" xml:space="preserve">
+                <source>Other projects of this person</source>
+            </trans-unit>
         </body>
     </file>
 </xliff>

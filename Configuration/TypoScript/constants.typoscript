@@ -13,6 +13,8 @@ plugin.tx_sailingprojects {
         jsFile = EXT:sailingprojects/Resources/Public/JavaScript/Slider.js
         # Live-Suche + Tabellen-Sortierung in der Listenansicht
         jsListFile = EXT:sailingprojects/Resources/Public/JavaScript/List.js
+        # Lightbox (Personen-Details im Projekt-Detail-View)
+        jsLightboxFile = EXT:sailingprojects/Resources/Public/JavaScript/Lightbox.js
         # UID der Seite mit dem Detail-View (0 = aktuelle Seite); pro Content-Element im FlexForm uebersteuerbar
         detailPage =
     }

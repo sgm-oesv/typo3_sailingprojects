@@ -529,3 +529,94 @@
     width: 64px;
     height: 64px;
 }
+
+/* --- Lightbox (Personen-Details im Detail-View) --- */
+.sailingprojects-detail__team-open {
+    border: 0;
+    background: none;
+    padding: 0;
+    cursor: pointer;
+    border-radius: 50%;
+}
+
+.sailingprojects-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sailingprojects-lightbox[hidden] {
+    display: none;
+}
+
+.sailingprojects-lightbox__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(11, 47, 92, 0.55);
+}
+
+.sailingprojects-lightbox__box {
+    position: relative;
+    background: #fff;
+    border-radius: 8px;
+    padding: 1.5rem;
+    max-width: 420px;
+    width: calc(100% - 2rem);
+    max-height: 85vh;
+    overflow: auto;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+}
+
+.sailingprojects-lightbox__image {
+    display: block;
+    width: 160px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    box-shadow: 0 0 0 1px #c8cfd8;
+    margin-bottom: 0.75rem;
+}
+
+.sailingprojects-lightbox__name {
+    margin: 0 0 0.25rem;
+}
+
+.sailingprojects-lightbox__nickname {
+    margin: 0 0 0.5rem;
+}
+
+.sailingprojects-lightbox__tasks,
+.sailingprojects-lightbox__period,
+.sailingprojects-lightbox__ids {
+    margin: 0 0 0.5rem;
+}
+
+.sailingprojects-lightbox__projects {
+    list-style: none;
+    padding: 0;
+    margin: 0.25rem 0 0;
+}
+
+.sailingprojects-lightbox__close {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid #c8cfd8;
+    border-radius: 50%;
+    background: #fff;
+    cursor: pointer;
+    font-size: 1rem;
+    line-height: 1;
+}
+
+.sailingprojects-lightbox__close:hover {
+    background: #0b2f5c;
+    border-color: #0b2f5c;
+    color: #fff;
+}

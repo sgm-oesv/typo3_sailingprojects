@@ -127,10 +127,69 @@ final class ProjectController extends ActionController
         $this->view->assignMultiple([
                 'project' => $project,
                 'otherProjects' => $otherProjects,
+                'personDetails' => $this->buildPersonDetails($project),
                 'videoEmbedUrl' => self::youtubeEmbedUrl($project->getVideoUrl()),
                 'newsCategoryUids' => $newsCategoryUids,
             ]);
         return $this->htmlResponse();
+    }
+
+    /**
+     * Personen des Projekts für die Avatar-Zeile/Lightbox im Detail-View:
+     * Leader zuerst, dann Mitglieder – jede Person nur einmal, angereichert um
+     * die Mitgliedschafts-Daten (Spitzname, Aufgaben, Zeitraum) und die weiteren
+     * Projekte dieser Person.
+     *
+     * @return array<int, array{member: \Sgmoesv\Sailingprojects\Domain\Model\Member, portrait: mixed, nickname: string, tasks: string, startDate: ?\DateTimeImmutable, endDate: ?\DateTimeImmutable, isLeader: bool, otherProjects: mixed}>
+     */
+    private function buildPersonDetails(Project $project): array
+    {
+        $leaderUids = [];
+        foreach ($project->getLeaders() as $leader) {
+            $leaderUids[(int)$leader->getUid()] = true;
+        }
+
+        $personDetails = [];
+        $seen = [];
+
+        $addPerson = function (\Sgmoesv\Sailingprojects\Domain\Model\Member $member, $membership, bool $isLeader) use (&$personDetails, &$seen, $project) {
+            $uid = (int)$member->getUid();
+            if ($uid <= 0 || isset($seen[$uid])) {
+                return;
+            }
+            $seen[$uid] = true;
+            $personDetails[$uid] = [
+                'member' => $member,
+                'portrait' => $membership?->getPortrait(),
+                'nickname' => $membership?->getNickname() ?? '',
+                'tasks' => $membership?->getTasks() ?? '',
+                'startDate' => $membership?->getStartDate(),
+                'endDate' => $membership?->getEndDate(),
+                'isLeader' => $isLeader,
+                'otherProjects' => $this->projectRepository->findOtherProjectsOfMembers([$uid], $project->getUid()),
+            ];
+        };
+
+        // 1) Leader (mit Membership-Daten, falls vorhanden)
+        foreach ($project->getLeaders() as $leader) {
+            $membership = null;
+            foreach ($project->getMemberships() as $m) {
+                if ($m->getMember()?->getUid() === $leader->getUid()) {
+                    $membership = $m;
+                    break;
+                }
+            }
+            $addPerson($leader, $membership, true);
+        }
+        // 2) Alle übrigen Mitglieder
+        foreach ($project->getMemberships() as $membership) {
+            $member = $membership->getMember();
+            if ($member !== null) {
+                $addPerson($member, $membership, isset($leaderUids[(int)$member->getUid()]));
+            }
+        }
+
+        return $personDetails;
     }
 
     public function sliderAction(): ResponseInterface
