@@ -1,0 +1,20 @@
+# Lesbare Detail-URLs für EXT:sailingprojects – zum Einfügen in die config.yaml DER SITE
+# (Classic Mode: typo3conf/sites/<site-identifier>/config.yaml, unter dem Schlüssel `routeEnhancers:`).
+# Ergebnis: Detail-Links zeigen auf /projekt/{slug}/ statt auf ?tx_sailingprojects_projectdetail[project]=...
+# Nach dem Eintragen: TYPO3-Caches leeren (Maintenance -> Flush TYPO3 and PHP caches).
+routeEnhancers:
+  SailingprojectsDetail:
+    type: Plugin
+    extension: Sailingprojects
+    plugin: ProjectDetail
+    routes:
+      - routePath: '/projekt/{project-slug}'
+        _controller: 'Project::detail'
+        _arguments:
+          project-slug: project
+    defaultController: 'Project::detail'
+    aspects:
+      project-slug:
+        type: PersistedAliasMapper
+        tableName: 'tx_sailingprojects_domain_model_project'
+        routeFieldName: 'slug'

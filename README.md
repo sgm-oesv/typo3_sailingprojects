@@ -90,16 +90,21 @@ Inhaltselemente im Wizard unter dem eigenen Tab **„Sailing Projects"** (via `E
 | Sailingprojects – ProjectFeatured (`sailingprojects_projectfeatured`) | `Project::featured` | Ein gefeaturetes Projekt mit mehr Infos und Verlinkung auf die Detailseite |
 | Sailingprojects – OeSV-Kader (`sailingprojects_projectoesvkader`) | `Project::oesv` | Kachelansicht (Tile view) ohne Umschaltung zum List-View; Projekttypen über FlexForm-Checkboxen wählbar |
 
-## Lesbare URLs (Routing)
+## Lesbare URLs (Routing) – Detail: /projekt/{slug}/
 
-Das Site-Set bringt einen Route-Enhancer mit (`Configuration/TypoScript/Routing.typoscript`):
+Route-Enhancer gehören in die **Site-Konfiguration (config.yaml)**, nicht ins TypoScript.
+Zwei Wege:
+
+1. **Site-Set nutzen (ab TYPO3 v14.1 automatisch):** Site-Abhängigkeit `sgm-oesv/sailingprojects`
+   setzen – das Set liefert `route-enhancers.yaml` gleich mit (`/projekt/{slug}/`).
+2. **Ohne Site-Set (z. B. bestehende Site):** Inhalt von
+   `Resources/Private/Routing/route-enhancers.yaml` in die `config.yaml` der Site
+   (Classic Mode: `typo3conf/sites/<site>/config.yaml`) unter `routeEnhancers:` einfügen.
 
 - Detail-URLs: `/projekt/{slug}` (z. B. `/projekt/atlantik-ueberquerung-2025/`)
 - Der Slug wird automatisch aus dem Projekttitel generiert und ist im Backend anpassbar.
-
-Falls das Routing ohne Site-Set eingerichtet werden soll, Datei
-`Configuration/TypoScript/Routing.typoscript` in das page-TypoScript der Website
-(z. B. auf der Detail-Seite) inkludieren.
+- Alle Detail-Links (Liste, Kacheln, Slider, Featured, Lightbox) erzeugen dann automatisch die sprechende URL.
+- Nach jeder Routing-Änderung: **Caches leeren** (Maintenance → „Flush TYPO3 and PHP caches").
 
 ## Styling
 

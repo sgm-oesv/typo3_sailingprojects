@@ -1,0 +1,19 @@
+# Route-Enhancer für lesbare Detail-URLs: /projekt/{slug}/
+# Ab TYPO3 v14.1 automatisch aktiv, sobald die Site das Set "Sailing Projects" nutzt.
+# Ohne Set: siehe Resources/Private/Routing/route-enhancers.yaml (in die config.yaml der Site kopieren).
+routeEnhancers:
+  SailingprojectsDetail:
+    type: Plugin
+    extension: Sailingprojects
+    plugin: ProjectDetail
+    routes:
+      - routePath: '/projekt/{project-slug}'
+        _controller: 'Project::detail'
+        _arguments:
+          project-slug: project
+    defaultController: 'Project::detail'
+    aspects:
+      project-slug:
+        type: PersistedAliasMapper
+        tableName: 'tx_sailingprojects_domain_model_project'
+        routeFieldName: 'slug'

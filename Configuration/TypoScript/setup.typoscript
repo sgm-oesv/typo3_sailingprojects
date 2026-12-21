@@ -45,4 +45,6 @@ lib.sailingprojectsNews {
     }
 }
 
-<INCLUDE_TYPOSCRIPT: source="FILE:EXT:sailingprojects/Configuration/TypoScript/Routing.typoscript">
+# Route-Enhancer für /projekt/{slug}/ liegen als route-enhancers.yaml im Site-Set
+# (Configuration/Sets/Sailingprojects/) bzw. als Snippet in Resources/Private/Routing/ –
+# routeEnhancers dürfen NICHT im TypoScript stehen, sondern gehören in die site config.yaml.
