@@ -1,5 +1,5 @@
 <f:comment>Wird als Kachel (Listen-Kachelansicht, Featured) und querformatig (Slider, layout='horizontal') verwendet.</f:comment>
-<article class="sailingprojects-card {f:if(condition: '{layout} == \'horizontal\'', then: 'sailingprojects-card--horizontal')}" data-area="{project.area}" data-search="{project.title} {f:translate(key: 'area.{project.area}')} <f:for each="{project.teamPersons}" as="person">{person.member.fullName} </f:for>">
+<article class="sailingprojects-card {f:if(condition: '{layout} == \'horizontal\'', then: 'sailingprojects-card--horizontal')}" data-area="{project.area}" data-search="{project.title} {f:translate(key: 'area.{project.area}')}">
     <f:render partial="Project/CardMedia" arguments="{project: project}" />
     <div class="sailingprojects-card__body">
         <h2 class="sailingprojects-card__title">{project.title}</h2>

@@ -32,7 +32,7 @@ document.addEventListener('DOMContentLoaded', function () {
         var visible = 0;
         items.forEach(function (el) {
             // data-search enthaelt Projekttitel, Bereich und Personennamen; Fallback: sichtbarer Text
-            var haystack = (el.getAttribute('data-search') || el.textContent).toLowerCase();
+            var haystack = ((el.getAttribute('data-search') || '') + ' ' + el.textContent).toLowerCase();
             var match = q === '' || haystack.indexOf(q) !== -1;
             el.style.display = match ? '' : 'none';
             if (match) {
