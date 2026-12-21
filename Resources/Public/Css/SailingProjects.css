@@ -366,9 +366,19 @@
     margin-bottom: 0.25rem;
 }
 
-/* --- Tabellen: dezente Hover-Darstellung --- */
+/* --- Tabellen: Mouseover pro Zeile --- */
+.sailingprojects-table tbody tr {
+    transition: background-color 0.15s ease;
+}
+
 .sailingprojects-table tbody tr:hover {
-    background: #f5f7fa;
+    background: #e8effa;
+}
+
+.sailingprojects-table tbody tr:hover .sailingprojects-row__arrow {
+    background: #0b2f5c;
+    border-color: #0b2f5c;
+    color: #fff;
 }
 
 .sailingprojects-table thead th {
