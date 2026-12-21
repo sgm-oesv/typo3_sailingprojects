@@ -43,7 +43,7 @@ class ProjectRepository extends Repository
     /**
      * @param int[] $allowedAreas aus dem Content-Element (FlexForm); leer = alle
      */
-    public function findFiltered(?string $search = null, ?int $area = null, string $sort = 'date-desc', array $allowedAreas = [], bool $onlyOngoing = false): QueryResultInterface
+    public function findFiltered(?string $search = null, ?int $area = null, string $sort = 'date-desc', array $allowedAreas = [], bool $onlyOngoing = false, ?int $limit = null): QueryResultInterface
     {
         $query = $this->createQuery();
 
@@ -71,6 +71,9 @@ class ProjectRepository extends Repository
         }
 
         $query->setOrderings($this->getOrderings($sort));
+        if ($limit !== null && $limit > 0) {
+            $query->setLimit($limit);
+        }
 
         return $query->execute();
     }
@@ -81,7 +84,7 @@ class ProjectRepository extends Repository
     /**
      * @param int[] $allowedAreas aus dem Content-Element (FlexForm); leer = alle
      */
-    public function findFeatured(string $sort = 'date-desc', array $allowedAreas = [], bool $onlyOngoing = false): QueryResultInterface
+    public function findFeatured(string $sort = 'date-desc', array $allowedAreas = [], bool $onlyOngoing = false, ?int $limit = null): QueryResultInterface
     {
         $query = $this->createQuery();
         $constraints = [$query->equals('featured', true)];
@@ -93,6 +96,9 @@ class ProjectRepository extends Repository
         }
         $query->matching($query->logicalAnd(...$constraints));
         $query->setOrderings($this->getOrderings($sort));
+        if ($limit !== null && $limit > 0) {
+            $query->setLimit($limit);
+        }
         return $query->execute();
     }
 

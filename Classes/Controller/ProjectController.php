@@ -159,6 +159,16 @@ final class ProjectController extends ActionController
     }
 
     /**
+     * FlexForm-Option settings.limit (max. Anzahl Projekte, v. a. Slider); 0 = kein Limit.
+     */
+    protected function getLimit(): ?int
+    {
+        $raw = $this->getEffectiveSetting('limit');
+        $limit = (int)(is_array($raw) ? ($raw[0] ?? 0) : $raw);
+        return $limit > 0 ? $limit : null;
+    }
+
+    /**
      * FlexForm-Option "nur laufende Projekte" (settings.onlyOngoing) als bool.
      */
     protected function isOnlyOngoing(): bool
@@ -303,9 +313,10 @@ final class ProjectController extends ActionController
     {
         $this->assignDetailPid();
         $allowedAreas = $this->getSelectedAreas();
-        $projects = $this->projectRepository->findFeatured('date-desc', $allowedAreas, $this->isOnlyOngoing());
+        $limit = $this->getLimit();
+        $projects = $this->projectRepository->findFeatured('date-desc', $allowedAreas, $this->isOnlyOngoing(), $limit);
         if (count($projects) === 0) {
-            $projects = $this->projectRepository->findFiltered(null, null, 'date-desc', $allowedAreas, $this->isOnlyOngoing());
+            $projects = $this->projectRepository->findFiltered(null, null, 'date-desc', $allowedAreas, $this->isOnlyOngoing(), $limit);
         }
 
         $this->view->assign('projects', $projects);
