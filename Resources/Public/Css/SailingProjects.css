@@ -683,3 +683,81 @@
 .sailingprojects-lightbox__image {
     aspect-ratio: 1 / 1;
 }
+
+/* --- Detail-View: kompaktere, getrennte Themenblöcke --- */
+/* Facts mehrspaltig (2 Label/Wert-Paare pro Zeile, mobil einspaltig) */
+.sailingprojects-detail__facts {
+    grid-template-columns: repeat(2, max-content 1fr);
+}
+
+@media (max-width: 640px) {
+    .sailingprojects-detail__facts {
+        grid-template-columns: max-content 1fr;
+    }
+}
+
+/* Jeder Themenblock mit Trennlinie absetzen */
+.sailingprojects-detail > section {
+    border-top: 1px solid #e3e8ee;
+    padding-top: 1.25rem;
+    margin-top: 1.25rem;
+}
+
+/* Header-Bild als schlankes Querformat-Banner */
+.sailingprojects-detail__header {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Detail-Slider mit Projekt-Kacheln: eine Kachel pro Slide, zentriert */
+.sailingprojects-slider--cards .sailingprojects-slider__slide {
+    display: flex;
+    justify-content: center;
+}
+
+.sailingprojects-slider--cards .sailingprojects-card {
+    width: 320px;
+    max-width: 100%;
+}
+
+/* --- Lightbox: Kopf mit Avatar + Name, Ergebnisse mit Badge --- */
+.sailingprojects-lightbox__head {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.sailingprojects-lightbox__head .sailingprojects-lightbox__image {
+    width: 96px;
+    height: 96px;
+    margin-bottom: 0;
+    flex: 0 0 auto;
+}
+
+.sailingprojects-lightbox__head .sailingprojects-lightbox__name,
+.sailingprojects-lightbox__head .sailingprojects-lightbox__nickname {
+    margin: 0;
+}
+
+.sailingprojects-lightbox__placing {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.8em;
+    padding: 0 0.3em;
+    border-radius: 999px;
+    background: #0b2f5c;
+    color: #fff;
+    font-weight: 600;
+}
+
+.sailingprojects-lightbox__social a {
+    display: inline-block;
+    border: 1px solid #c8cfd8;
+    border-radius: 999px;
+    padding: 0.15rem 0.7rem;
+    text-decoration: none;
+}
