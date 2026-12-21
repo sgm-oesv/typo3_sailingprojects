@@ -6,6 +6,23 @@
         <f:if condition="{project.shortDescription}">
             <p class="sailingprojects-card__teaser">{project.shortDescription}</p>
         </f:if>
+        <f:if condition="{project.teamPersons}">
+            <ul class="sailingprojects-card__team">
+                <f:for each="{project.teamPersons}" as="person">
+                    <li class="sailingprojects-card__member {f:if(condition: '{person.isLeader}', then: 'sailingprojects-card__member--leader')}">
+                        <f:if condition="{person.portrait}">
+                            <f:image image="{person.portrait}" alt="{person.member.fullName}" width="72c" class="sailingprojects-card__member-avatar" />
+                        </f:if>
+                        <f:else>
+                            <span class="sailingprojects-card__member-avatar sailingprojects-card__member-avatar--placeholder" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="20" height="20" focusable="false"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6" fill="currentColor"/></svg>
+                            </span>
+                        </f:else>
+                        <span class="sailingprojects-card__member-name">{person.member.fullName}<f:if condition="{person.isLeader}"> ★</f:if></span>
+                    </li>
+                </f:for>
+            </ul>
+        </f:if>
         <f:link.action action="detail" pageUid="{detailPid}" arguments="{project: project}" class="sailingprojects-card__cta">{f:translate(key: 'list.card.cta')}</f:link.action>
     </div>
 </article>

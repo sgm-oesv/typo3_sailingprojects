@@ -439,3 +439,66 @@
     display: flex;
     gap: 1rem;
 }
+
+/* --- Team in der Kachel: runde Avatare, Name erscheint bei Mouseover --- */
+.sailingprojects-card__team {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 0.75rem;
+}
+
+.sailingprojects-card__member {
+    position: relative;
+    width: 36px;
+    height: 36px;
+}
+
+.sailingprojects-card__member-avatar {
+    display: block;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 1px #c8cfd8;
+    box-sizing: border-box;
+}
+
+.sailingprojects-card__member-avatar--placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e8edf3;
+    color: #0b2f5c;
+}
+
+/* Leader dezenter Goldring */
+.sailingprojects-card__member--leader .sailingprojects-card__member-avatar {
+    box-shadow: 0 0 0 2px #e8a020;
+}
+
+/* Name als Tooltip bei Mouseover */
+.sailingprojects-card__member-name {
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: #0b2f5c;
+    color: #fff;
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    white-space: nowrap;
+    font-size: 0.85em;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+    z-index: 2;
+}
+
+.sailingprojects-card__member:hover .sailingprojects-card__member-name,
+.sailingprojects-card__member:focus-within .sailingprojects-card__member-name {
+    opacity: 1;
+}

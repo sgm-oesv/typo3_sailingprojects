@@ -418,6 +418,53 @@ class Project extends AbstractEntity
         return $this->similarProjects ??= new ObjectStorage();
     }
 
+    /**
+     * Eindeutige Personen des Projekts für die Kachel-Anzeige: zuerst die
+     * Projektleiter, danach alle Mitglieder – jede Person nur einmal.
+     *
+     * @return array<int, array{member: Member, portrait: ?FileReference, isLeader: bool}>
+     */
+    public function getTeamPersons(): array
+    {
+        $persons = [];
+        $seen = [];
+        foreach ($this->getLeaders() as $leader) {
+            if (!$leader instanceof Member) {
+                continue;
+            }
+            $uid = (int)$leader->getUid();
+            if ($uid > 0) {
+                if (isset($seen[$uid])) {
+                    continue;
+                }
+                $seen[$uid] = true;
+            }
+            $portrait = null;
+            foreach ($this->getMemberships() as $membership) {
+                if ($membership->getMember()?->getUid() === $leader->getUid()) {
+                    $portrait = $membership->getPortrait();
+                    break;
+                }
+            }
+            $persons[] = ['member' => $leader, 'portrait' => $portrait, 'isLeader' => true];
+        }
+        foreach ($this->getMemberships() as $membership) {
+            $member = $membership->getMember();
+            if (!$member instanceof Member) {
+                continue;
+            }
+            $uid = (int)$member->getUid();
+            if ($uid > 0) {
+                if (isset($seen[$uid])) {
+                    continue;
+                }
+                $seen[$uid] = true;
+            }
+            $persons[] = ['member' => $member, 'portrait' => $membership->getPortrait(), 'isLeader' => false];
+        }
+        return $persons;
+    }
+
     public function addSimilarProject(Project $similarProject): void
     {
         $this->similarProjects->attach($similarProject);
