@@ -215,6 +215,7 @@
             </section>
         </f:if>
 
+        <div class="sailingprojects-detail__related">
         <f:if condition="{project.similarProjects}">
             <section class="sailingprojects-detail__similar">
                 <h2>{f:translate(key: 'detail.similar_projects')}</h2>
@@ -248,6 +249,8 @@
                 </div>
             </section>
         </f:if>
+        </div>
+
         <f:comment>Lightbox je Person (wird per Klick auf den Avatar geöffnet)</f:comment>
         <f:for each="{personDetails}" as="personDetail" key="memberUid">
             <div class="sailingprojects-lightbox" id="sp-person-{memberUid}" hidden role="dialog" aria-modal="true" aria-label="{personDetail.member.fullName}">
