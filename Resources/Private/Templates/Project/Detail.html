@@ -83,50 +83,18 @@
             </section>
         </f:if>
 
-        <f:if condition="{project.members}">
+        <f:if condition="{personDetails}">
             <section class="sailingprojects-detail__members">
                 <h2>{f:translate(key: 'detail.members')}</h2>
-                <f:comment>Eine Zeile mit allen Teammitgliedern nebeneinander; Name per Mouseover-Tooltip. Klick öffnet eine Lightbox mit Personendetails.</f:comment>
-                <f:if condition="{personDetails}">
-                    <ul class="sailingprojects-detail__team">
-                        <f:for each="{personDetails}" as="personDetail" key="memberUid">
-                            <li>
-                                <button type="button" class="sailingprojects-detail__team-open" data-lightbox-target="sp-person-{memberUid}" aria-label="{f:translate(key: 'detail.lightbox.open', arguments: {0: personDetail.member.fullName})}">
-                                    <f:render partial="Project/PersonAvatar" arguments="{person: personDetail}" />
-                                </button>
-                            </li>
-                        </f:for>
-                    </ul>
-                </f:if>
-                <ul>
-                    <f:for each="{project.members}" as="membership">
-                        <f:if condition="{membership.member}">
-                            <li>
-                                {membership.member.fullName}
-                                <f:if condition="{membership.nickname}">
-                                    („{membership.nickname}“)
-                                </f:if>
-                                <f:if condition="{membership.startDate}">
-                                    <f:if condition="{membership.endDate}">
-                                        ({f:translate(key: 'detail.member.period', arguments: {0: '{membership.startDate -> f:format.date(format: \'d.m.Y\')}', 1: '{membership.endDate -> f:format.date(format: \'d.m.Y\')}'})})
-                                    </f:if>
-                                    <f:else>
-                                        ({f:translate(key: 'detail.member.period.open', arguments: {0: '{membership.startDate -> f:format.date(format: \'d.m.Y\')}'})})
-                                    </f:else>
-                                </f:if>
-                                <f:if condition="{membership.tasks}">
-                                    — {f:translate(key: 'detail.member.tasks')}: {membership.tasks -> f:format.nl2br()}
-                                </f:if>
-                                <f:if condition="{membership.member.oesvId} || {membership.member.worldSailingId}">
-                                    <f:if condition="{membership.member.oesvId}">
-                                        — {f:translate(key: 'detail.member.oesv_id')}: {membership.member.oesvId}
-                                    </f:if>
-                                    <f:if condition="{membership.member.worldSailingId}">
-                                        — {f:translate(key: 'detail.member.world_sailing_id')}: {membership.member.worldSailingId}
-                                    </f:if>
-                                </f:if>
-                            </li>
-                        </f:if>
+                <f:comment>Nur große Avatare mit Name darunter; weitere Infos (Spitzname, Aufgaben, Zeitraum, IDs, Ergebnisse, Projekte) erst in der Lightbox.</f:comment>
+                <ul class="sailingprojects-detail__team">
+                    <f:for each="{personDetails}" as="personDetail" key="memberUid">
+                        <li>
+                            <button type="button" class="sailingprojects-detail__team-open" data-lightbox-target="sp-person-{memberUid}" aria-label="{f:translate(key: 'detail.lightbox.open', arguments: {0: personDetail.member.fullName})}">
+                                <f:render partial="Project/PersonAvatar" arguments="{person: personDetail}" />
+                            </button>
+                            <span class="sailingprojects-detail__team-name">{personDetail.member.fullName}</span>
+                        </li>
                     </f:for>
                 </ul>
             </section>
