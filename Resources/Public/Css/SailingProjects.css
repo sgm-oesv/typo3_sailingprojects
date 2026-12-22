@@ -287,6 +287,8 @@
 .sailingprojects-slider {
     position: relative;
     overflow: hidden;
+    min-width: 0;
+    max-width: 100%;
 }
 
 .sailingprojects-slider__track {
@@ -792,7 +794,8 @@
         padding-top: 3rem;
     }
 
-    .sailingprojects-slider__nav {
+    /* hoehere Spezifitaet als die Desktop-Regel top: calc(50% + 1.125rem) */
+    .sailingprojects-slider .sailingprojects-slider__nav {
         top: 0.25rem;
         transform: none;
     }
@@ -968,22 +971,24 @@
        auf Mobil hochkant untereinander --- */
 .sailingprojects-detail__related {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 1.5rem;
     align-items: start;
     border-top: 1px solid #e3e8ee;
     padding-top: 1.25rem;
     margin-top: 1.25rem;
+    max-width: 100%;
 }
 
 .sailingprojects-detail__related > section {
     border-top: 0;
     padding-top: 0;
     margin-top: 0;
+    min-width: 0;
 }
 
 @media (max-width: 640px) {
     .sailingprojects-detail__related {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 }
