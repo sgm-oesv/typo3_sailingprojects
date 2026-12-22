@@ -22,5 +22,29 @@ document.addEventListener('DOMContentLoaded', function () {
                 show(index + 1);
             });
         }
+
+        // Swipe/Touch: Finger nach links -> nächster Slide, nach rechts -> vorheriger
+        var touchStartX = null;
+        var SWIPE_THRESHOLD = 40;
+        slider.addEventListener('touchstart', function (event) {
+            if (event.touches.length === 1) {
+                touchStartX = event.touches[0].clientX;
+            }
+        }, { passive: true });
+        slider.addEventListener('touchend', function (event) {
+            if (touchStartX === null) {
+                return;
+            }
+            var deltaX = event.changedTouches[0].clientX - touchStartX;
+            touchStartX = null;
+            if (Math.abs(deltaX) < SWIPE_THRESHOLD) {
+                return;
+            }
+            if (deltaX < 0) {
+                show(index + 1);
+            } else {
+                show(index - 1);
+            }
+        });
     });
 });
