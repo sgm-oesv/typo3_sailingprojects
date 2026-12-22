@@ -85,7 +85,7 @@
                 <source>Project logo</source>
             </trans-unit>
             <trans-unit id="tx_sailingprojects_domain_model_project.title_image" xml:space="preserve">
-                <source>Project title image</source>
+                <source>Project overview image (for tile view)</source>
             </trans-unit>
             <trans-unit id="tx_sailingprojects_domain_model_project.video_url" xml:space="preserve">
                 <source>Project video (YouTube link)</source>
@@ -127,7 +127,7 @@
                 <source>Project members (relation records: member + period + tasks + nickname)</source>
             </trans-unit>
             <trans-unit id="tx_sailingprojects_domain_model_project.header_image" xml:space="preserve">
-                <source>Page header image</source>
+                <source>Page header image (for detail view)</source>
             </trans-unit>
             <trans-unit id="tx_sailingprojects_domain_model_project.gallery" xml:space="preserve">
                 <source>Gallery images (clickable, fullscreen lightbox with title/description)</source>
