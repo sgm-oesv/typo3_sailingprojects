@@ -816,3 +816,8 @@
         padding: 0.75rem 1rem 1rem;
     }
 }
+
+/* Slider: horizontales Wischen erlauben, vertikales Scrollen bleibt erhalten */
+.sailingprojects-slider {
+    touch-action: pan-y;
+}
