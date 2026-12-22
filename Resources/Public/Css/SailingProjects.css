@@ -711,15 +711,26 @@
     display: block;
 }
 
-/* Detail-Slider mit Projekt-Kacheln: eine Kachel pro Slide, zentriert */
+/* Detail-Slider mit Projekt-Kacheln: 2 Kacheln nebeneinander pro Slide (Desktop + Handy quer),
+   Pfeile schieben seitenweise um 2 Kacheln (translateX -100% = volle Track-Breite) */
 .sailingprojects-slider--cards .sailingprojects-slider__slide {
+    flex: 0 0 50%;
     display: flex;
     justify-content: center;
+    padding: 0 0.5rem;
 }
 
 .sailingprojects-slider--cards .sailingprojects-card {
-    width: 320px;
-    max-width: 100%;
+    width: 100%;
+    max-width: 320px;
+}
+
+/* Handy hochkant: eine Kachel pro Slide */
+@media (max-width: 640px) {
+    .sailingprojects-slider--cards .sailingprojects-slider__slide {
+        flex-basis: 100%;
+        padding: 0 0.25rem;
+    }
 }
 
 /* --- Lightbox: Kopf mit Avatar + Name, Ergebnisse mit Badge --- */
