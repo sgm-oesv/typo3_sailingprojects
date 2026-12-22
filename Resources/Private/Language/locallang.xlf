@@ -117,6 +117,12 @@
             <trans-unit id="detail.sponsors" xml:space="preserve">
                 <source>Sponsors</source>
             </trans-unit>
+            <trans-unit id="detail.gallery" xml:space="preserve">
+                <source>Gallery</source>
+            </trans-unit>
+            <trans-unit id="detail.gallery.open" xml:space="preserve">
+                <source>Open image "%s"</source>
+            </trans-unit>
             <trans-unit id="detail.contact" xml:space="preserve">
                 <source>Contact</source>
             </trans-unit>

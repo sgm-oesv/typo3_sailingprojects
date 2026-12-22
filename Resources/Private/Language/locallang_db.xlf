@@ -129,6 +129,9 @@
             <trans-unit id="tx_sailingprojects_domain_model_project.header_image" xml:space="preserve">
                 <source>Page header image</source>
             </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_project.gallery" xml:space="preserve">
+                <source>Gallery images (clickable, fullscreen lightbox with title/description)</source>
+            </trans-unit>
             <trans-unit id="tx_sailingprojects_domain_model_project.sponsors" xml:space="preserve">
                 <source>Sponsor logos</source>
             </trans-unit>

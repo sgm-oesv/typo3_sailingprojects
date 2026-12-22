@@ -155,6 +155,14 @@
                 <source>Sponsors</source>
                 <target>Sponsoren</target>
             </trans-unit>
+            <trans-unit id="detail.gallery" xml:space="preserve">
+                <source>Gallery</source>
+                <target>Galerie</target>
+            </trans-unit>
+            <trans-unit id="detail.gallery.open" xml:space="preserve">
+                <source>Open image "%s"</source>
+                <target>Bild „%s“ öffnen</target>
+            </trans-unit>
             <trans-unit id="detail.contact" xml:space="preserve">
                 <source>Contact</source>
                 <target>Kontakt</target>

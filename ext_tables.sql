@@ -21,6 +21,7 @@ CREATE TABLE tx_sailingprojects_domain_model_project (
 	title_image int(11) unsigned DEFAULT '0' NOT NULL,
 	header_image int(11) unsigned DEFAULT '0' NOT NULL,
 	sponsors int(11) unsigned DEFAULT '0' NOT NULL,
+	gallery int(11) unsigned DEFAULT '0' NOT NULL,
 	video_url text,
 	website text,
 	tracking_url text,

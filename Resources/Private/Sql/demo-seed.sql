@@ -215,3 +215,17 @@ UPDATE tx_sailingprojects_domain_model_project p SET
 UPDATE tx_sailingprojects_domain_model_project SET area = 4 WHERE uid IN (1, 2);
 UPDATE tx_sailingprojects_domain_model_project SET area = 5 WHERE uid IN (3, 4, 5);
 UPDATE tx_sailingprojects_domain_model_project SET area = 6 WHERE uid IN (6, 7, 8);
+
+-- Demo: Galerie-Bilder (FAL-Referenzen fieldname 'gallery', sys_file 1-10 wiederverwendet, mit Titel/Beschreibung)
+INSERT INTO sys_file_reference
+ (uid, pid, tstamp, crdate, deleted, hidden, sorting, uid_local, uid_foreign, tablenames, fieldname, title, description)
+VALUES
+(9101, 9, 1735689600, 1735689600, 0, 0, 0, 3, 1, 'tx_sailingprojects_domain_model_project', 'gallery', 'Start bei Sonnenaufgang', 'Crew bereitet das Boot vor dem ersten Start vor.'),
+(9102, 9, 1735689600, 1735689600, 0, 0, 1, 4, 1, 'tx_sailingprojects_domain_model_project', 'gallery', 'Am Wind', 'Volle Konzentration im Cockpit.'),
+(9103, 9, 1735689600, 1735689600, 0, 0, 2, 5, 1, 'tx_sailingprojects_domain_model_project', 'gallery', 'Wende am Luvtonne', 'Spinnaker-Setzen an der Tonne.'),
+(9104, 9, 1735689600, 1735689600, 0, 0, 0, 6, 2, 'tx_sailingprojects_domain_model_project', 'gallery', 'Nachtwache', 'Sterne über dem offenen Meer.'),
+(9105, 9, 1735689600, 1735689600, 0, 0, 1, 7, 2, 'tx_sailingprojects_domain_model_project', 'gallery', 'Hafenmanöver', 'Anlegen bei Gegenwind.'),
+(9106, 9, 1735689600, 1735689600, 0, 0, 0, 8, 3, 'tx_sailingprojects_domain_model_project', 'gallery', 'Jugendteam an Deck', 'Nachwuchscamps am Steg.');
+UPDATE tx_sailingprojects_domain_model_project SET gallery = 3 WHERE uid = 1;
+UPDATE tx_sailingprojects_domain_model_project SET gallery = 2 WHERE uid = 2;
+UPDATE tx_sailingprojects_domain_model_project SET gallery = 1 WHERE uid = 3;

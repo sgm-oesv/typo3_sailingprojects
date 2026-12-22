@@ -61,6 +61,11 @@ class Project extends AbstractEntity
     protected ObjectStorage $sponsors;
 
     /**
+     * @var ObjectStorage<FileReference>
+     */
+    protected ObjectStorage $gallery;
+
+    /**
      * @var ObjectStorage<Member>
      */
     #[ORM\ManyToMany(targetEntity: Member::class)]
@@ -88,6 +93,7 @@ class Project extends AbstractEntity
         $this->leaders = new ObjectStorage();
         $this->similarProjects = new ObjectStorage();
         $this->sponsors = new ObjectStorage();
+        $this->gallery = new ObjectStorage();
         $this->categories = new ObjectStorage();
     }
 
@@ -383,6 +389,24 @@ class Project extends AbstractEntity
     public function getSponsors(): ObjectStorage
     {
         return $this->sponsors ??= new ObjectStorage();
+    }
+
+    /**
+     * @return ObjectStorage<FileReference>
+     */
+    public function getGallery(): ObjectStorage
+    {
+        return $this->gallery ??= new ObjectStorage();
+    }
+
+    public function addGalleryImage(FileReference $image): void
+    {
+        $this->gallery->attach($image);
+    }
+
+    public function removeGalleryImage(FileReference $image): void
+    {
+        $this->gallery->detach($image);
     }
 
     public function addSponsor(FileReference $sponsor): void

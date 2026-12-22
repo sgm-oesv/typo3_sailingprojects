@@ -848,3 +848,118 @@
 .sailingprojects-detail__team-name {
     text-align: center;
 }
+
+/* --- Galerie im Detail-View: Thumbnails + Fullscreen-Lightbox --- */
+.sailingprojects-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 0.75rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sailingprojects-gallery__thumb {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 1px solid #e3e8ee;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: zoom-in;
+    background: #f2f2f2;
+}
+
+.sailingprojects-gallery__thumb-img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.sailingprojects-gallery-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sailingprojects-gallery-lightbox[hidden] {
+    display: none;
+}
+
+.sailingprojects-gallery-lightbox__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+}
+
+.sailingprojects-gallery-lightbox__box {
+    position: relative;
+    margin: 0;
+    max-width: 92vw;
+    max-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.sailingprojects-gallery-lightbox__img {
+    max-width: 92vw;
+    max-height: 80vh;
+    object-fit: contain;
+    border-radius: 4px;
+}
+
+.sailingprojects-gallery-lightbox__caption {
+    color: #fff;
+    text-align: center;
+    margin-top: 0.75rem;
+    max-width: 80vw;
+}
+
+.sailingprojects-gallery-lightbox__caption span {
+    display: block;
+    opacity: 0.85;
+}
+
+.sailingprojects-gallery-lightbox__close,
+.sailingprojects-gallery-lightbox__nav {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    box-sizing: border-box;
+    aspect-ratio: 1 / 1;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    cursor: pointer;
+}
+
+.sailingprojects-gallery-lightbox__close {
+    top: 1rem;
+    right: 1rem;
+}
+
+.sailingprojects-gallery-lightbox__nav--prev {
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.sailingprojects-gallery-lightbox__nav--next {
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.sailingprojects-gallery-lightbox__close:hover,
+.sailingprojects-gallery-lightbox__nav:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
