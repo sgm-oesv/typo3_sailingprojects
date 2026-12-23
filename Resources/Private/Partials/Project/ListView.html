@@ -63,7 +63,14 @@
                     </div>
                     <f:if condition="{showSubmitCard}">
                         <p class="sailingprojects-submit">
-                            <span class="sailingprojects-submit__plus" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" focusable="false"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+                            <f:if condition="{submitCardLink}">
+                                <f:then>
+                                    <a href="{f:uri.typolink(parameter: '{submitCardLink}')}" class="sailingprojects-submit__plus" aria-label="{f:translate(key: 'list.submit.link')}"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
+                                </f:then>
+                                <f:else>
+                                    <span class="sailingprojects-submit__plus" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" focusable="false"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+                                </f:else>
+                            </f:if>
                             <f:if condition="{submitCardText}">
                                 <span class="sailingprojects-submit__text">{submitCardText -> f:format.html()}</span>
                             </f:if>

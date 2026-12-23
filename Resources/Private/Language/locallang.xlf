@@ -30,6 +30,9 @@
             <trans-unit id="period.ongoing" xml:space="preserve">
                 <source> - ongoing</source>
             </trans-unit>
+            <trans-unit id="list.submit.link" xml:space="preserve">
+                <source>Report a project</source>
+            </trans-unit>
             <trans-unit id="list.column.members" xml:space="preserve">
                 <source>Members</source>
             </trans-unit>
