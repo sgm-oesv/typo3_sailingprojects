@@ -4,7 +4,7 @@
     <div class="sailingprojects-card__body">
         <h2 class="sailingprojects-card__title">{project.title}</h2>
         <f:if condition="{project.shortDescription}">
-            <p class="sailingprojects-card__teaser">{project.shortDescription}</p>
+            <p class="sailingprojects-card__teaser">{project.shortDescription -> f:format.crop(maxCharacters: 75, respectWordBoundaries: false, append: ' ...')}</p>
         </f:if>
         <f:if condition="{project.teamPersons}">
             <ul class="sailingprojects-card__team">
