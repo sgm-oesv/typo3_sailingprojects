@@ -27,7 +27,7 @@ return [
                 --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:media,
                     logo, title_image, header_image, sponsors, gallery, video_url,
                 --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:extended,
-                    website, tracking_url, home_base, boat_name, boat_description,
+                    website, tracking_url, home_base, boat_name, boat_type, boat_description, boat_gallery,
                     social_youtube, social_facebook, social_instagram, social_linkedin,
                     leaders, members, results, similar_projects,
                 --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:access,
@@ -260,12 +260,29 @@ return [
                 'max' => 255,
             ],
         ],
+        'boat_type' => [
+            'label' => 'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_project.boat_type',
+            'config' => [
+                'type' => 'input',
+                'eval' => 'trim',
+                'max' => 255,
+            ],
+        ],
         'boat_description' => [
             'label' => 'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_project.boat_description',
             'config' => [
                 'type' => 'text',
                 'enableRichtext' => true,
                 'richtextConfiguration' => 'default',
+            ],
+        ],
+        'boat_gallery' => [
+            'label' => 'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_project.boat_gallery',
+            'config' => [
+                'type' => 'file',
+                'allowed' => 'common-image-types',
+                'maxitems' => 20,
+                'minitems' => 0,
             ],
         ],
         'social_youtube' => [

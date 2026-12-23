@@ -22,7 +22,8 @@ Frontend-Ausgaben. Kompatibel mit TYPO3 v13 und v14, ohne Zusatz-Extensions.
   Großbuchstaben), Datum von/bis, Platzierung, Teilnehmende, Link zum Ergebnis,
   Link zur Regatta, Ergebnisupload (Datei), Kurzbericht
 - Projektwebseite, Tracking-URL, Projekt-Video (YouTube-Link)
-- Bootsname, Bootsbeschreibung (RTE)
+- Bootsname, Bootstyp, Bootsbeschreibung (RTE)
+- Boots-Skizzen und Yacht-Aufnahmen als eigene FAL-Galerie mit Lightbox in der Detailansicht
 - Social-Media-Links: YouTube, Facebook, Instagram, LinkedIn
 - Home-Base (Textfeld)
 - Projektleiter (Mehrfachauswahl aus den Teammember-Personendatensätzen)

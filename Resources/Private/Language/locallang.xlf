@@ -81,6 +81,12 @@
             <trans-unit id="detail.boat" xml:space="preserve">
                 <source>Boat</source>
             </trans-unit>
+            <trans-unit id="detail.boat_name" xml:space="preserve">
+                <source>Boat name</source>
+            </trans-unit>
+            <trans-unit id="detail.boat_type" xml:space="preserve">
+                <source>Boat type</source>
+            </trans-unit>
             <trans-unit id="detail.home_base" xml:space="preserve">
                 <source>Home base</source>
             </trans-unit>

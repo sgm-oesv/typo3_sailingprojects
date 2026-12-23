@@ -117,8 +117,14 @@
             <trans-unit id="tx_sailingprojects_domain_model_project.boat_name" xml:space="preserve">
                 <source>Boat name</source>
             </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_project.boat_type" xml:space="preserve">
+                <source>Boat type</source>
+            </trans-unit>
             <trans-unit id="tx_sailingprojects_domain_model_project.boat_description" xml:space="preserve">
                 <source>Boat description</source>
+            </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_project.boat_gallery" xml:space="preserve">
+                <source>Boat sketches and yacht photos (clickable, fullscreen lightbox with title/description)</source>
             </trans-unit>
             <trans-unit id="tx_sailingprojects_domain_model_project.social_youtube" xml:space="preserve">
                 <source>Social media: YouTube</source>

@@ -107,6 +107,14 @@
                 <source>Boat</source>
                 <target>Boot</target>
             </trans-unit>
+            <trans-unit id="detail.boat_name" xml:space="preserve">
+                <source>Boat name</source>
+                <target>Bootsname</target>
+            </trans-unit>
+            <trans-unit id="detail.boat_type" xml:space="preserve">
+                <source>Boat type</source>
+                <target>Bootstyp</target>
+            </trans-unit>
             <trans-unit id="detail.home_base" xml:space="preserve">
                 <source>Home base</source>
                 <target>Heimathafen</target>
