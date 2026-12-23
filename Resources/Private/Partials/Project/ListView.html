@@ -23,22 +23,24 @@
                     </div>
                 </f:then>
                 <f:else>
-                    <table class="sailingprojects-table" data-sailingprojects-table>
-                        <thead>
-                            <tr>
-                                <th scope="col" data-sort-col="0">{f:translate(key: 'list.column.title')}</th>
-                                <th scope="col" data-sort-col="1">{f:translate(key: 'list.column.period')}</th>
-                                <th scope="col" data-sort-col="2">{f:translate(key: 'list.column.members')}</th>
-                                <th scope="col" data-sort-col="3">{f:translate(key: 'list.column.area')}</th>
-                                <th scope="col" class="sailingprojects-table__action-head"></th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <f:for each="{projects}" as="project">
-                                <f:render partial="Project/Row" arguments="{project: project, detailPid: detailPid}" />
-                            </f:for>
-                        </tbody>
-                    </table>
+                    <div class="sailingprojects-table-wrap">
+                        <table class="sailingprojects-table" data-sailingprojects-table>
+                            <thead>
+                                <tr>
+                                    <th scope="col" data-sort-col="0">{f:translate(key: 'list.column.title')}</th>
+                                    <th scope="col" data-sort-col="1">{f:translate(key: 'list.column.period')}</th>
+                                    <th scope="col" data-sort-col="2">{f:translate(key: 'list.column.members')}</th>
+                                    <th scope="col" data-sort-col="3">{f:translate(key: 'list.column.area')}</th>
+                                    <th scope="col" class="sailingprojects-table__action-head"></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <f:for each="{projects}" as="project">
+                                    <f:render partial="Project/Row" arguments="{project: project, detailPid: detailPid}" />
+                                </f:for>
+                            </tbody>
+                        </table>
+                    </div>
                 </f:else>
             </f:if>
             <p class="sailingprojects-noresult" hidden>{f:translate(key: 'list.noresult')}</p>

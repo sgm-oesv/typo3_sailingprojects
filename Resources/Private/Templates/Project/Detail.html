@@ -98,51 +98,53 @@
         <f:if condition="{project.results}">
             <section class="sailingprojects-detail__results">
                 <h2>{f:translate(key: 'detail.results')}</h2>
-                <table class="sailingprojects-table">
-                    <thead>
-                        <tr>
-                            <th>{f:translate(key: 'detail.result.event')}</th>
-                            <th>{f:translate(key: 'detail.result.country')}</th>
-                            <th>{f:translate(key: 'detail.result.period')}</th>
-                            <th>{f:translate(key: 'detail.result.placing')}</th>
-                            <th>{f:translate(key: 'detail.result.links')}</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <f:for each="{project.results}" as="result">
+                <div class="sailingprojects-table-wrap">
+                    <table class="sailingprojects-table">
+                        <thead>
                             <tr>
-                                <td>
-                                    {result.eventTitle}
-                                    <f:if condition="{result.participants}">
-                                        <br /><small>{result.participants -> f:format.nl2br()}</small>
-                                    </f:if>
-                                    <f:if condition="{result.report}">
-                                        <br /><small>{result.report -> f:format.nl2br()}</small>
-                                    </f:if>
-                                </td>
-                                <td>{result.country}</td>
-                                <td>
-                                    <f:if condition="{result.startDate}">
-                                        {result.startDate -> f:format.date(format: 'd.m.Y')}
-                                        <f:if condition="{result.endDate}"> – {result.endDate -> f:format.date(format: 'd.m.Y')}</f:if>
-                                    </f:if>
-                                </td>
-                                <td>{result.placing}</td>
-                                <td>
-                                    <f:if condition="{result.regattaUrl}">
-                                        <a href="{result.regattaUrl}" target="_blank" rel="noopener noreferrer">{f:translate(key: 'detail.result.regatta')}</a><br />
-                                    </f:if>
-                                    <f:if condition="{result.resultUrl}">
-                                        <a href="{result.resultUrl}" target="_blank" rel="noopener noreferrer">{f:translate(key: 'detail.result.result')}</a><br />
-                                    </f:if>
-                                    <f:if condition="{result.resultFile}">
-                                        <a href="{result.resultFile.publicUrl}" target="_blank" rel="noopener noreferrer">{f:translate(key: 'detail.result.file')}</a>
-                                    </f:if>
-                                </td>
+                                <th>{f:translate(key: 'detail.result.event')}</th>
+                                <th>{f:translate(key: 'detail.result.country')}</th>
+                                <th>{f:translate(key: 'detail.result.period')}</th>
+                                <th>{f:translate(key: 'detail.result.placing')}</th>
+                                <th>{f:translate(key: 'detail.result.links')}</th>
                             </tr>
-                        </f:for>
-                    </tbody>
-                </table>
+                        </thead>
+                        <tbody>
+                            <f:for each="{project.results}" as="result">
+                                <tr>
+                                    <td>
+                                        {result.eventTitle}
+                                        <f:if condition="{result.participants}">
+                                            <br /><small>{result.participants -> f:format.nl2br()}</small>
+                                        </f:if>
+                                        <f:if condition="{result.report}">
+                                            <br /><small>{result.report -> f:format.nl2br()}</small>
+                                        </f:if>
+                                    </td>
+                                    <td>{result.country}</td>
+                                    <td>
+                                        <f:if condition="{result.startDate}">
+                                            {result.startDate -> f:format.date(format: 'd.m.Y')}
+                                            <f:if condition="{result.endDate}"> – {result.endDate -> f:format.date(format: 'd.m.Y')}</f:if>
+                                        </f:if>
+                                    </td>
+                                    <td>{result.placing}</td>
+                                    <td>
+                                        <f:if condition="{result.regattaUrl}">
+                                            <a href="{result.regattaUrl}" target="_blank" rel="noopener noreferrer">{f:translate(key: 'detail.result.regatta')}</a><br />
+                                        </f:if>
+                                        <f:if condition="{result.resultUrl}">
+                                            <a href="{result.resultUrl}" target="_blank" rel="noopener noreferrer">{f:translate(key: 'detail.result.result')}</a><br />
+                                        </f:if>
+                                        <f:if condition="{result.resultFile}">
+                                            <a href="{result.resultFile.publicUrl}" target="_blank" rel="noopener noreferrer">{f:translate(key: 'detail.result.file')}</a>
+                                        </f:if>
+                                    </td>
+                                </tr>
+                            </f:for>
+                        </tbody>
+                    </table>
+                </div>
             </section>
         </f:if>
 
