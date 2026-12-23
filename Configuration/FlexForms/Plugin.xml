@@ -152,17 +152,7 @@
                         <label>LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:flexform.settings.submitCardLink</label>
                         <description>LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:flexform.settings.submitCardLink.description</description>
                         <config>
-                            <type>group</type>
-                            <allowed>pages</allowed>
-                            <relationship>manyToOne</relationship>
-                            <size>1</size>
-                            <maxitems>1</maxitems>
-                            <minitems>0</minitems>
-                            <suggestOptions>
-                                <default>
-                                    <addWhere>AND pages.doktype NOT in (6,199)</addWhere>
-                                </default>
-                            </suggestOptions>
+                            <type>link</type>
                         </config>
                     </settings.submitCardLink>
                 </el>
