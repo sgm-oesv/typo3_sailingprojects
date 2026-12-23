@@ -736,8 +736,18 @@
 }
 
 @media (max-width: 640px) {
+    /* Mobil: Label und Wert untereinander (jede Zeile eigene Spalte), statt nebeneinander */
     .sailingprojects-detail__facts {
-        grid-template-columns: max-content 1fr;
+        grid-template-columns: 1fr;
+        gap: 0.15rem 0;
+    }
+
+    .sailingprojects-detail__facts dt {
+        margin-top: 0.5rem;
+    }
+
+    .sailingprojects-detail__facts dt:first-of-type {
+        margin-top: 0;
     }
 }
 
