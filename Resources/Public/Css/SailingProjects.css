@@ -1127,13 +1127,17 @@ a.sailingprojects-submit__plus:hover {
     color: inherit;
 }
 
-/* verlinkte "Projekt melden"-Kachel */
-a.sailingprojects-submitcard--linked {
+/* verlinkte "Projekt melden"-Kachel: Link liegt auf dem Medien-/Plus-Bereich (nie verschachtelte <a>) */
+a.sailingprojects-submitcard__media {
     text-decoration: none;
     color: inherit;
 }
 
-a.sailingprojects-submitcard--linked:hover {
+a.sailingprojects-submitcard__media:hover {
+    background: #dfe7f0;
+}
+
+.sailingprojects-submitcard--linked:hover {
     border-color: #0b2f5c;
     background: #eef3f9;
 }

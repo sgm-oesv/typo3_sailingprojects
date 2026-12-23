@@ -21,32 +21,25 @@
                             <f:render partial="Project/Card" arguments="{project: project, detailPid: detailPid}" />
                         </f:for>
                         <f:if condition="{showSubmitCard}">
-                            <f:if condition="{submitCardLink}">
-                                <f:then>
-                                    <a href="{f:uri.typolink(parameter: '{submitCardLink}')}" class="sailingprojects-submitcard sailingprojects-submitcard--linked">
-                                        <span class="sailingprojects-submitcard__media">
+                            <div class="sailingprojects-submitcard{f:if(condition: '{submitCardLink}', then: ' sailingprojects-submitcard--linked')}">
+                                <f:if condition="{submitCardLink}">
+                                    <f:then>
+                                        <a href="{f:uri.typolink(parameter: '{submitCardLink}')}" class="sailingprojects-submitcard__media" aria-label="{f:translate(key: 'list.submit.link')}">
                                             <span class="sailingprojects-submitcard__plus" aria-hidden="true"><svg viewBox="0 0 24 24" width="40" height="40" focusable="false"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
-                                        </span>
-                                        <span class="sailingprojects-submitcard__body">
-                                            <f:if condition="{submitCardText}">
-                                                <span class="sailingprojects-submitcard__text">{submitCardText -> f:format.html()}</span>
-                                            </f:if>
-                                        </span>
-                                    </a>
-                                </f:then>
-                                <f:else>
-                                    <div class="sailingprojects-submitcard">
+                                        </a>
+                                    </f:then>
+                                    <f:else>
                                         <div class="sailingprojects-submitcard__media">
                                             <span class="sailingprojects-submitcard__plus" aria-hidden="true"><svg viewBox="0 0 24 24" width="40" height="40" focusable="false"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
                                         </div>
-                                        <div class="sailingprojects-submitcard__body">
-                                            <f:if condition="{submitCardText}">
-                                                <div class="sailingprojects-submitcard__text">{submitCardText -> f:format.html()}</div>
-                                            </f:if>
-                                        </div>
-                                    </div>
-                                </f:else>
-                            </f:if>
+                                    </f:else>
+                                </f:if>
+                                <div class="sailingprojects-submitcard__body">
+                                    <f:if condition="{submitCardText}">
+                                        <div class="sailingprojects-submitcard__text">{submitCardText -> f:format.html()}</div>
+                                    </f:if>
+                                </div>
+                            </div>
                         </f:if>
                     </div>
                 </f:then>
