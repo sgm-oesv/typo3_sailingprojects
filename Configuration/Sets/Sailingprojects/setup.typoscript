@@ -1,1 +1,10 @@
 <INCLUDE_TYPOSCRIPT: source="FILE:EXT:sailingprojects/Configuration/TypoScript/setup.typoscript">
+
+# --- Headerbild der Seite ersetzen (nur auf Detail-URLs mit Projekt-Parameter) ---
+# Auf /projekt/{slug}/ wird das Standard-Media-Element der Seite durch das ProjectHeader-Plugin
+# gerendert. Dieses entscheidet per FlexForm (settings.headerMode) des Detail-Elements:
+# 'page' = Projekt-Headerbild als Seiten-Header, sonst Fallback auf die urspruenglichen Dateien.
+[request.getQueryParams()['tx_sailingprojects_projectdetail']['project'] > 0]
+tt_content.media =< tt_content.list.20.Sailingprojects_Projectheader
+tt_content.image =< tt_content.list.20.Sailingprojects_Projectheader
+[end]

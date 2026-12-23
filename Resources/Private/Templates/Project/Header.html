@@ -1,0 +1,17 @@
+<f:comment>
+    ProjectHeader-Plugin: wird per TypoScript-Override anstelle des Standard-Media-Elements
+    der Seite gerendert (tt_content.media =&lt; tt_content.list.20.Sailingprojects_Projectheader),
+    sobald die Seite per Detail-URL mit Projekt-Parameter aufgerufen wird.
+    Modus 'page' (FlexForm des Detail-Elements): Headerbild des Projekts als Seiten-Header.
+    Sonst: Fallback auf die urspruenglichen Dateien des Media-Elements.
+</f:comment>
+<f:section name="Main">
+    <f:if condition="{project}">
+        <f:image image="{project.headerImage}" alt="{project.title}" width="1920c" class="sailingprojects-pageheader" />
+    </f:if>
+    <f:else>
+        <f:for each="{files}" as="file">
+            <f:image image="{file}" width="1920c" class="sailingprojects-pageheader" />
+        </f:for>
+    </f:else>
+</f:section>

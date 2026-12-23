@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<T3DataStructure>
+    <sheets>
+        <sDEF>
+            <ROOT>
+                <sheetTitle>Plugin-Einstellungen</sheetTitle>
+                <type>array</type>
+                <el>
+                    <settings.storagePage>
+                        <label>Storage-Ordner (Seite mit den Projekt-Datensätzen)</label>
+                        <description>Nur Projekte aus diesem Sysfolder werden ausgegeben. Leer = alle Seiten.</description>
+                        <config>
+                            <type>group</type>
+                            <allowed>pages</allowed>
+                            <relationship>manyToOne</relationship>
+                            <size>1</size>
+                            <maxitems>1</maxitems>
+                            <minitems>0</minitems>
+                            <suggestOptions>
+                                <default>
+                                    <addWhere>AND pages.doktype NOT in (6,199)</addWhere>
+                                </default>
+                            </suggestOptions>
+                        </config>
+                    </settings.storagePage>
+                    <settings.areas>
+                        <label>LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:flexform.settings.areas</label>
+                        <description>Nur Projekte dieser Typen/Bereiche werden ausgegeben. Leer = alle.</description>
+                        <config>
+                            <type>select</type>
+                            <renderType>selectCheckBox</renderType>
+                            <multiple>1</multiple>
+                            <items type="array">
+                                <numIndex index="0">
+                                    <label>LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_project.area.0</label>
+                                    <value>0</value>
+                                </numIndex>
+                                <numIndex index="1">
+                                    <label>LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_project.area.1</label>
+                                    <value>1</value>
+                                </numIndex>
+                                <numIndex index="2">
+                                    <label>LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_project.area.2</label>
+                                    <value>2</value>
+                                </numIndex>
+                                <numIndex index="3">
+                                    <label>LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_project.area.3</label>
+                                    <value>3</value>
+                                </numIndex>
+                                <numIndex index="4">
+                                    <label>LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_project.area.4</label>
+                                    <value>4</value>
+                                </numIndex>
+                                <numIndex index="5">
+                                    <label>LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_project.area.5</label>
+                                    <value>5</value>
+                                </numIndex>
+                                <numIndex index="6">
+                                    <label>LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_project.area.6</label>
+                                    <value>6</value>
+                                </numIndex>
+                            </items>
+                            <cols>1</cols>
+                        </config>
+                    </settings.areas>
+                    <settings.defaultView>
+                        <label>LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:flexform.settings.defaultView</label>
+                        <description>LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:flexform.settings.defaultView.description</description>
+                        <config>
+                            <type>select</type>
+                            <renderType>selectSingle</renderType>
+                            <items type="array">
+                                <numIndex index="0">
+                                    <label>LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:flexform.view.list</label>
+                                    <value>list</value>
+                                </numIndex>
+                                <numIndex index="1">
+                                    <label>LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:flexform.view.grid</label>
+                                    <value>grid</value>
+                                </numIndex>
+                            </items>
+                            <default>list</default>
+                        </config>
+                    </settings.defaultView>
+                    <settings.onlyOngoing>
+                        <label>LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:flexform.settings.onlyOngoing</label>
+                        <description>LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:flexform.settings.onlyOngoing.description</description>
+                        <config>
+                            <type>check</type>
+                            <items type="array">
+                                <numIndex index="0">
+                                    <label>LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:flexform.settings.onlyOngoing</label>
+                                    <value>1</value>
+                                </numIndex>
+                            </items>
+                            <default>0</default>
+                        </config>
+                    </settings.onlyOngoing>
+                    <settings.limit>
+                        <label>LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:flexform.settings.limit</label>
+                        <description>LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:flexform.settings.limit.description</description>
+                        <config>
+                            <type>input</type>
+                            <inputType>number</inputType>
+                            <eval>int</eval>
+                            <default>0</default>
+                            <size>5</size>
+                        </config>
+                    </settings.limit>
+                    <settings.detailPage>
+                        <label>Detail-Seite (Seite mit dem ProjectDetail-Element)</label>
+                        <description>Alle Projekt-Links zeigen auf diese Seite (lesbare URLs /projekt/{slug}). Leer = aktuelle Seite.</description>
+                        <config>
+                            <type>group</type>
+                            <allowed>pages</allowed>
+                            <relationship>manyToOne</relationship>
+                            <size>1</size>
+                            <maxitems>1</maxitems>
+                            <minitems>0</minitems>
+                            <suggestOptions>
+                                <default>
+                                    <addWhere>AND pages.doktype NOT in (6,199)</addWhere>
+                                </default>
+                            </suggestOptions>
+                        </config>
+                    </settings.detailPage>
+                    <settings.headerMode>
+                        <label>LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:flexform.settings.headerMode</label>
+                        <description>LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:flexform.settings.headerMode.description</description>
+                        <config>
+                            <type>select</type>
+                            <renderType>selectSingle</renderType>
+                            <items type="array">
+                                <numIndex index="0">
+                                    <label>LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:flexform.headerMode.content</label>
+                                    <value>content</value>
+                                </numIndex>
+                                <numIndex index="1">
+                                    <label>LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:flexform.headerMode.page</label>
+                                    <value>page</value>
+                                </numIndex>
+                            </items>
+                            <default>content</default>
+                        </config>
+                    </settings.headerMode>
+                </el>
+            </ROOT>
+        </sDEF>
+    </sheets>
+</T3DataStructure>

@@ -2,8 +2,10 @@
 
 <f:section name="Main">
     <article class="sailingprojects-detail">
-        <f:if condition="{project.headerImage}">
-            <f:image image="{project.headerImage}" alt="{project.title}" width="1920c" class="sailingprojects-detail__header" />
+        <f:if condition="{headerInContent}">
+            <f:if condition="{project.headerImage}">
+                <f:image image="{project.headerImage}" alt="{project.title}" width="1920c" class="sailingprojects-detail__header" />
+            </f:if>
         </f:if>
 
         <f:if condition="{project.logo}">

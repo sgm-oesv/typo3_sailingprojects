@@ -7,6 +7,7 @@ namespace Sgmoesv\Sailingprojects\Controller;
 use Psr\Http\Message\ResponseInterface;
 use Sgmoesv\Sailingprojects\Domain\Model\Project;
 use TYPO3\CMS\Core\Database\ConnectionPool;
+use TYPO3\CMS\Core\Resource\ResourceFactory;
 use TYPO3\CMS\Core\Log\LogManager;
 use TYPO3\CMS\Core\Service\FlexFormService;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
@@ -246,8 +247,117 @@ final class ProjectController extends ActionController
                 'personDetails' => $this->buildPersonDetails($project),
                 'videoEmbedUrl' => self::youtubeEmbedUrl($project->getVideoUrl()),
                 'newsCategoryUids' => $newsCategoryUids,
+                // FlexForm settings.headerMode: 'content' = Headerbild im Plugin-Inhalt,
+                // 'page' = Headerbild ersetzt das Media-Element der Seite (siehe headerAction)
+                'headerInContent' => $this->getEffectiveSetting('headerMode') !== 'page',
             ]);
         return $this->htmlResponse();
+    }
+
+    /**
+     * Wird per TypoScript-Override anstelle des Standard-Media-Elements gerendert
+     * (tt_content.media =< tt_content.list.20.Sailingprojects_Projectheader), sobald die
+     * Seite per ProjectDetail-URL mit Projekt-Parameter aufgerufen wird. Entscheidet anhand
+     * des FlexForm-Werts settings.headerMode des Detail-Elements auf dieser Seite:
+     *  - 'page': Headerbild des Projekts als Seiten-Header ausgeben
+     *  - sonst (oder Projekt ohne Headerbild): Fallback = die urspruenglichen Dateien
+     *    des ersetzten Media-Elements rendern (Standardverhalten bleibt erhalten)
+     */
+    public function headerAction(): ResponseInterface
+    {
+        $project = null;
+        if ($this->getDetailHeaderMode() === 'page') {
+            $projectUid = (int)($this->request->getQueryParams()['tx_sailingprojects_projectdetail']['project'] ?? 0);
+            if ($projectUid > 0) {
+                $project = $this->projectRepository->findByUid($projectUid);
+                if ($project === null || $project->getHeaderImage() === null) {
+                    $project = null;
+                }
+            }
+        }
+
+        $files = [];
+        if ($project === null) {
+            $contentObject = $this->request->getAttribute('currentContentObject');
+            $ceUid = (int)($contentObject?->data['uid'] ?? 0);
+            if ($ceUid > 0) {
+                $files = $this->getMediaFilesOfContentElement($ceUid);
+            }
+        }
+
+        $this->view->assignMultiple([
+                'project' => $project,
+                'files' => $files,
+            ]);
+        return $this->htmlResponse();
+    }
+
+    /**
+     * settings.headerMode aus dem FlexForm des ProjectDetail-Elements auf der aktuellen Seite.
+     */
+    private function getDetailHeaderMode(): string
+    {
+        $contentObject = $this->request->getAttribute('currentContentObject');
+        $pid = (int)($contentObject?->data['pid'] ?? 0);
+        if ($pid <= 0) {
+            return 'content';
+        }
+        $queryBuilder = GeneralUtility::makeInstance(ConnectionPool::class)
+            ->getQueryBuilderForTable('tt_content');
+        $row = $queryBuilder
+            ->select('pi_flexform')
+            ->from('tt_content')
+            ->where(
+                $queryBuilder->expr()->eq('pid', $queryBuilder->createNamedParameter($pid, \TYPO3\CMS\Core\Database\Connection::PARAM_INT)),
+                $queryBuilder->expr()->eq('CType', $queryBuilder->createNamedParameter('sailingprojects_projectdetail')),
+                $queryBuilder->expr()->eq('deleted', 0),
+                $queryBuilder->expr()->eq('hidden', 0)
+            )
+            ->orderBy('uid')
+            ->setMaxResults(1)
+            ->executeQuery()
+            ->fetchAssociative();
+        if (!is_array($row) || (string)($row['pi_flexform'] ?? '') === '') {
+            return 'content';
+        }
+        $data = GeneralUtility::makeInstance(FlexFormService::class)
+            ->convertFlexFormContentToArray((string)$row['pi_flexform']);
+        $mode = $data['settings']['headerMode'] ?? 'content';
+        return $mode === 'page' ? 'page' : 'content';
+    }
+
+    /**
+     * FAL-Dateien (Feld 'media') eines tt_content-Records als File-Objekte –
+     * Fallback, damit das urspruengliche Media-Element im Modus 'content' unveraendert rendert.
+     *
+     * @return array<int, \TYPO3\CMS\Core\Resource\FileInterface>
+     */
+    private function getMediaFilesOfContentElement(int $ceUid): array
+    {
+        $queryBuilder = GeneralUtility::makeInstance(ConnectionPool::class)
+            ->getQueryBuilderForTable('sys_file_reference');
+        $rows = $queryBuilder
+            ->select('uid_local')
+            ->from('sys_file_reference')
+            ->where(
+                $queryBuilder->expr()->eq('tablenames', $queryBuilder->createNamedParameter('tt_content')),
+                $queryBuilder->expr()->eq('fieldname', $queryBuilder->createNamedParameter('media')),
+                $queryBuilder->expr()->eq('uid_foreign', $queryBuilder->createNamedParameter($ceUid, \TYPO3\CMS\Core\Database\Connection::PARAM_INT)),
+                $queryBuilder->expr()->eq('deleted', 0)
+            )
+            ->orderBy('sorting_foreign')
+            ->executeQuery()
+            ->fetchAllAssociative();
+        $resourceFactory = GeneralUtility::makeInstance(ResourceFactory::class);
+        $files = [];
+        foreach ($rows as $row) {
+            try {
+                $files[] = $resourceFactory->getFileObject((int)$row['uid_local']);
+            } catch (\Throwable) {
+                // Datei nicht mehr vorhanden – ueberspringen
+            }
+        }
+        return $files;
     }
 
     /**

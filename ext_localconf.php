@@ -47,3 +47,12 @@ ExtensionUtility::configurePlugin(
     [],
     ExtensionUtility::PLUGIN_TYPE_CONTENT_ELEMENT,
 );
+// Wird nicht als eigenes Content-Element eingefuegt, sondern per TypoScript-Override
+// anstelle des Standard-Media-Elements gerendert (tt_content.media =< tt_content.list.20.Sailingprojects_Projectheader).
+ExtensionUtility::configurePlugin(
+    'Sailingprojects',
+    'ProjectHeader',
+    [ProjectController::class => ['header']],
+    [],
+    ExtensionUtility::PLUGIN_TYPE_CONTENT_ELEMENT,
+);

@@ -16,7 +16,12 @@ $plugins = [
     'ProjectOesvKader' => ['wizard.projectoesvkader.title', 'wizard.projectoesvkader.description'],
 ];
 
-$flexForm = 'FILE:EXT:sailingprojects/Configuration/FlexForms/Plugin.xml';
+// ProjectDetail hat ein eigenes FlexForm (zusaetzlich settings.headerMode),
+// alle anderen Plugins teilen sich Plugin.xml.
+$flexForms = [
+    'ProjectDetail' => 'FILE:EXT:sailingprojects/Configuration/FlexForms/ProjectDetail.xml',
+];
+$defaultFlexForm = 'FILE:EXT:sailingprojects/Configuration/FlexForms/Plugin.xml';
 
 foreach ($plugins as $pluginName => [$titleKey, $descriptionKey]) {
     $ctype = ExtensionUtility::registerPlugin(
@@ -26,7 +31,7 @@ foreach ($plugins as $pluginName => [$titleKey, $descriptionKey]) {
         'ext-sailingprojects',
         'sailingprojects',
         'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:' . $descriptionKey,
-        $flexForm,
+        $flexForms[$pluginName] ?? $defaultFlexForm,
     );
     // FlexForm-Feld ans Content-Element haengen (bei leerem showitem Default-Type als Basis)
     $showitem = $GLOBALS['TCA']['tt_content']['types'][$ctype]['showitem']

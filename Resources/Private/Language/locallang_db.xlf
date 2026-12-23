@@ -75,6 +75,18 @@
             <trans-unit id="flexform.settings.limit" xml:space="preserve">
                 <source>Maximum number of projects (slider)</source>
             </trans-unit>
+            <trans-unit id="flexform.settings.headerMode" xml:space="preserve">
+                <source>Header image output</source>
+            </trans-unit>
+            <trans-unit id="flexform.settings.headerMode.description" xml:space="preserve">
+                <source>How to output the page header image in the detail view: (a) inside the plugin content, or (b) replacing the page's media element.</source>
+            </trans-unit>
+            <trans-unit id="flexform.headerMode.content" xml:space="preserve">
+                <source>Output inside the detail plugin (default)</source>
+            </trans-unit>
+            <trans-unit id="flexform.headerMode.page" xml:space="preserve">
+                <source>Replace the media element of the page (page header)</source>
+            </trans-unit>
             <trans-unit id="flexform.settings.limit.description" xml:space="preserve">
                 <source>Maximum number of projects output by the slider. 0 = no limit.</source>
             </trans-unit>

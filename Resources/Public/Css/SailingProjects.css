@@ -415,6 +415,14 @@
     border-radius: 8px;
 }
 
+/* Seiten-Headerbild: ProjectHeader-Plugin ersetzt damit das Media-Element der Seite */
+.sailingprojects-pageheader {
+    display: block;
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+}
+
 .sailingprojects-detail__logo {
     border: 1px solid #e3e8ee;
     border-radius: 8px;
