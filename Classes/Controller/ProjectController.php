@@ -91,6 +91,7 @@ final class ProjectController extends ActionController
         $show = $this->getEffectiveSetting('showSubmitCard');
         $this->view->assign('showSubmitCard', $show === '1' || $show === 1 || $show === true);
         $this->view->assign('submitCardText', (string)($this->getEffectiveSetting('submitCardText') ?? ''));
+        $this->view->assign('submitCardLink', (int)($this->getEffectiveSetting('submitCardLink') ?? 0));
     }
 
     /**

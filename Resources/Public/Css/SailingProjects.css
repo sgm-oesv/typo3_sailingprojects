@@ -1094,3 +1094,14 @@
 .sailingprojects-submitcard__text {
     color: inherit;
 }
+
+/* verlinkte "Projekt melden"-Kachel */
+a.sailingprojects-submitcard--linked {
+    text-decoration: none;
+    color: inherit;
+}
+
+a.sailingprojects-submitcard--linked:hover {
+    border-color: #0b2f5c;
+    background: #eef3f9;
+}

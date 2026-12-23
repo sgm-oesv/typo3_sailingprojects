@@ -87,6 +87,12 @@
             <trans-unit id="flexform.settings.submitCardText.description" xml:space="preserve">
                 <source>Short call-to-action text, e.g. with a link to the submission form or email. Empty = plus symbol only.</source>
             </trans-unit>
+            <trans-unit id="flexform.settings.submitCardLink" xml:space="preserve">
+                <source>Link target of the tile card</source>
+            </trans-unit>
+            <trans-unit id="flexform.settings.submitCardLink.description" xml:space="preserve">
+                <source>Page the "report a project" tile (tile view) links to, e.g. a submission form page. Empty = tile not linked.</source>
+            </trans-unit>
             <trans-unit id="flexform.settings.headerMode" xml:space="preserve">
                 <source>Header image output</source>
             </trans-unit>
