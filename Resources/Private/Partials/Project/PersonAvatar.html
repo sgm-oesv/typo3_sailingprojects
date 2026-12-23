@@ -1,4 +1,4 @@
-<f:comment>Runder Personen-Avatar (Portrait oder Platzhalter); Name erscheint bei Mouseover als Tooltip. Wird in Kachel (Card) und Tabellenzeile (Row) verwendet.</f:comment>
+<f:comment>Runder Personen-Avatar (Portrait oder Platzhalter); bei Mouseover als Tooltip erscheint der Name - mit showTasks=1 stattdessen die Funktion im Projekt (tasks). Wird in Kachel (Card), Tabellenzeile (Row) und Detail-View verwendet.</f:comment>
 <span class="sailingprojects-avatar {f:if(condition: '{person.isLeader}', then: 'sailingprojects-avatar--leader')}">
     <f:if condition="{person.portrait}">
         <f:image image="{person.portrait}" alt="{person.member.fullName}" width="72c" height="72c" class="sailingprojects-avatar__img" />
@@ -6,5 +6,5 @@
     <f:else>
         <span class="sailingprojects-avatar__img sailingprojects-avatar__img--placeholder" aria-hidden="true">{person.member.initials}</span>
     </f:else>
-    <span class="sailingprojects-avatar__name">{person.member.fullName}<f:if condition="{person.isLeader}"> ★</f:if></span>
+    <span class="sailingprojects-avatar__name"><f:if condition="{showTasks}"><f:then><f:if condition="{person.tasks}">{person.tasks}<f:else>{person.member.fullName}</f:else></f:if><f:if condition="{person.isLeader}"> ★</f:if></f:then><f:else>{person.member.fullName}<f:if condition="{person.isLeader}"> ★</f:if></f:else></f:if></span>
 </span>

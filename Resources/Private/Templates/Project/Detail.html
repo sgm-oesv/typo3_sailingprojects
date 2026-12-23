@@ -91,7 +91,7 @@
                     <f:for each="{personDetails}" as="personDetail" key="memberUid">
                         <li>
                             <button type="button" class="sailingprojects-detail__team-open" data-lightbox-target="sp-person-{memberUid}" aria-label="{f:translate(key: 'detail.lightbox.open', arguments: {0: personDetail.member.fullName})}">
-                                <f:render partial="Project/PersonAvatar" arguments="{person: personDetail}" />
+                                <f:render partial="Project/PersonAvatar" arguments="{person: personDetail, showTasks: 1}" />
                             </button>
                             <span class="sailingprojects-detail__team-name">{personDetail.member.fullName}</span>
                         </li>
