@@ -222,12 +222,9 @@
     padding: 0;
 }
 
+/* Titel fett in allen Kachel-Ansichten (Tile/Grid, Slider, Featured) */
 .sailingprojects-card__title {
     margin: 0 0 0.25rem;
-}
-
-/* Tile-View (Grid): Titel fett */
-.sailingprojects-grid .sailingprojects-card__title {
     font-weight: 700;
 }
 
