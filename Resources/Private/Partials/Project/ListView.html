@@ -20,6 +20,14 @@
                         <f:for each="{projects}" as="project">
                             <f:render partial="Project/Card" arguments="{project: project, detailPid: detailPid}" />
                         </f:for>
+                        <f:if condition="{showSubmitCard}">
+                            <div class="sailingprojects-submitcard">
+                                <span class="sailingprojects-submitcard__plus" aria-hidden="true"><svg viewBox="0 0 24 24" width="40" height="40" focusable="false"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+                                <f:if condition="{submitCardText}">
+                                    <div class="sailingprojects-submitcard__text">{submitCardText -> f:format.html()}</div>
+                                </f:if>
+                            </div>
+                        </f:if>
                     </div>
                 </f:then>
                 <f:else>
@@ -41,6 +49,14 @@
                             </tbody>
                         </table>
                     </div>
+                    <f:if condition="{showSubmitCard}">
+                        <p class="sailingprojects-submit">
+                            <span class="sailingprojects-submit__plus" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" focusable="false"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+                            <f:if condition="{submitCardText}">
+                                <span class="sailingprojects-submit__text">{submitCardText -> f:format.html()}</span>
+                            </f:if>
+                        </p>
+                    </f:if>
                 </f:else>
             </f:if>
             <p class="sailingprojects-noresult" hidden>{f:translate(key: 'list.noresult')}</p>

@@ -83,6 +83,17 @@ final class ProjectController extends ActionController
     }
 
     /**
+     * "Projekt melden"-Karte (settings.showSubmitCard + settings.submitCardText aus dem FlexForm)
+     * ans Template reichen. Wird von List- und OeSV-Kader-Ansicht (ListView-Partial) verwendet.
+     */
+    protected function assignSubmitCard(): void
+    {
+        $show = $this->getEffectiveSetting('showSubmitCard');
+        $this->view->assign('showSubmitCard', $show === '1' || $show === 1 || $show === true);
+        $this->view->assign('submitCardText', (string)($this->getEffectiveSetting('submitCardText') ?? ''));
+    }
+
+    /**
      * Detail-Seiten-PID (settings.detailPage aus dem FlexForm) ans Template reichen.
      */
     protected function assignDetailPid(): void
@@ -199,6 +210,7 @@ final class ProjectController extends ActionController
                 'view' => $view === 'grid' ? 'grid' : 'list',
                 'showViewToggle' => true,
             ]);
+        $this->assignSubmitCard();
         return $this->htmlResponse();
     }
 
@@ -219,6 +231,7 @@ final class ProjectController extends ActionController
                 'view' => 'grid',
                 'showViewToggle' => false,
             ]);
+        $this->assignSubmitCard();
         return $this->htmlResponse();
     }
 

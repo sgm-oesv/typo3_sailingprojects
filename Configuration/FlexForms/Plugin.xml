@@ -124,6 +124,30 @@
                             </suggestOptions>
                         </config>
                     </settings.detailPage>
+                    <settings.showSubmitCard>
+                        <label>LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:flexform.settings.showSubmitCard</label>
+                        <description>LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:flexform.settings.showSubmitCard.description</description>
+                        <config>
+                            <type>check</type>
+                            <items type="array">
+                                <numIndex index="0">
+                                    <label>LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:flexform.settings.showSubmitCard</label>
+                                    <value>1</value>
+                                </numIndex>
+                            </items>
+                            <default>0</default>
+                        </config>
+                    </settings.showSubmitCard>
+                    <settings.submitCardText>
+                        <label>LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:flexform.settings.submitCardText</label>
+                        <description>LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:flexform.settings.submitCardText.description</description>
+                        <config>
+                            <type>text</type>
+                            <enableRichtext>1</enableRichtext>
+                            <rows>4</rows>
+                            <cols>40</cols>
+                        </config>
+                    </settings.submitCardText>
                 </el>
             </ROOT>
         </sDEF>

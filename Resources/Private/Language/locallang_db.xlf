@@ -75,6 +75,18 @@
             <trans-unit id="flexform.settings.limit" xml:space="preserve">
                 <source>Maximum number of projects (slider)</source>
             </trans-unit>
+            <trans-unit id="flexform.settings.showSubmitCard" xml:space="preserve">
+                <source>Show "report project" card</source>
+            </trans-unit>
+            <trans-unit id="flexform.settings.showSubmitCard.description" xml:space="preserve">
+                <source>Shows a "report a project" hint below the list (list view) or as an additional tile (tile view).</source>
+            </trans-unit>
+            <trans-unit id="flexform.settings.submitCardText" xml:space="preserve">
+                <source>Text "report a project" (RTE)</source>
+            </trans-unit>
+            <trans-unit id="flexform.settings.submitCardText.description" xml:space="preserve">
+                <source>Short call-to-action text, e.g. with a link to the submission form or email. Empty = plus symbol only.</source>
+            </trans-unit>
             <trans-unit id="flexform.settings.headerMode" xml:space="preserve">
                 <source>Header image output</source>
             </trans-unit>
