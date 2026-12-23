@@ -6,10 +6,6 @@
     gap: 0.5rem;
     align-items: center;
     margin-bottom: 1rem;
-    padding: 0.75rem 1rem;
-    background: #f5f7fa;
-    border: 1px solid #e3e8ee;
-    border-radius: 8px;
 }
 
 .sailingprojects-filter label {
@@ -46,15 +42,20 @@
     padding: 0;
     box-sizing: border-box;
     aspect-ratio: 1 / 1;
-    border: 1px solid #c8cfd8;
+    border: 0;
     border-radius: 50%;
+    background: transparent;
     text-decoration: none;
     color: inherit;
 }
 
-.sailingprojects-viewtoggle__active {
+.sailingprojects-viewtoggle a:hover {
+    background: #e8edf3;
+}
+
+.sailingprojects-viewtoggle__active,
+.sailingprojects-viewtoggle__active:hover {
     background: #0b2f5c;
-    border-color: #0b2f5c;
     color: #fff;
 }
 
@@ -175,7 +176,7 @@
     overflow: hidden;
     border-radius: 7px 7px 0 0;
     background: #f2f2f2;
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.375rem;
 }
 
 .sailingprojects-card__image {
@@ -223,6 +224,11 @@
 
 .sailingprojects-card__title {
     margin: 0 0 0.25rem;
+}
+
+/* Tile-View (Grid): Titel fett */
+.sailingprojects-grid .sailingprojects-card__title {
+    font-weight: 700;
 }
 
 .sailingprojects-card__teaser {
