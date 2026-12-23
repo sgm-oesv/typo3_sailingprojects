@@ -25,7 +25,10 @@
                 <dt>{f:translate(key: 'detail.period')}</dt>
                 <dd>
                     {project.startDate -> f:format.date(format: 'd.m.Y')}
-                    <f:if condition="{project.endDate}"> – {project.endDate -> f:format.date(format: 'd.m.Y')}</f:if>
+                    <f:if condition="{project.endDate}">
+                        <f:then> – {project.endDate -> f:format.date(format: 'd.m.Y')}</f:then>
+                        <f:else>{f:translate(key: 'period.ongoing')}</f:else>
+                    </f:if>
                 </dd>
             </f:if>
             <dt>{f:translate(key: 'list.column.area')}</dt>

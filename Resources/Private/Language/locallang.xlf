@@ -27,6 +27,9 @@
             <trans-unit id="list.column.period" xml:space="preserve">
                 <source>Period</source>
             </trans-unit>
+            <trans-unit id="period.ongoing" xml:space="preserve">
+                <source> - ongoing</source>
+            </trans-unit>
             <trans-unit id="list.column.members" xml:space="preserve">
                 <source>Members</source>
             </trans-unit>

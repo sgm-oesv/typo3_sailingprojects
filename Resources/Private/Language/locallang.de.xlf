@@ -35,6 +35,10 @@
                 <source>Period</source>
                 <target>Zeitraum</target>
             </trans-unit>
+            <trans-unit id="period.ongoing" xml:space="preserve">
+                <source> - ongoing</source>
+                <target> - fortlaufend</target>
+            </trans-unit>
             <trans-unit id="list.column.members" xml:space="preserve">
                 <source>Members</source>
                 <target>Mitglieder</target>

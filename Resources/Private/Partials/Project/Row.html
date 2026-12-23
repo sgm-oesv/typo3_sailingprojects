@@ -6,7 +6,10 @@
         <f:if condition="{project.startDate}">
             <span class="sailingprojects-row__sortdate">{project.startDate -> f:format.date(format: 'Y-m-d')}</span>
             {project.startDate -> f:format.date(format: 'd.m.Y')}
-            <f:if condition="{project.endDate}"> – {project.endDate -> f:format.date(format: 'd.m.Y')}</f:if>
+            <f:if condition="{project.endDate}">
+                <f:then> – {project.endDate -> f:format.date(format: 'd.m.Y')}</f:then>
+                <f:else>{f:translate(key: 'period.ongoing')}</f:else>
+            </f:if>
         </f:if>
     </td>
     <td>
