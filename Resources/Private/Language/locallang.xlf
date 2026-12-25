@@ -220,6 +220,7 @@
             <trans-unit id="field.description" xml:space="preserve"><source>Long description</source></trans-unit>
             <trans-unit id="field.startDate" xml:space="preserve"><source>Start date</source></trans-unit>
             <trans-unit id="field.endDate" xml:space="preserve"><source>End date</source></trans-unit>
+            <trans-unit id="field.endDate.hint" xml:space="preserve"><source>Leave empty if the project is still ongoing</source></trans-unit>
             <trans-unit id="field.area" xml:space="preserve"><source>Area</source></trans-unit>
             <trans-unit id="field.featured" xml:space="preserve"><source>Featured project</source></trans-unit>
             <trans-unit id="field.maxPersons" xml:space="preserve"><source>Max. persons on board</source></trans-unit>

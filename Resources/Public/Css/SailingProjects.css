@@ -1286,7 +1286,8 @@ a.sailingprojects-submit__plus:hover {
     background: #fdf3d8;
 }
 
-/* Datensatz-Reihen (Personen/Ergebnisse) volle Breite, Add-Button darunter statt daneben */
+/* Datensatz-Reihen (Projektleiter:innen/Personen/Ergebnisse) volle Breite, Add-Button darunter statt daneben */
+.sailingprojects-form [data-leader-rows],
 .sailingprojects-form [data-membership-rows],
 .sailingprojects-form [data-result-rows] {
     grid-column: 1 / -1;
@@ -1294,8 +1295,76 @@ a.sailingprojects-submit__plus:hover {
     gap: 1rem;
 }
 
+.sailingprojects-form [data-add-leader],
 .sailingprojects-form [data-add-membership],
 .sailingprojects-form [data-add-result] {
     grid-column: 1 / -1;
     justify-self: start;
+}
+
+/* Zusatz-Hinweis im Feld-Label (z. B. Enddatum leer lassen bei fortlaufend) */
+.sailingprojects-form__hint {
+    font-weight: 400;
+    font-size: 0.85em;
+    color: #5f6b7a;
+}
+
+/* Date-Picker Popup (Submission.js) */
+.sailingprojects-datepicker {
+    position: absolute;
+    z-index: 1000;
+    width: 17rem;
+    padding: 0.5rem;
+    border: 1px solid #c8cfd8;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 4px 16px rgba(11, 47, 92, 0.18);
+    font-size: 0.9rem;
+}
+
+.sailingprojects-datepicker__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.4rem;
+    font-weight: 600;
+}
+
+.sailingprojects-datepicker__head button {
+    padding: 0 0.5rem;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+.sailingprojects-datepicker__grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+}
+
+.sailingprojects-datepicker__dow {
+    text-align: center;
+    font-size: 0.75rem;
+    color: #5f6b7a;
+}
+
+.sailingprojects-datepicker__day {
+    padding: 0.3rem 0;
+    border: 0;
+    border-radius: 4px;
+    background: none;
+    font: inherit;
+    cursor: pointer;
+}
+
+.sailingprojects-datepicker__day:hover {
+    background: #eef2f7;
+}
+
+.sailingprojects-datepicker__day--selected {
+    background: #0b2f5c;
+    color: #fff;
 }

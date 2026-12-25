@@ -36,7 +36,7 @@
         <f:form.textfield type="date" name="memberships[{index}][startDate]" value="{row.startDate}" />
     </label>
     <label>
-        <span>{f:translate(key: 'field.endDate')} </span>
+        <span>{f:translate(key: 'field.endDate')} <small class="sailingprojects-form__hint">{f:translate(key: 'field.endDate.hint')}</small></span>
         <f:form.textfield type="date" name="memberships[{index}][endDate]" value="{row.endDate}" />
     </label>
     <label>
