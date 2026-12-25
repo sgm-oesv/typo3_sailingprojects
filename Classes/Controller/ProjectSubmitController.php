@@ -24,7 +24,6 @@ final class ProjectSubmitController extends ActionController
     private ?FrontendUserAuthentication $frontendUser = null;
     private int $frontendUserId = 0;
     private array $config = [];
-    private string $accessDenied = '';
 
     public function __construct(
         private readonly ProjectSubmissionService $submissionService,
@@ -34,45 +33,23 @@ final class ProjectSubmitController extends ActionController
 
     public function initializeAction(): void
     {
-        // Kein TYPO3-Fehler (ForbiddenException) fuer anonyme Besucher, sondern freundlicher Hinweis
-        // im Template (accessDenied = 'login' / 'group').
+        // Formular ist oeffentlich (keine Login-/Gruppen-Restriktion mehr).
         $frontendUser = $this->request->getAttribute('frontend.user');
-        $frontendUserId = $frontendUser instanceof FrontendUserAuthentication
-            ? (int)($frontendUser->user['uid'] ?? 0)
-            : 0;
-        if ($frontendUserId <= 0) {
-            $this->accessDenied = 'login';
-            return;
+        if ($frontendUser instanceof FrontendUserAuthentication) {
+            $this->frontendUser = $frontendUser;
+            $this->frontendUserId = (int)($frontendUser->user['uid'] ?? 0);
         }
-        $this->frontendUser = $frontendUser;
-        $this->frontendUserId = $frontendUserId;
         $this->config = $this->readConfig();
-
-        if ($this->config['allowedGroups'] !== []) {
-            $frontendUser->fetchGroupData($this->request);
-            $groupIds = array_map('intval', $frontendUser->groupData['uid'] ?? []);
-            if (array_intersect($this->config['allowedGroups'], $groupIds) === []) {
-                $this->accessDenied = 'group';
-            }
-        }
     }
 
     public function newAction(): ResponseInterface
     {
-        if ($this->accessDenied !== '') {
-            $this->view->assign('accessDenied', $this->accessDenied);
-            return $this->htmlResponse();
-        }
         $this->assignFormData();
         return $this->htmlResponse();
     }
 
     public function createAction(): ResponseInterface
     {
-        if ($this->accessDenied !== '') {
-            $this->view->assign('accessDenied', $this->accessDenied);
-            return $this->htmlResponse();
-        }
         $parsedBody = $this->request->getParsedBody();
         $data = is_array($parsedBody) && isset($parsedBody['tx_sailingprojects_projectsubmit']) && is_array($parsedBody['tx_sailingprojects_projectsubmit'])
             ? $parsedBody['tx_sailingprojects_projectsubmit']
@@ -141,7 +118,11 @@ final class ProjectSubmitController extends ActionController
     private function readConfig(): array
     {
         $storagePage = $this->positiveIntegerSetting('storagePage');
-        $memberStoragePage = $this->positiveIntegerSetting('memberStoragePage');
+        $memberStoragePage = (int)($this->setting('memberStoragePage') ?? 0);
+        if ($memberStoragePage <= 0) {
+            // Personen liegen meist im selben Sysfolder wie die Projekte
+            $memberStoragePage = $storagePage;
+        }
         $areas = array_values(array_intersect($this->integerListSetting('areas', true), range(0, 6)));
         if ($areas === []) {
             $areas = range(0, 6);
@@ -160,7 +141,6 @@ final class ProjectSubmitController extends ActionController
             'storagePage' => $storagePage,
             'memberStoragePage' => $memberStoragePage,
             'areas' => $areas,
-            'allowedGroups' => $this->integerListSetting('allowedGroups'),
             'uploadFolder' => $uploadFolder,
             'notificationEmail' => $notificationEmail,
         ];

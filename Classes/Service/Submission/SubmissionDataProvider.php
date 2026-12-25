@@ -16,13 +16,18 @@ final class SubmissionDataProvider
     public function getMemberOptions(int $storagePid): array
     {
         $queryBuilder = $this->connectionPool->getQueryBuilderForTable(self::MEMBER_TABLE);
-        $rows = $queryBuilder
+        $queryBuilder
             ->select('uid', 'first_name', 'last_name', 'oesv_id')
             ->from(self::MEMBER_TABLE)
             ->where(
-                $queryBuilder->expr()->eq('pid', $queryBuilder->createNamedParameter($storagePid, \Doctrine\DBAL\ParameterType::INTEGER)),
                 $queryBuilder->expr()->eq('deleted', $queryBuilder->createNamedParameter(0, \Doctrine\DBAL\ParameterType::INTEGER))
-            )
+            );
+        if ($storagePid > 0) {
+            $queryBuilder->andWhere(
+                $queryBuilder->expr()->eq('pid', $queryBuilder->createNamedParameter($storagePid, \Doctrine\DBAL\ParameterType::INTEGER))
+            );
+        }
+        $rows = $queryBuilder
             ->orderBy('last_name', 'ASC')
             ->addOrderBy('first_name', 'ASC')
             ->executeQuery()

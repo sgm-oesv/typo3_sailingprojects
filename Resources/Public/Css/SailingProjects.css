@@ -1285,3 +1285,17 @@ a.sailingprojects-submit__plus:hover {
     border-radius: 8px;
     background: #fdf3d8;
 }
+
+/* Datensatz-Reihen (Personen/Ergebnisse) volle Breite, Add-Button darunter statt daneben */
+.sailingprojects-form [data-membership-rows],
+.sailingprojects-form [data-result-rows] {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: 1rem;
+}
+
+.sailingprojects-form [data-add-membership],
+.sailingprojects-form [data-add-result] {
+    grid-column: 1 / -1;
+    justify-self: start;
+}

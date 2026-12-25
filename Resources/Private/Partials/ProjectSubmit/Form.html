@@ -1,12 +1,5 @@
 <div class="sailingprojects-form" data-submission-form>
     <h2>{f:translate(key: 'submit.title')}</h2>
-    <f:if condition="{accessDenied}">
-        <p class="sailingprojects-form__notice" role="alert">
-            <f:if condition="{accessDenied} == 'login'">{f:translate(key: 'submit.accessDenied.login')}</f:if>
-            <f:if condition="{accessDenied} == 'group'">{f:translate(key: 'submit.accessDenied.group')}</f:if>
-        </p>
-    </f:if>
-    <f:else>
     <p>{f:translate(key: 'submit.intro')}</p>
     <f:flashMessages />
 
@@ -172,5 +165,4 @@
 
         <button type="submit" class="sailingprojects-form__submit">{f:translate(key: 'submit.submit')}</button>
     </f:form>
-    </f:else>
 </div>
