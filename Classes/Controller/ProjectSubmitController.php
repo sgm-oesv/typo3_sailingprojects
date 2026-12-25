@@ -9,7 +9,6 @@ use Sgmoesv\Sailingprojects\Exception\SubmissionValidationException;
 use Sgmoesv\Sailingprojects\Service\Submission\ProjectSubmissionService;
 use Sgmoesv\Sailingprojects\Service\Submission\SubmissionDataProvider;
 use Sgmoesv\Sailingprojects\Service\Submission\SubmissionMailer;
-use TYPO3\CMS\Core\Error\Http\ForbiddenException;
 use TYPO3\CMS\Core\Log\LogManager;
 use TYPO3\CMS\Core\Type\ContextualFeedbackSeverity;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
@@ -25,6 +24,7 @@ final class ProjectSubmitController extends ActionController
     private ?FrontendUserAuthentication $frontendUser = null;
     private int $frontendUserId = 0;
     private array $config = [];
+    private string $accessDenied = '';
 
     public function __construct(
         private readonly ProjectSubmissionService $submissionService,
@@ -34,34 +34,45 @@ final class ProjectSubmitController extends ActionController
 
     public function initializeAction(): void
     {
+        // Kein TYPO3-Fehler (ForbiddenException) fuer anonyme Besucher, sondern freundlicher Hinweis
+        // im Template (accessDenied = 'login' / 'group').
         $frontendUser = $this->request->getAttribute('frontend.user');
-        if (!$frontendUser instanceof FrontendUserAuthentication) {
-            throw new ForbiddenException('Frontend login required.', 1733011201);
-        }
-        $this->frontendUserId = (int)($frontendUser->user['uid'] ?? 0);
-        if ($this->frontendUserId <= 0) {
-            throw new ForbiddenException('Frontend login required.', 1733011202);
+        $frontendUserId = $frontendUser instanceof FrontendUserAuthentication
+            ? (int)($frontendUser->user['uid'] ?? 0)
+            : 0;
+        if ($frontendUserId <= 0) {
+            $this->accessDenied = 'login';
+            return;
         }
         $this->frontendUser = $frontendUser;
+        $this->frontendUserId = $frontendUserId;
         $this->config = $this->readConfig();
 
         if ($this->config['allowedGroups'] !== []) {
             $frontendUser->fetchGroupData($this->request);
             $groupIds = array_map('intval', $frontendUser->groupData['uid'] ?? []);
             if (array_intersect($this->config['allowedGroups'], $groupIds) === []) {
-                throw new ForbiddenException('Frontend group not allowed.', 1733011203);
+                $this->accessDenied = 'group';
             }
         }
     }
 
     public function newAction(): ResponseInterface
     {
+        if ($this->accessDenied !== '') {
+            $this->view->assign('accessDenied', $this->accessDenied);
+            return $this->htmlResponse();
+        }
         $this->assignFormData();
         return $this->htmlResponse();
     }
 
     public function createAction(): ResponseInterface
     {
+        if ($this->accessDenied !== '') {
+            $this->view->assign('accessDenied', $this->accessDenied);
+            return $this->htmlResponse();
+        }
         $parsedBody = $this->request->getParsedBody();
         $data = is_array($parsedBody) && isset($parsedBody['tx_sailingprojects_projectsubmit']) && is_array($parsedBody['tx_sailingprojects_projectsubmit'])
             ? $parsedBody['tx_sailingprojects_projectsubmit']

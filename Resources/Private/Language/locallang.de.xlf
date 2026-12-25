@@ -255,6 +255,14 @@
                 <source>Regatta results</source>
                 <target>Regatta-Ergebnisse</target>
             </trans-unit>
+            <trans-unit id="submit.accessDenied.login" xml:space="preserve">
+                <source>Please log in to submit a project.</source>
+                <target>Bitte einloggen, um ein Projekt einzureichen.</target>
+            </trans-unit>
+            <trans-unit id="submit.accessDenied.group" xml:space="preserve">
+                <source>Your user account is not permitted to submit projects.</source>
+                <target>Dein Benutzerkonto ist nicht berechtigt, Projekte einzureichen.</target>
+            </trans-unit>
             <trans-unit id="submit.title" xml:space="preserve"><source>Submit a project</source><target>Projekt einreichen</target></trans-unit>
             <trans-unit id="submit.intro" xml:space="preserve"><source>The project is stored as hidden and reviewed before publication.</source><target>Das Projekt wird versteckt gespeichert und vor der Veröffentlichung geprüft.</target></trans-unit>
             <trans-unit id="submit.general" xml:space="preserve"><source>General project data</source><target>Allgemeine Projektdaten</target></trans-unit>

@@ -1277,3 +1277,11 @@ a.sailingprojects-submit__plus:hover {
 .sailingprojects-form__submit:hover {
     background: #123f7a;
 }
+
+/* Hinweis statt Formular (z. B. Login erforderlich) */
+.sailingprojects-form__notice {
+    padding: 0.75rem 1rem;
+    border: 1px solid #e3c27a;
+    border-radius: 8px;
+    background: #fdf3d8;
+}
