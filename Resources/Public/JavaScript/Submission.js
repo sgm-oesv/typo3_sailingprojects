@@ -32,7 +32,7 @@
     });
 
     // Einfacher Date-Picker fuer alle Datumsfelder im Formular (unabhaengig vom Browser)
-    const bindDatepickers = (form) => {
+    function bindDatepickers(form) {
         let popup = null;
         let activeInput = null;
 
@@ -137,11 +137,11 @@
                 popup.style.left = (window.scrollX + rect.left) + 'px';
             }
         }, true);
-    };
+    }
 
     // Bei Auswahl einer bestehenden Person: Daten in die "Neue Person"-Felder
     // uebernehmen und diese readonly setzen (umgekehrt wieder freigeben).
-    const bindMemberSync = (form) => {
+    function bindMemberSync(form) {
         let memberData = {};
         try {
             memberData = JSON.parse(form.dataset.members || '{}');
@@ -209,5 +209,5 @@
                 });
             });
         });
-    };
+    }
 })();

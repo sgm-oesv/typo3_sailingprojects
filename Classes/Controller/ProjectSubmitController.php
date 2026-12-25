@@ -85,7 +85,12 @@ final class ProjectSubmitController extends ActionController
                 ['exception' => $exception]
             );
             $this->assignFormData($data);
-            $this->view->assign('errors', [$this->translate('validation.submitFailed')]);
+            // Erweiterte Fehlerausgabe: generischer Hinweis + konkrete Exception (Klasse + Meldung + Datei:Zeile)
+            $this->view->assign('errors', [
+                $this->translate('validation.submitFailed'),
+                get_class($exception) . ': ' . $exception->getMessage()
+                    . ' (' . basename($exception->getFile()) . ':' . $exception->getLine() . ')',
+            ]);
             return $this->htmlResponse();
         }
     }
