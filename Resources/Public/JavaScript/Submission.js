@@ -14,6 +14,7 @@
             });
         };
 
+        bindRows('[data-add-leader]', '[data-leader-rows]', '[data-leader-template]');
         bindRows('[data-add-membership]', '[data-membership-rows]', '[data-membership-template]');
         bindRows('[data-add-result]', '[data-result-rows]', '[data-result-template]');
 

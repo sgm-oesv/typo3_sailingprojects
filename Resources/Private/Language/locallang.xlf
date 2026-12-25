@@ -206,6 +206,8 @@
             <trans-unit id="submit.existingMember" xml:space="preserve"><source>Select an existing person</source></trans-unit>
             <trans-unit id="submit.newMember" xml:space="preserve"><source>Or create a new person</source></trans-unit>
             <trans-unit id="submit.addMember" xml:space="preserve"><source>Add team member</source></trans-unit>
+            <trans-unit id="submit.leaderRow" xml:space="preserve"><source>Project leader</source></trans-unit>
+            <trans-unit id="submit.addLeader" xml:space="preserve"><source>Add project leader</source></trans-unit>
             <trans-unit id="submit.addResult" xml:space="preserve"><source>Add regatta result</source></trans-unit>
             <trans-unit id="submit.remove" xml:space="preserve"><source>Remove</source></trans-unit>
             <trans-unit id="submit.select" xml:space="preserve"><source>Please select</source></trans-unit>

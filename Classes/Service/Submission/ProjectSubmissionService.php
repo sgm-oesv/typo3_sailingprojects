@@ -122,34 +122,13 @@ final class ProjectSubmissionService
             $now = time();
             $memberUids = [];
             $newMemberUids = [];
-            $leaderIds = $project['leaders'];
+            $leaderIds = [];
+            foreach ($project['leaders'] as $leaderRow) {
+                $leaderIds[] = $this->resolveMemberUid($connection, $leaderRow, $config, $newMemberUids, $now);
+            }
 
             foreach ($memberships as $index => $membership) {
-                if ($membership['member'] > 0) {
-                    $memberUids[$index] = $membership['member'];
-                } else {
-                    $key = $membership['newMemberKey'];
-                    if (!isset($newMemberUids[$key])) {
-                        $newMember = $membership['newMember'];
-                        $connection->insert(self::MEMBER_TABLE, [
-                            'pid' => $config['memberStoragePage'],
-                            'tstamp' => $now,
-                            'crdate' => $now,
-                            'deleted' => 0,
-                            'sorting' => 0,
-                            'first_name' => $newMember['firstName'],
-                            'last_name' => $newMember['lastName'],
-                            'oesv_id' => $newMember['oesvId'],
-                            'world_sailing_id' => '',
-                            'social_youtube' => '',
-                            'social_facebook' => '',
-                            'social_instagram' => '',
-                            'social_linkedin' => '',
-                        ]);
-                        $newMemberUids[$key] = (int)$connection->lastInsertId();
-                    }
-                    $memberUids[$index] = $newMemberUids[$key];
-                }
+                $memberUids[$index] = $this->resolveMemberUid($connection, $membership, $config, $newMemberUids, $now);
                 if ($membership['isLeader']) {
                     $leaderIds[] = $memberUids[$index];
                 }
@@ -205,7 +184,7 @@ final class ProjectSubmissionService
         }
 
         $maxPersons = $this->nonNegativeInteger($input, 'maxPersons', $errors);
-        $leaders = $this->relationIds($input['leaders'] ?? [], $memberOptions, 20, $this->label('leaders'), $errors);
+        $leaders = $this->normalizeLeaders($input['leaders'] ?? [], $memberOptions, $errors);
         $similarProjects = $this->relationIds($input['similarProjects'] ?? [], $similarProjectOptions, 20, $this->label('similarProjects'), $errors);
         $slugInput = $this->text($input, 'slug', 255, $errors);
         $slug = $this->slugify($slugInput !== '' ? $slugInput : $title);
@@ -239,6 +218,126 @@ final class ProjectSubmissionService
         ];
     }
 
+    /**
+     * Projektleiter:innen wie Teammitglieder behandeln: bestehende Person
+     * auswaehlen oder neue Person anlegen. Altformat (einfache UID-Liste) wird toleriert.
+     */
+    private function normalizeLeaders(mixed $inputRows, array $memberOptions, array &$errors): array
+    {
+        if (!is_array($inputRows)) {
+            return [];
+        }
+        $rows = [];
+        foreach ($inputRows as $row) {
+            if (is_scalar($row)) {
+                $id = (int)$row;
+                if ($id > 0) {
+                    if (!isset($memberOptions[$id])) {
+                        $errors[] = $this->translate('validation.invalidChoice', [$this->label('leaders')]);
+                    } else {
+                        $rows[] = ['member' => $id, 'newMember' => null, 'newMemberKey' => ''];
+                    }
+                }
+                continue;
+            }
+            if (!is_array($row)) {
+                continue;
+            }
+            $choice = $this->normalizeMemberChoice($row, $memberOptions, true, $errors);
+            if ($choice !== null) {
+                $rows[] = $choice;
+            }
+        }
+        if (count($rows) > 20) {
+            $errors[] = $this->translate('validation.relationCount', [$this->label('leaders'), 20]);
+        }
+        return $rows;
+    }
+
+    /**
+     * Gemeinsame Logik fuer "bestehende Person oder neue Person" (Leader + Memberships).
+     * Liefert null bei leerer Zeile, wenn $allowEmpty true ist.
+     */
+    private function normalizeMemberChoice(array $input, array $memberOptions, bool $allowEmpty, array &$errors): ?array
+    {
+        $memberValue = $input['member'] ?? 0;
+        $memberUid = is_scalar($memberValue) ? (int)$memberValue : 0;
+        if (!is_scalar($memberValue)) {
+            $errors[] = $this->translate('validation.invalidChoice', [$this->label('member')]);
+        }
+        $newMemberInput = is_array($input['newMember'] ?? null) ? $input['newMember'] : [];
+        $firstName = $this->text($newMemberInput, 'firstName', 255, $errors);
+        $lastName = $this->text($newMemberInput, 'lastName', 255, $errors);
+        $oesvId = $this->text($newMemberInput, 'oesvId', 255, $errors);
+        $hasNewMember = $firstName !== '' || $lastName !== '' || $oesvId !== '';
+
+        if ($memberUid > 0 && $hasNewMember) {
+            $errors[] = $this->translate('validation.memberChoice');
+        } elseif ($memberUid > 0 && !isset($memberOptions[$memberUid])) {
+            $errors[] = $this->translate('validation.invalidChoice', [$this->label('member')]);
+        } elseif ($memberUid === 0 && !$hasNewMember) {
+            if ($allowEmpty) {
+                return null;
+            }
+            $errors[] = $this->translate('validation.memberRequired');
+        }
+
+        $newMember = null;
+        $newMemberKey = '';
+        if ($memberUid === 0 && $hasNewMember) {
+            if ($firstName === '' || $lastName === '') {
+                $errors[] = $this->translate('validation.memberNameRequired');
+            }
+            $duplicateUid = $this->dataProvider->findDuplicateMember($firstName, $lastName, $oesvId);
+            if ($duplicateUid !== null && $oesvId !== '') {
+                $memberUid = $duplicateUid;
+            } elseif ($duplicateUid !== null) {
+                $errors[] = $this->translate('validation.memberDuplicate', [trim($firstName . ' ' . $lastName)]);
+            } else {
+                $newMember = ['firstName' => $firstName, 'lastName' => $lastName, 'oesvId' => $oesvId];
+                $newMemberKey = $oesvId !== ''
+                    ? 'oesv:' . mb_strtolower($oesvId)
+                    : 'name:' . mb_strtolower($firstName . ' ' . $lastName);
+            }
+        }
+
+        return ['member' => $memberUid, 'newMember' => $newMember, 'newMemberKey' => $newMemberKey];
+    }
+
+    /**
+     * Loest eine Member-/Leader-Zeile zur Personen-UID auf; legt neue Personen einmalig an.
+     */
+    private function resolveMemberUid(Connection $connection, array $row, array $config, array &$newMemberUids, int $now): int
+    {
+        if ((int)($row['member'] ?? 0) > 0) {
+            return (int)$row['member'];
+        }
+        $key = (string)($row['newMemberKey'] ?? '');
+        if ($key === '' || !is_array($row['newMember'] ?? null)) {
+            throw new \RuntimeException('Invalid member row.');
+        }
+        if (!isset($newMemberUids[$key])) {
+            $newMember = $row['newMember'];
+            $connection->insert(self::MEMBER_TABLE, [
+                'pid' => $config['memberStoragePage'],
+                'tstamp' => $now,
+                'crdate' => $now,
+                'deleted' => 0,
+                'sorting' => 0,
+                'first_name' => $newMember['firstName'],
+                'last_name' => $newMember['lastName'],
+                'oesv_id' => $newMember['oesvId'],
+                'world_sailing_id' => '',
+                'social_youtube' => '',
+                'social_facebook' => '',
+                'social_instagram' => '',
+                'social_linkedin' => '',
+            ]);
+            $newMemberUids[$key] = (int)$connection->lastInsertId();
+        }
+        return $newMemberUids[$key];
+    }
+
     private function normalizeMemberships(array $inputRows, array $memberOptions, array $fileRows, array &$errors): array
     {
         $rows = [];
@@ -249,43 +348,7 @@ final class ProjectSubmissionService
                 continue;
             }
 
-            $memberValue = $input['member'] ?? 0;
-            $memberUid = is_scalar($memberValue) ? (int)$memberValue : 0;
-            if (!is_scalar($memberValue)) {
-                $errors[] = $this->translate('validation.invalidChoice', [$this->label('member')]);
-            }
-            $newMemberInput = is_array($input['newMember'] ?? null) ? $input['newMember'] : [];
-            $firstName = $this->text($newMemberInput, 'firstName', 255, $errors);
-            $lastName = $this->text($newMemberInput, 'lastName', 255, $errors);
-            $oesvId = $this->text($newMemberInput, 'oesvId', 255, $errors);
-            $hasNewMember = $firstName !== '' || $lastName !== '' || $oesvId !== '';
-
-            if ($memberUid > 0 && $hasNewMember) {
-                $errors[] = $this->translate('validation.memberChoice');
-            } elseif ($memberUid > 0 && !isset($memberOptions[$memberUid])) {
-                $errors[] = $this->translate('validation.invalidChoice', [$this->label('member')]);
-            } elseif ($memberUid === 0 && !$hasNewMember) {
-                $errors[] = $this->translate('validation.memberRequired');
-            }
-
-            $newMember = null;
-            $newMemberKey = '';
-            if ($memberUid === 0 && $hasNewMember) {
-                if ($firstName === '' || $lastName === '') {
-                    $errors[] = $this->translate('validation.memberNameRequired');
-                }
-                $duplicateUid = $this->dataProvider->findDuplicateMember($firstName, $lastName, $oesvId);
-                if ($duplicateUid !== null && $oesvId !== '') {
-                    $memberUid = $duplicateUid;
-                } elseif ($duplicateUid !== null) {
-                    $errors[] = $this->translate('validation.memberDuplicate', [trim($firstName . ' ' . $lastName)]);
-                } else {
-                    $newMember = ['firstName' => $firstName, 'lastName' => $lastName, 'oesvId' => $oesvId];
-                    $newMemberKey = $oesvId !== ''
-                        ? 'oesv:' . mb_strtolower($oesvId)
-                        : 'name:' . mb_strtolower($firstName . ' ' . $lastName);
-                }
-            }
+            $choice = $this->normalizeMemberChoice($input, $memberOptions, false, $errors);
 
             $startDate = $this->date($input, 'startDate', $errors);
             $endDate = $this->date($input, 'endDate', $errors);
@@ -294,9 +357,9 @@ final class ProjectSubmissionService
             }
 
             $rows[$index] = [
-                'member' => $memberUid,
-                'newMember' => $newMember,
-                'newMemberKey' => $newMemberKey,
+                'member' => $choice['member'],
+                'newMember' => $choice['newMember'],
+                'newMemberKey' => $choice['newMemberKey'],
                 'isLeader' => $this->checkbox($input, 'isLeader'),
                 'data' => [
                     'nickname' => $this->text($input, 'nickname', 255, $errors),

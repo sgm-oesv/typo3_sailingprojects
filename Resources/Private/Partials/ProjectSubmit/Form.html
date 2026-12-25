@@ -127,10 +127,16 @@
 
         <fieldset>
             <legend>{f:translate(key: 'submit.team')}</legend>
-            <label>
-                <span>{f:translate(key: 'field.leaders')}</span>
-                <f:form.select name="project[leaders]" options="{memberOptions}" value="{formData.project.leaders}" multiple="1" size="6" />
-            </label>
+            <span class="sailingprojects-form__group-label">{f:translate(key: 'field.leaders')}</span>
+            <div data-leader-rows data-next-index="{nextLeaderIndex}">
+                <f:for each="{leaderRows}" as="row" key="index">
+                    <f:render partial="ProjectSubmit/LeaderRow" arguments="{index: index, row: row, memberOptions: memberOptions}" />
+                </f:for>
+            </div>
+            <button type="button" data-add-leader>{f:translate(key: 'submit.addLeader')}</button>
+            <template data-leader-template>
+                <f:render partial="ProjectSubmit/LeaderRow" arguments="{index: '__INDEX__', row: emptyRow, memberOptions: memberOptions}" />
+            </template>
             <div data-membership-rows data-next-index="{nextMembershipIndex}">
                 <f:for each="{membershipRows}" as="row" key="index">
                     <f:render partial="ProjectSubmit/MembershipRow" arguments="{index: index, row: row, memberOptions: memberOptions, acceptedFileTypes: acceptedFileTypes}" />

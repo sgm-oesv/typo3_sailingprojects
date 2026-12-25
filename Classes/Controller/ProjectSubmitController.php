@@ -93,6 +93,9 @@ final class ProjectSubmitController extends ActionController
     private function assignFormData(?array $formData = null): void
     {
         $formData ??= [];
+        $leaderRows = isset($formData['project']['leaders']) && is_array($formData['project']['leaders']) && $formData['project']['leaders'] !== []
+            ? $formData['project']['leaders']
+            : [[]];
         $membershipRows = isset($formData['memberships']) && is_array($formData['memberships']) && $formData['memberships'] !== []
             ? $formData['memberships']
             : [[]];
@@ -105,8 +108,10 @@ final class ProjectSubmitController extends ActionController
             'areaOptions' => $this->getAreaOptions(),
             'memberOptions' => $this->dataProvider->getMemberOptions($this->config['memberStoragePage']),
             'similarProjectOptions' => $this->dataProvider->getSimilarProjectOptions($this->config['storagePage'], $this->config['areas']),
+            'leaderRows' => $leaderRows,
             'membershipRows' => $membershipRows,
             'resultRows' => $resultRows,
+            'nextLeaderIndex' => $this->getNextIndex($leaderRows),
             'nextMembershipIndex' => $this->getNextIndex($membershipRows),
             'nextResultIndex' => $this->getNextIndex($resultRows),
             'emptyRow' => [],

@@ -1,0 +1,25 @@
+<fieldset class="sailingprojects-form__row" data-submission-row>
+    <legend>{f:translate(key: 'submit.leaderRow')}</legend>
+    <button type="button" class="sailingprojects-form__remove" data-remove-row>{f:translate(key: 'submit.remove')}</button>
+
+    <label>
+        <span>{f:translate(key: 'field.member')}</span>
+        <f:form.select name="leaders[{index}][member]" options="{memberOptions}" value="{row.member}" prependOptionLabel="{f:translate(key: 'submit.existingMember')}" prependOptionValue="" />
+    </label>
+
+    <fieldset class="sailingprojects-form__nested">
+        <legend>{f:translate(key: 'submit.newMember')}</legend>
+        <label>
+            <span>{f:translate(key: 'field.firstName')}</span>
+            <f:form.textfield name="leaders[{index}][newMember][firstName]" value="{row.newMember.firstName}" maxlength="255" />
+        </label>
+        <label>
+            <span>{f:translate(key: 'field.lastName')}</span>
+            <f:form.textfield name="leaders[{index}][newMember][lastName]" value="{row.newMember.lastName}" maxlength="255" />
+        </label>
+        <label>
+            <span>{f:translate(key: 'field.oesvId')}</span>
+            <f:form.textfield name="leaders[{index}][newMember][oesvId]" value="{row.newMember.oesvId}" maxlength="255" />
+        </label>
+    </fieldset>
+</fieldset>
