@@ -107,6 +107,7 @@ final class ProjectSubmitController extends ActionController
             'formData' => $formData,
             'areaOptions' => $this->getAreaOptions(),
             'memberOptions' => $this->dataProvider->getMemberOptions($this->config['memberStoragePage']),
+            'memberDataJson' => json_encode($this->dataProvider->getMemberData($this->config['memberStoragePage']), JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE),
             'similarProjectOptions' => $this->dataProvider->getSimilarProjectOptions($this->config['storagePage'], $this->config['areas']),
             'leaderRows' => $leaderRows,
             'membershipRows' => $membershipRows,

@@ -18,6 +18,7 @@
         bindRows('[data-add-membership]', '[data-membership-rows]', '[data-membership-template]');
         bindRows('[data-add-result]', '[data-result-rows]', '[data-result-template]');
         bindDatepickers(form);
+        bindMemberSync(form);
 
         form.addEventListener('click', (event) => {
             if (!(event.target instanceof Element)) {
@@ -136,5 +137,77 @@
                 popup.style.left = (window.scrollX + rect.left) + 'px';
             }
         }, true);
+    };
+
+    // Bei Auswahl einer bestehenden Person: Daten in die "Neue Person"-Felder
+    // uebernehmen und diese readonly setzen (umgekehrt wieder freigeben).
+    const bindMemberSync = (form) => {
+        let memberData = {};
+        try {
+            memberData = JSON.parse(form.dataset.members || '{}');
+        } catch (error) {
+            memberData = {};
+        }
+
+        const newMemberInputs = (row) => [
+            row.querySelector('input[name$="[newMember][firstName]"]'),
+            row.querySelector('input[name$="[newMember][lastName]"]'),
+            row.querySelector('input[name$="[newMember][oesvId]"]'),
+        ];
+
+        const syncRow = (row) => {
+            const select = row.querySelector('select[name$="[member]"]');
+            if (!select) {
+                return;
+            }
+            const data = memberData[select.value] || null;
+            const inputs = newMemberInputs(row);
+            const values = data ? [data.firstName || '', data.lastName || '', data.oesvId || ''] : null;
+            inputs.forEach((input, i) => {
+                if (!input) {
+                    return;
+                }
+                if (values) {
+                    input.value = values[i];
+                    input.readOnly = true;
+                    input.dataset.autofilled = '1';
+                } else {
+                    input.readOnly = false;
+                    delete input.dataset.autofilled;
+                }
+            });
+        };
+
+        form.addEventListener('change', (event) => {
+            if (!(event.target instanceof Element)) {
+                return;
+            }
+            const select = event.target.closest('select[name$="[member]"]');
+            if (select) {
+                const row = select.closest('[data-submission-row]');
+                if (row) {
+                    syncRow(row);
+                }
+            }
+        });
+
+        // Beim Absenden: auto-uebernommene Felder bei ausgewählter Person leeren,
+        // damit sie nicht als "neue Person" mitgeschickt werden.
+        form.addEventListener('submit', () => {
+            form.querySelectorAll('select[name$="[member]"]').forEach((select) => {
+                if (!select.value) {
+                    return;
+                }
+                const row = select.closest('[data-submission-row]');
+                if (!row) {
+                    return;
+                }
+                newMemberInputs(row).forEach((input) => {
+                    if (input && input.dataset.autofilled === '1') {
+                        input.value = '';
+                    }
+                });
+            });
+        });
     };
 })();

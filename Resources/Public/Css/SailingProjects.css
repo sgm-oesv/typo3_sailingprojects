@@ -1236,6 +1236,12 @@ a.sailingprojects-submit__plus:hover {
     padding: 0.35rem 0;
 }
 
+/* Per JS auto-uebernommene Felder (bestehende Person ausgewaehlt) dezenter darstellen */
+.sailingprojects-form input[readonly] {
+    background: #f2f5f8;
+    color: #3c4653;
+}
+
 .sailingprojects-form__checkbox {
     flex-direction: row !important;
     align-items: center;

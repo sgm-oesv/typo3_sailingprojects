@@ -14,7 +14,11 @@ final class SubmissionDataProvider
 
     public function __construct(private readonly ConnectionPool $connectionPool) {}
 
-    public function getMemberOptions(int $storagePid): array
+    /**
+     * uid => ['firstName' => ..., 'lastName' => ..., 'oesvId' => ...] – fuer das
+     * Uebernehmen der Daten in die Formularfelder per JavaScript.
+     */
+    public function getMemberData(int $storagePid): array
     {
         $queryBuilder = $this->connectionPool->getQueryBuilderForTable(self::MEMBER_TABLE);
         $queryBuilder
@@ -34,13 +38,26 @@ final class SubmissionDataProvider
             ->executeQuery()
             ->fetchAllAssociative();
 
-        $options = [];
+        $data = [];
         foreach ($rows as $row) {
-            $name = trim((string)$row['first_name'] . ' ' . (string)$row['last_name']);
-            if ((string)$row['oesv_id'] !== '') {
-                $name .= ' (OeSV-ID: ' . (string)$row['oesv_id'] . ')';
+            $data[(int)$row['uid']] = [
+                'firstName' => (string)$row['first_name'],
+                'lastName' => (string)$row['last_name'],
+                'oesvId' => (string)$row['oesv_id'],
+            ];
+        }
+        return $data;
+    }
+
+    public function getMemberOptions(int $storagePid): array
+    {
+        $options = [];
+        foreach ($this->getMemberData($storagePid) as $uid => $member) {
+            $name = trim($member['firstName'] . ' ' . $member['lastName']);
+            if ($member['oesvId'] !== '') {
+                $name .= ' (OeSV-ID: ' . $member['oesvId'] . ')';
             }
-            $options[(int)$row['uid']] = $name;
+            $options[$uid] = $name;
         }
         return $options;
     }
