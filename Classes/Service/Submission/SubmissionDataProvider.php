@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Sgmoesv\Sailingprojects\Service\Submission;
 
+use TYPO3\CMS\Core\Database\Connection;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 
 final class SubmissionDataProvider
@@ -35,7 +36,7 @@ final class SubmissionDataProvider
 
         $options = [];
         foreach ($rows as $row) {
-            $name = trim((string)$row['last_name'] . ', ' . (string)$row['first_name'], ', ');
+            $name = trim((string)$row['first_name'] . ' ' . (string)$row['last_name']);
             if ((string)$row['oesv_id'] !== '') {
                 $name .= ' (OeSV-ID: ' . (string)$row['oesv_id'] . ')';
             }
@@ -44,28 +45,7 @@ final class SubmissionDataProvider
         return $options;
     }
 
-    public function getCategoryOptions(): array
-    {
-        $queryBuilder = $this->connectionPool->getQueryBuilderForTable('sys_category');
-        $rows = $queryBuilder
-            ->select('uid', 'title')
-            ->from('sys_category')
-            ->where(
-                $queryBuilder->expr()->eq('deleted', $queryBuilder->createNamedParameter(0, \Doctrine\DBAL\ParameterType::INTEGER)),
-                $queryBuilder->expr()->eq('hidden', $queryBuilder->createNamedParameter(0, \Doctrine\DBAL\ParameterType::INTEGER))
-            )
-            ->orderBy('title', 'ASC')
-            ->executeQuery()
-            ->fetchAllAssociative();
-
-        $options = [];
-        foreach ($rows as $row) {
-            $options[(int)$row['uid']] = (string)$row['title'];
-        }
-        return $options;
-    }
-
-    public function getSimilarProjectOptions(int $storagePid): array
+    public function getSimilarProjectOptions(int $storagePid, array $areas = []): array
     {
         $queryBuilder = $this->connectionPool->getQueryBuilderForTable(self::PROJECT_TABLE);
         $rows = $queryBuilder
@@ -75,7 +55,16 @@ final class SubmissionDataProvider
                 $queryBuilder->expr()->eq('pid', $queryBuilder->createNamedParameter($storagePid, \Doctrine\DBAL\ParameterType::INTEGER)),
                 $queryBuilder->expr()->eq('deleted', $queryBuilder->createNamedParameter(0, \Doctrine\DBAL\ParameterType::INTEGER)),
                 $queryBuilder->expr()->eq('hidden', $queryBuilder->createNamedParameter(0, \Doctrine\DBAL\ParameterType::INTEGER))
-            )
+            );
+        if ($areas !== []) {
+            $queryBuilder->andWhere(
+                $queryBuilder->expr()->in(
+                    'area',
+                    $queryBuilder->createNamedParameter(array_values(array_map('intval', $areas)), Connection::PARAM_INT_ARRAY)
+                )
+            );
+        }
+        $rows = $rows
             ->orderBy('title', 'ASC')
             ->executeQuery()
             ->fetchAllAssociative();

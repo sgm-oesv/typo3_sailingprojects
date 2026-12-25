@@ -65,14 +65,12 @@ final class ProjectSubmissionService
         $resultFiles = is_array($files['results'] ?? null) ? $files['results'] : [];
 
         $memberOptions = $this->dataProvider->getMemberOptions($config['memberStoragePage']);
-        $categoryOptions = $this->dataProvider->getCategoryOptions();
-        $similarProjectOptions = $this->dataProvider->getSimilarProjectOptions($config['storagePage']);
+        $similarProjectOptions = $this->dataProvider->getSimilarProjectOptions($config['storagePage'], $config['areas']);
 
         $project = $this->normalizeProject(
             $projectInput,
             $config,
             $memberOptions,
-            $categoryOptions,
             $similarProjectOptions,
             $errors
         );
@@ -116,6 +114,7 @@ final class ProjectSubmissionService
         $connection = $this->connectionPool->getConnectionForTable(self::PROJECT_TABLE);
         $storedFiles = [];
         $transactionStarted = false;
+        $projectFolder = null;
 
         try {
             $connection->beginTransaction();
@@ -158,9 +157,11 @@ final class ProjectSubmissionService
 
             $leaderIds = array_values(array_unique(array_map('intval', $leaderIds)));
             $projectUid = $this->insertProject($connection, $project, $leaderIds, $config, $frontendUserId, $now);
+            // Jeder Upload landet in einem eigenen Unterordner "Projekt-<uid>"
+            $projectFolder = $folder->createFolder('Projekt-' . $projectUid);
             $membershipUids = $this->insertMemberships($connection, $memberships, $memberUids, $projectUid, $config['storagePage'], $now);
             $resultUids = $this->insertResults($connection, $results, $projectUid, $config['storagePage'], $now);
-            $this->persistUploads($connection, $uploads, $folder, $projectUid, $membershipUids, $resultUids, $config['storagePage'], $storedFiles, $now);
+            $this->persistUploads($connection, $uploads, $projectFolder, $projectUid, $membershipUids, $resultUids, $config['storagePage'], $storedFiles, $now);
             $connection->commit();
         } catch (\Throwable $exception) {
             if ($transactionStarted && $connection->isTransactionActive()) {
@@ -169,6 +170,12 @@ final class ProjectSubmissionService
             foreach (array_reverse($storedFiles) as $storedFile) {
                 try {
                     $storedFile->getStorage()->deleteFile($storedFile);
+                } catch (\Throwable) {
+                }
+            }
+            if ($projectFolder instanceof Folder) {
+                try {
+                    $projectFolder->delete();
                 } catch (\Throwable) {
                 }
             }
@@ -182,7 +189,7 @@ final class ProjectSubmissionService
         ];
     }
 
-    private function normalizeProject(array $input, array $config, array $memberOptions, array $categoryOptions, array $similarProjectOptions, array &$errors): array
+    private function normalizeProject(array $input, array $config, array $memberOptions, array $similarProjectOptions, array &$errors): array
     {
         $title = $this->text($input, 'title', 255, $errors, true);
         $startDate = $this->date($input, 'startDate', $errors);
@@ -199,7 +206,6 @@ final class ProjectSubmissionService
 
         $maxPersons = $this->nonNegativeInteger($input, 'maxPersons', $errors);
         $leaders = $this->relationIds($input['leaders'] ?? [], $memberOptions, 20, $this->label('leaders'), $errors);
-        $categories = $this->relationIds($input['categories'] ?? [], $categoryOptions, 20, $this->label('categories'), $errors);
         $similarProjects = $this->relationIds($input['similarProjects'] ?? [], $similarProjectOptions, 20, $this->label('similarProjects'), $errors);
         $slugInput = $this->text($input, 'slug', 255, $errors);
         $slug = $this->slugify($slugInput !== '' ? $slugInput : $title);
@@ -209,7 +215,7 @@ final class ProjectSubmissionService
                 'title' => $title,
                 'slug' => $slug,
                 'short_description' => $this->text($input, 'shortDescription', 160, $errors),
-                'description' => $this->plainTextToHtml($this->text($input, 'description', 65535, $errors)),
+                'description' => $this->sanitizeRichText($this->text($input, 'description', 65535, $errors)),
                 'start_date' => $startDate,
                 'end_date' => $endDate,
                 'area' => $area,
@@ -228,7 +234,7 @@ final class ProjectSubmissionService
                 'social_linkedin' => $this->url($input, 'socialLinkedin', $errors),
             ],
             'leaders' => $leaders,
-            'categories' => $categories,
+            'categories' => [],
             'similarProjects' => $similarProjects,
         ];
     }
@@ -612,6 +618,37 @@ final class ProjectSubmissionService
     private function plainTextToHtml(string $value): string
     {
         return $value === '' ? '' : nl2br(htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'));
+    }
+
+    /**
+     * Nimmt das HTML aus dem einfachen RTE entgegen und entfernt gefaehrliche
+     * Tags/Attribute. Reiner Text (Fallback ohne RTE) wird wie bisher escaped.
+     */
+    private function sanitizeRichText(string $value): string
+    {
+        if ($value === '') {
+            return '';
+        }
+        if (strip_tags($value) === $value) {
+            return $this->plainTextToHtml($value);
+        }
+        // Gefaehrliche Elemente samt Inhalt entfernen
+        $value = (string)preg_replace(
+            '/<\s*(script|style|iframe|object|embed|svg|math|link|meta|base|form)\b[^>]*>.*?<\s*\/\s*\1\s*>/is',
+            '',
+            $value
+        );
+        // Verbleibende gefaehrliche Tags (auch Self-Closing) entfernen
+        $value = (string)preg_replace(
+            '/<\s*\/?\s*(script|style|iframe|object|embed|svg|math|link|meta|base|form)\b[^>]*\/?\s*>/is',
+            '',
+            $value
+        );
+        // Event-Handler-Attribute (onclick, onload, ...) entfernen
+        $value = (string)preg_replace('/\son\w+\s*=\s*("[^"]*"|\'[^\']*\'|[^\s>]+)/i', '', $value);
+        // javascript:-URLs in href/src entschaerfen
+        $value = (string)preg_replace('/(\s(?:href|src)\s*=\s*)(["\']?)\s*javascript:[^"\'>\s]*\2/i', '$1$2#$2', $value);
+        return trim($value);
     }
 
     private function slugify(string $value): string

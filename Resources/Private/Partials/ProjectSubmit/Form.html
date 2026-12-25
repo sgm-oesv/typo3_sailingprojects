@@ -26,9 +26,9 @@
                 <span>{f:translate(key: 'field.shortDescription')}</span>
                 <f:form.textarea name="project[shortDescription]" value="{formData.project.shortDescription}" maxlength="160" rows="3" />
             </label>
-            <label>
+            <label class="sailingprojects-form__field--rte">
                 <span>{f:translate(key: 'field.description')}</span>
-                <f:form.textarea name="project[description]" value="{formData.project.description}" rows="6" />
+                <f:form.textarea name="project[description]" value="{formData.project.description}" rows="8" additionalAttributes="{class: 'sailingprojects-form__rte'}" />
             </label>
             <label>
                 <span>{f:translate(key: 'field.startDate')}</span>
@@ -42,10 +42,6 @@
                 <span>{f:translate(key: 'field.area')} *</span>
                 <f:form.select name="project[area]" options="{areaOptions}" value="{formData.project.area}" prependOptionLabel="{f:translate(key: 'submit.select')}" prependOptionValue="" required="1" />
             </label>
-            <label class="sailingprojects-form__checkbox">
-                <f:form.checkbox name="project[featured]" value="1" checked="{formData.project.featured}" />
-                <span>{f:translate(key: 'field.featured')}</span>
-            </label>
             <label>
                 <span>{f:translate(key: 'field.maxPersons')}</span>
                 <f:form.textfield type="number" name="project[maxPersons]" value="{formData.project.maxPersons}" min="0" />
@@ -53,10 +49,6 @@
             <label>
                 <span>{f:translate(key: 'field.contact')}</span>
                 <f:form.textarea name="project[contact]" value="{formData.project.contact}" rows="4" />
-            </label>
-            <label>
-                <span>{f:translate(key: 'field.categories')}</span>
-                <f:form.select name="project[categories]" options="{categoryOptions}" value="{formData.project.categories}" multiple="1" size="6" />
             </label>
         </fieldset>
 
@@ -165,4 +157,23 @@
 
         <button type="submit" class="sailingprojects-form__submit">{f:translate(key: 'submit.submit')}</button>
     </f:form>
+
+    <f:comment>Einfacher RTE (CKEditor 5 via CDN) fuer die Projekt-Langbeschreibung. Wenn das CDN nicht erreichbar ist, bleibt das Textarea als Fallback nutzbar.</f:comment>
+    <script src="https://cdn.ckeditor.com/ckeditor5/41.4.2/classic/ckeditor.js" defer></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            if (!window.ClassicEditor) {
+                return;
+            }
+            document.querySelectorAll('textarea.sailingprojects-form__rte').forEach(function (el) {
+                if (el.dataset.rteReady) {
+                    return;
+                }
+                el.dataset.rteReady = '1';
+                window.ClassicEditor.create(el, {
+                    toolbar: ['heading', 'bold', 'italic', 'bulletedList', 'numberedList', 'link', 'undo', 'redo']
+                }).catch(function () {});
+            });
+        });
+    </script>
 </div>

@@ -28,10 +28,6 @@
         <span>{f:translate(key: 'field.isLeader')}</span>
     </label>
     <label>
-        <span>{f:translate(key: 'field.nickname')}</span>
-        <f:form.textfield name="memberships[{index}][nickname]" value="{row.nickname}" maxlength="255" />
-    </label>
-    <label>
         <span>{f:translate(key: 'field.portrait')}</span>
         <f:form.upload name="memberships[{index}][portrait]" accept="{acceptedFileTypes}" />
     </label>
