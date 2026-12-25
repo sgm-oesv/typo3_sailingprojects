@@ -68,6 +68,16 @@
                             <size>50</size>
                         </config>
                     </settings.notificationEmail>
+                    <settings.successText>
+                        <label>LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:flexform.submit.successText</label>
+                        <description>LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:flexform.submit.successText.description</description>
+                        <config>
+                            <type>text</type>
+                            <enableRichtext>1</enableRichtext>
+                            <cols>40</cols>
+                            <rows>6</rows>
+                        </config>
+                    </settings.successText>
                 </el>
             </ROOT>
         </sDEF>

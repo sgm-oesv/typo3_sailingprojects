@@ -26,7 +26,7 @@ class Result extends AbstractEntity
 
     protected string $placing = '';
 
-    protected string $participants = '';
+    protected int $participants = 0;
 
     protected string $resultUrl = '';
 
@@ -96,12 +96,12 @@ class Result extends AbstractEntity
         $this->placing = $placing;
     }
 
-    public function getParticipants(): string
+    public function getParticipants(): int
     {
         return $this->participants;
     }
 
-    public function setParticipants(string $participants): void
+    public function setParticipants(int $participants): void
     {
         $this->participants = $participants;
     }

@@ -180,6 +180,9 @@
             <trans-unit id="tx_sailingprojects_domain_model_project.contact" xml:space="preserve">
                 <source>Project contact data</source>
             </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_project.submitter_note" xml:space="preserve">
+                <source>Note (from the submitter)</source>
+            </trans-unit>
             <trans-unit id="tx_sailingprojects_domain_model_project.results" xml:space="preserve">
                 <source>Regatta results</source>
             </trans-unit>
@@ -339,6 +342,8 @@
             <trans-unit id="flexform.submit.uploadFolder" xml:space="preserve"><source>FAL upload folder</source></trans-unit>
             <trans-unit id="flexform.submit.uploadFolder.description" xml:space="preserve"><source>Combined identifier, for example 1:/user_upload/sailingprojects/. The folder must be writable.</source></trans-unit>
             <trans-unit id="flexform.submit.notificationEmail" xml:space="preserve"><source>Notification email address</source></trans-unit>
+            <trans-unit id="flexform.submit.successText" xml:space="preserve"><source>Closing text after submission</source></trans-unit>
+            <trans-unit id="flexform.submit.successText.description" xml:space="preserve"><source>Shown in the frontend after the form was submitted successfully. Empty = only the standard success message.</source></trans-unit>
         </body>
     </file>
 </xliff>

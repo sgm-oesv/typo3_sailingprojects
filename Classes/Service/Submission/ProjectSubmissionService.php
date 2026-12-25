@@ -43,8 +43,10 @@ final class ProjectSubmissionService
         'eventTitle' => 'tx_sailingprojects_domain_model_result.event_title',
         'country' => 'tx_sailingprojects_domain_model_result.country',
         'placing' => 'tx_sailingprojects_domain_model_result.placing',
+        'participants' => 'tx_sailingprojects_domain_model_result.participants',
         'resultUrl' => 'tx_sailingprojects_domain_model_result.result_url',
         'regattaUrl' => 'tx_sailingprojects_domain_model_result.regatta_url',
+        'report' => 'tx_sailingprojects_domain_model_result.report',
     ];
 
     public function __construct(
@@ -74,6 +76,13 @@ final class ProjectSubmissionService
             $similarProjectOptions,
             $errors
         );
+        // Projektverfasser + Notiz (Top-Level "submitter" aus dem Formular)
+        $submitterInput = is_array($data['submitter'] ?? null) ? $data['submitter'] : [];
+        $submitterFirstName = $this->text($submitterInput, 'firstName', 255, $errors);
+        $submitterLastName = $this->text($submitterInput, 'lastName', 255, $errors);
+        $submitterNote = $this->text($submitterInput, 'note', 65535, $errors);
+        $project['row']['submitter_note'] = $submitterNote;
+        $submitterLabel = trim($submitterFirstName . ' ' . $submitterLastName);
         $memberships = $this->normalizeMemberships($membershipInput, $memberOptions, $membershipFiles, $errors);
         $results = $this->normalizeResults($resultInput, $resultFiles, $errors);
         $uploads = [];
@@ -162,6 +171,8 @@ final class ProjectSubmissionService
             'uid' => $projectUid,
             'title' => $project['row']['title'],
             'area' => $project['row']['area'],
+            'submitter' => $submitterLabel,
+            'note' => $submitterNote,
         ];
     }
 
@@ -390,17 +401,22 @@ final class ProjectSubmissionService
                 $errors[] = $this->translate('validation.dateOrder', [$this->label('endDate'), $this->label('startDate')]);
             }
 
+            $placing = $this->text($input, 'placing', 50, $errors);
+            if ($placing !== '' && (filter_var($placing, FILTER_VALIDATE_INT) === false || (int)$placing < 0)) {
+                $errors[] = $this->translate('validation.invalidNumber', [$this->label('placing')]);
+            }
+
             $rows[$index] = [
                 'data' => [
                     'event_title' => $eventTitle,
                     'country' => $country,
                     'start_date' => $startDate,
                     'end_date' => $endDate,
-                    'placing' => $this->text($input, 'placing', 50, $errors),
-                    'participants' => $this->text($input, 'participants', 65535, $errors),
+                    'placing' => $placing,
+                    'participants' => $this->nonNegativeInteger($input, 'participants', $errors),
                     'result_url' => $this->url($input, 'resultUrl', $errors),
                     'regatta_url' => $this->url($input, 'regattaUrl', $errors),
-                    'report' => $this->text($input, 'report', 65535, $errors),
+                    'report' => $this->sanitizeRichText($this->text($input, 'report', 65535, $errors)),
                 ],
             ];
         }

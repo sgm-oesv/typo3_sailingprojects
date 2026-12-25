@@ -91,13 +91,13 @@ INSERT INTO tx_sailingprojects_domain_model_result
  (uid, pid, tstamp, crdate, deleted, sorting, project, event_title, country, start_date, end_date,
   placing, participants, result_url, regatta_url, result_file, report)
 VALUES
-(1, 9, 1735689600, 1735689600, 0, 1, 1, 'Neusiedler See Rundfahrt 1998', 'AUT', '1998-06-06', '1998-06-07', '3.', 'Anna Musterfrau, Max Kapitaen', 'https://www.example.org/results/nsr1998', 'https://www.example.org/regatta/nsr1998', 5, ''),
-(2, 9, 1735689600, 1735689600, 0, 2, 2, 'Wolfgangsee Challenge 2003', 'AUT', '2003-05-17', '2003-05-18', '1.', 'Max Kapitaen, Tobias Steuermann', '', 'https://www.example.org/regatta/wsc2003', 0, ''),
-(3, 9, 1735689600, 1735689600, 0, 3, 4, 'Adria Trophy 2010', 'CRO', '2010-06-12', '2010-06-19', '2.', 'Lukas Beispiel, Max Kapitaen', 'https://www.example.org/results/adria2010', '', 6, ''),
-(4, 9, 1735689600, 1735689600, 0, 4, 6, 'Atlantic Rally for Cruisers 2015', 'CPV', '2015-11-28', '2015-12-18', '12.', 'Max Kapitaen, Julia Navigatorin', 'https://www.example.org/results/arc2015', 'https://www.worldcruising.com', 0, ''),
-(5, 9, 1735689600, 1735689600, 0, 5, 8, 'Kykladen Cup 2021', 'GRE', '2021-06-05', '2021-06-12', '1.', 'Maria Toernchefin, Sophie Seglerin', '', '', 7, ''),
-(6, 9, 1735689600, 1735689600, 0, 6, 11, 'Austrian Offshore Trophy 2025', 'CRO', '2025-05-10', '2025-05-16', '4.', 'Nina Trimmat, Max Kapitaen', 'https://www.example.org/results/aot2025', 'https://www.example.org/regatta/aot2025', 8, ''),
-(7, 9, 1735689600, 1735689600, 0, 7, 12, 'Bigboat Inshore Cup 2025', 'CRO', '2025-07-12', '2025-07-13', '', 'Tobias Steuermann', '', '', 0, ''),
+(1, 9, 1735689600, 1735689600, 0, 1, 1, 'Neusiedler See Rundfahrt 1998', 'AUT', '1998-06-06', '1998-06-07', '3', 2, 'https://www.example.org/results/nsr1998', 'https://www.example.org/regatta/nsr1998', 5, ''),
+(2, 9, 1735689600, 1735689600, 0, 2, 2, 'Wolfgangsee Challenge 2003', 'AUT', '2003-05-17', '2003-05-18', '1', 2, '', 'https://www.example.org/regatta/wsc2003', 0, ''),
+(3, 9, 1735689600, 1735689600, 0, 3, 4, 'Adria Trophy 2010', 'CRO', '2010-06-12', '2010-06-19', '2', 2, 'https://www.example.org/results/adria2010', '', 6, ''),
+(4, 9, 1735689600, 1735689600, 0, 4, 6, 'Atlantic Rally for Cruisers 2015', 'CPV', '2015-11-28', '2015-12-18', '12', 2, 'https://www.example.org/results/arc2015', 'https://www.worldcruising.com', 0, ''),
+(5, 9, 1735689600, 1735689600, 0, 5, 8, 'Kykladen Cup 2021', 'GRE', '2021-06-05', '2021-06-12', '1', 2, '', '', 7, ''),
+(6, 9, 1735689600, 1735689600, 0, 6, 11, 'Austrian Offshore Trophy 2025', 'CRO', '2025-05-10', '2025-05-16', '4', 2, 'https://www.example.org/results/aot2025', 'https://www.example.org/regatta/aot2025', 8, ''),
+(7, 9, 1735689600, 1735689600, 0, 7, 12, 'Bigboat Inshore Cup 2025', 'CRO', '2025-07-12', '2025-07-13', '', 1, '', '', 0, ''),
 (8, 9, 1735689600, 1735689600, 0, 8, 15, 'Hochsee-SM ORC 2026', 'CRO', '2026-10-10', '2026-10-16', '2.', 'Sarah Medic, Max Kapitaen', 'https://www.example.org/results/orc2026', '', 9, ''),
 (9, 9, 1735689600, 1735689600, 0, 9, 9, 'Bodensee Rundfahrt 2023', 'AUT', '2023-06-24', '2023-06-25', '4.', 'Anna Musterfrau', '', 'https://www.example.org/regatta/bsr2023', 0, ''),
 (10, 9, 1735689600, 1735689600, 0, 10, 10, 'Atlantic Rally for Cruisers 2024', 'CPV', '2024-11-30', '2024-12-20', '8.', 'Maria Toernchefin, Felix Vorschiff', 'https://www.example.org/results/arc2024', 'https://www.worldcruising.com', 10, '');

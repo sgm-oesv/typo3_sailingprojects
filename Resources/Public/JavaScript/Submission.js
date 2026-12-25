@@ -11,6 +11,7 @@
                 const index = Number(rows.dataset.nextIndex || 0);
                 rows.insertAdjacentHTML('beforeend', template.innerHTML.replaceAll('__INDEX__', String(index)));
                 rows.dataset.nextIndex = String(index + 1);
+                initRte(rows);
             });
         };
 
@@ -248,4 +249,24 @@
             });
         });
     }
+
+    // Einfacher RTE (CKEditor 5 via CDN, Script-Tag liegt im Formular) fuer alle
+    // Textareas mit Klasse sailingprojects-form__rte – auch in dynamisch ergaenzten Zeilen.
+    function initRte(scope) {
+        if (!window.ClassicEditor) {
+            return;
+        }
+        scope.querySelectorAll('textarea.sailingprojects-form__rte').forEach((el) => {
+            if (el.dataset.rteReady) {
+                return;
+            }
+            el.dataset.rteReady = '1';
+            window.ClassicEditor.create(el, {
+                toolbar: ['heading', 'bold', 'italic', 'bulletedList', 'numberedList', 'link', 'undo', 'redo']
+            }).catch(function () {});
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => initRte(document));
+    window.addEventListener('load', () => initRte(document));
 })();

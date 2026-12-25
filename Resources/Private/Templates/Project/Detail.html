@@ -141,10 +141,10 @@
                                     <td>
                                         {result.eventTitle}
                                         <f:if condition="{result.participants}">
-                                            <br /><small>{result.participants -> f:format.nl2br()}</small>
+                                            <br /><small>{result.participants} {f:translate(key: 'detail.result.participants')}</small>
                                         </f:if>
                                         <f:if condition="{result.report}">
-                                            <br /><small>{result.report -> f:format.nl2br()}</small>
+                                            <br /><small>{result.report -> f:format.html()}</small>
                                         </f:if>
                                     </td>
                                     <td>{result.country}</td>

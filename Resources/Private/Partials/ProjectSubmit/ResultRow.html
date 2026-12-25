@@ -20,26 +20,26 @@
     </label>
     <label>
         <span>{f:translate(key: 'field.placing')}</span>
-        <f:form.textfield name="results[{index}][placing]" value="{row.placing}" maxlength="50" />
+        <f:form.textfield type="number" name="results[{index}][placing]" value="{row.placing}" min="0" step="1" />
     </label>
     <label>
         <span>{f:translate(key: 'field.participants')}</span>
-        <f:form.textarea name="results[{index}][participants]" value="{row.participants}" rows="3" />
+        <f:form.textfield type="number" name="results[{index}][participants]" value="{row.participants}" min="0" step="1" />
     </label>
     <label>
         <span>{f:translate(key: 'field.resultUrl')}</span>
-        <f:form.textfield type="url" name="results[{index}][resultUrl]" value="{row.resultUrl}" maxlength="2048" />
+        <f:form.textfield type="url" name="results[{index}][resultUrl]" value="{row.resultUrl}" maxlength="2048" additionalAttributes="{placeholder: 'https://…'}" />
     </label>
     <label>
         <span>{f:translate(key: 'field.regattaUrl')}</span>
-        <f:form.textfield type="url" name="results[{index}][regattaUrl]" value="{row.regattaUrl}" maxlength="2048" />
+        <f:form.textfield type="url" name="results[{index}][regattaUrl]" value="{row.regattaUrl}" maxlength="2048" additionalAttributes="{placeholder: 'https://…'}" />
     </label>
     <label>
         <span>{f:translate(key: 'field.resultFile')}</span>
         <f:form.upload name="results[{index}][resultFile]" accept="{acceptedFileTypes}" />
     </label>
-    <label>
+    <label class="sailingprojects-form__field--rte">
         <span>{f:translate(key: 'field.report')}</span>
-        <f:form.textarea name="results[{index}][report]" value="{row.report}" rows="5" />
+        <f:form.textarea name="results[{index}][report]" value="{row.report}" rows="5" additionalAttributes="{class: 'sailingprojects-form__rte'}" />
     </label>
 </fieldset>

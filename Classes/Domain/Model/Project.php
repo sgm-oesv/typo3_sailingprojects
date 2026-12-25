@@ -30,6 +30,7 @@ class Project extends AbstractEntity
     protected bool $featured = false;
     protected int $maxPersons = 0;
     protected string $contact = '';
+    protected string $submitterNote = '';
     protected ?FileReference $logo = null;
     protected ?FileReference $titleImage = null;
     protected ?FileReference $headerImage = null;
@@ -234,6 +235,16 @@ class Project extends AbstractEntity
     public function setContact(string $contact): void
     {
         $this->contact = $contact;
+    }
+
+    public function getSubmitterNote(): string
+    {
+        return $this->submitterNote;
+    }
+
+    public function setSubmitterNote(string $submitterNote): void
+    {
+        $this->submitterNote = $submitterNote;
     }
 
     public function getVideoUrl(): string

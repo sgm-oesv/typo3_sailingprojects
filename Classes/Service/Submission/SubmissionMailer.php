@@ -14,9 +14,10 @@ final class SubmissionMailer
 {
     public function __construct(private readonly MailerInterface $mailer) {}
 
-    public function send(string $recipient, int $projectUid, string $title, int $area, string $submitter): void
+    public function send(string $recipient, int $projectUid, string $title, int $area, string $submitter, string $note): void
     {
         $title = str_replace(["\r", "\n"], ' ', $title);
+        $note = trim(str_replace(["\r\n", "\r"], "\n", $note));
         $areaLabel = (string)LocalizationUtility::translate('area.' . $area, 'Sailingprojects');
         $mail = GeneralUtility::makeInstance(MailMessage::class);
         $from = MailUtility::getSystemFrom();
@@ -26,7 +27,7 @@ final class SubmissionMailer
         $mail
             ->to($recipient)
             ->subject((string)LocalizationUtility::translate('mail.subject', 'Sailingprojects', [$title]))
-            ->text((string)LocalizationUtility::translate('mail.body', 'Sailingprojects', [$title, $projectUid, $areaLabel, $submitter]));
+            ->text((string)LocalizationUtility::translate('mail.body', 'Sailingprojects', [$title, $projectUid, $areaLabel, $submitter, $note]));
         $this->mailer->send($mail);
     }
 }

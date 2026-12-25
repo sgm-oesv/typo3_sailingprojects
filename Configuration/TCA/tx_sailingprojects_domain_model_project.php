@@ -23,7 +23,7 @@ return [
             'showitem' => '
                 --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:general,
                     title, slug, short_description, description, start_date, end_date, area, featured,
-                    max_persons, contact, categories,
+                    max_persons, contact, submitter_note, categories,
                 --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:media,
                     logo, title_image, header_image, sponsors, gallery, video_url,
                 --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:extended,
@@ -169,6 +169,15 @@ return [
                 'type' => 'text',
                 'enableRichtext' => true,
                 'richtextConfiguration' => 'default',
+            ],
+        ],
+        'submitter_note' => [
+            'label' => 'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_project.submitter_note',
+            'config' => [
+                'type' => 'text',
+                'cols' => 40,
+                'rows' => 5,
+                'eval' => 'trim',
             ],
         ],
         'logo' => [

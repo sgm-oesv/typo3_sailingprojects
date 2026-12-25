@@ -75,10 +75,11 @@ return [
         'participants' => [
             'label' => 'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_result.participants',
             'config' => [
-                'type' => 'text',
-                'cols' => 40,
-                'rows' => 3,
-                'eval' => 'trim',
+                'type' => 'input',
+                'eval' => 'int',
+                'default' => 0,
+                'size' => 6,
+                'max' => 10,
             ],
         ],
         'result_url' => [
@@ -112,9 +113,10 @@ return [
             'label' => 'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_result.report',
             'config' => [
                 'type' => 'text',
+                'renderType' => 'text',
+                'enableRichtext' => true,
                 'cols' => 40,
                 'rows' => 5,
-                'eval' => 'trim',
             ],
         ],
     ],

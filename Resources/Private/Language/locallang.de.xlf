@@ -207,6 +207,10 @@
                 <source>Placing</source>
                 <target>Platzierung</target>
             </trans-unit>
+            <trans-unit id="detail.result.participants" xml:space="preserve">
+                <source>Participants</source>
+                <target>Teilnehmende</target>
+            </trans-unit>
             <trans-unit id="detail.result.links" xml:space="preserve">
                 <source>Links</source>
                 <target>Links</target>
@@ -280,6 +284,7 @@
             <trans-unit id="submit.addResult" xml:space="preserve"><source>Add regatta result</source><target>Regattaergebnis hinzufügen</target></trans-unit>
             <trans-unit id="submit.remove" xml:space="preserve"><source>Remove</source><target>Entfernen</target></trans-unit>
             <trans-unit id="submit.select" xml:space="preserve"><source>Please select</source><target>Bitte auswählen</target></trans-unit>
+            <trans-unit id="submit.submitter" xml:space="preserve"><source>Project author</source><target>Projektverfasser:in</target></trans-unit>
             <trans-unit id="submit.submit" xml:space="preserve"><source>Submit project for review</source><target>Projekt zur Prüfung einreichen</target></trans-unit>
             <trans-unit id="submit.success" xml:space="preserve"><source>The project was submitted and is hidden pending review.</source><target>Das Projekt wurde eingereicht und ist bis zur Prüfung versteckt.</target></trans-unit>
             <trans-unit id="submit.uploadHint" xml:space="preserve"><source>Allowed: JPG, PNG, GIF and WebP. Maximum 5 MB per file; PDF files are not accepted.</source><target>Erlaubt: JPG, PNG, GIF und WebP. Maximal 5 MB pro Datei; PDF-Dateien sind nicht erlaubt.</target></trans-unit>
@@ -323,13 +328,14 @@
             <trans-unit id="field.portrait" xml:space="preserve"><source>Portrait photo</source><target>Portraitfoto</target></trans-unit>
             <trans-unit id="field.tasks" xml:space="preserve"><source>Task(s) in the project</source><target>Aufgabe(n) im Projekt</target></trans-unit>
             <trans-unit id="field.eventTitle" xml:space="preserve"><source>Event title</source><target>Veranstaltungstitel</target></trans-unit>
-            <trans-unit id="field.country" xml:space="preserve"><source>Country (3-letter code)</source><target>Land (3-Buchstaben-Code)</target></trans-unit>
+            <trans-unit id="field.country" xml:space="preserve"><source>Country (3-letter code)</source><target>Event-Land (3-Buchstaben-Code)</target></trans-unit>
             <trans-unit id="field.placing" xml:space="preserve"><source>Placing</source><target>Platzierung</target></trans-unit>
             <trans-unit id="field.participants" xml:space="preserve"><source>Participants</source><target>Teilnehmende</target></trans-unit>
             <trans-unit id="field.resultUrl" xml:space="preserve"><source>Link to result</source><target>Link zum Ergebnis</target></trans-unit>
             <trans-unit id="field.regattaUrl" xml:space="preserve"><source>Link to regatta</source><target>Link zur Regatta</target></trans-unit>
             <trans-unit id="field.resultFile" xml:space="preserve"><source>Result image</source><target>Ergebnisbild</target></trans-unit>
             <trans-unit id="field.report" xml:space="preserve"><source>Short report</source><target>Kurzbericht</target></trans-unit>
+            <trans-unit id="field.submitterNote" xml:space="preserve"><source>Note for the editorial team</source><target>Notiz für die Redaktion (nur im Backend und in der Benachrichtigungs-E-Mail sichtbar)</target></trans-unit>
             <trans-unit id="field.title_image" xml:space="preserve"><source>Project overview image</source><target>Projekt-Titelfoto</target></trans-unit>
             <trans-unit id="field.header_image" xml:space="preserve"><source>Page header image</source><target>Seitenheader-Bild</target></trans-unit>
             <trans-unit id="field.result_file" xml:space="preserve"><source>Result image</source><target>Ergebnisbild</target></trans-unit>
@@ -355,7 +361,7 @@
             <trans-unit id="validation.uploadFolder" xml:space="preserve"><source>The configured upload folder is invalid.</source><target>Der konfigurierte Upload-Ordner ist ungültig.</target></trans-unit>
             <trans-unit id="validation.submitFailed" xml:space="preserve"><source>The project could not be saved. Please try again or contact the site administrator.</source><target>Das Projekt konnte nicht gespeichert werden. Bitte erneut versuchen oder den Administrator kontaktieren.</target></trans-unit>
             <trans-unit id="mail.subject" xml:space="preserve"><source>New project submission: %1$s</source><target>Neue Projekteingreichung: %1$s</target></trans-unit>
-            <trans-unit id="mail.body" xml:space="preserve"><source>Project: %1$s&#10;UID: %2$s&#10;Area: %3$s&#10;Submitted by: %4$s&#10;&#10;The project is hidden and must be reviewed in the TYPO3 backend.</source><target>Projekt: %1$s&#10;UID: %2$s&#10;Bereich: %3$s&#10;Eingereicht von: %4$s&#10;&#10;Das Projekt ist versteckt und muss im TYPO3-Backend geprüft werden.</target></trans-unit>
+            <trans-unit id="mail.body" xml:space="preserve"><source>Project: %1$s&#10;UID: %2$s&#10;Area: %3$s&#10;Submitted by: %4$s&#10;&#10;The project is hidden and must be reviewed in the TYPO3 backend.</source><target>Projekt: %1$s&#10;UID: %2$s&#10;Bereich: %3$s&#10;Eingereicht von: %4$s&#10;Notiz: %5$s&#10;&#10;Das Projekt ist versteckt und muss im TYPO3-Backend geprüft werden.</target></trans-unit>
             <trans-unit id="mail.failed" xml:space="preserve"><source>The project was saved, but the notification email could not be sent.</source><target>Das Projekt wurde gespeichert, aber die Benachrichtigungs-E-Mail konnte nicht versendet werden.</target></trans-unit>
         </body>
     </file>

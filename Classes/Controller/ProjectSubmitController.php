@@ -45,6 +45,9 @@ final class ProjectSubmitController extends ActionController
     public function newAction(): ResponseInterface
     {
         $this->assignFormData();
+        $submitted = ($this->request->getArguments()['submitted'] ?? '') === '1';
+        $this->view->assign('showSuccess', $submitted);
+        $this->view->assign('successText', $submitted ? (string)($this->config['successText'] ?? '') : '');
         return $this->htmlResponse();
     }
 
@@ -65,7 +68,8 @@ final class ProjectSubmitController extends ActionController
                     $project['uid'],
                     $project['title'],
                     $project['area'],
-                    $this->getSubmitterLabel()
+                    $project['submitter'] !== '' ? $project['submitter'] : $this->getSubmitterLabel(),
+                    $project['note']
                 );
             } catch (\Throwable $exception) {
                 GeneralUtility::makeInstance(LogManager::class)->getLogger(__CLASS__)->error(
@@ -74,7 +78,7 @@ final class ProjectSubmitController extends ActionController
                 );
                 $this->addFlashMessage($this->translate('mail.failed'), '', ContextualFeedbackSeverity::WARNING);
             }
-            return $this->redirect('new');
+            return $this->redirect('new', null, null, ['submitted' => '1']);
         } catch (SubmissionValidationException $exception) {
             $this->assignFormData($data);
             $this->view->assign('errors', $exception->getErrors());
@@ -108,8 +112,24 @@ final class ProjectSubmitController extends ActionController
             ? $formData['results']
             : [[]];
 
+        // Projektverfasser: bei eingeloggtem Frontend-User Vorname/Nachname vorausfuellen
+        $submitter = isset($formData['submitter']) && is_array($formData['submitter'])
+            ? $formData['submitter']
+            : null;
+        if ($submitter === null) {
+            $user = $this->frontendUser?->user ?? [];
+            $submitter = [
+                'firstName' => trim((string)($user['first_name'] ?? '')),
+                'lastName' => trim((string)($user['last_name'] ?? '')),
+            ];
+            if ($submitter['firstName'] === '' && $submitter['lastName'] === '' && isset($user['name'])) {
+                $submitter['firstName'] = trim((string)$user['name']);
+            }
+        }
+
         $this->view->assignMultiple([
             'formData' => $formData,
+            'submitter' => $submitter,
             'areaOptions' => $this->getAreaOptions(),
             'memberOptions' => $this->dataProvider->getMemberOptions($this->config['memberStoragePage']),
             'memberDataJson' => json_encode($this->dataProvider->getMemberData($this->config['memberStoragePage']), JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE),
@@ -153,6 +173,7 @@ final class ProjectSubmitController extends ActionController
             'areas' => $areas,
             'uploadFolder' => $uploadFolder,
             'notificationEmail' => $notificationEmail,
+            'successText' => trim((string)($this->setting('successText') ?? '')),
         ];
     }
 

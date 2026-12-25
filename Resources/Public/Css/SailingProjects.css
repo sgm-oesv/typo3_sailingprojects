@@ -146,8 +146,14 @@
 
 .sailingprojects-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.5rem;
+}
+
+@media (max-width: 640px) {
+    .sailingprojects-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }
 
 .sailingprojects-card {
@@ -1205,12 +1211,27 @@ a.sailingprojects-submit__plus:hover {
 
 .sailingprojects-form fieldset {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
     margin: 0 0 1.5rem;
     padding: 1rem;
     border: 1px solid #e3e8ee;
     border-radius: 8px;
+}
+
+@media (max-width: 640px) {
+    .sailingprojects-form fieldset {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Datumsfelder duerfen die Spaltenbreite nicht sprengen */
+.sailingprojects-form input[type="date"] {
+    min-width: 0;
+}
+
+.sailingprojects-datepicker__wrap {
+    min-width: 0;
 }
 
 .sailingprojects-form label {
@@ -1292,6 +1313,15 @@ a.sailingprojects-submit__plus:hover {
     background: #fdf3d8;
 }
 
+/* Abschlusstext nach erfolgreichem Absenden */
+.sailingprojects-form__success {
+    margin: 0 0 1.5rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid #2e7d32;
+    border-radius: 8px;
+    background: #eef7ee;
+}
+
 /* Datensatz-Reihen (Projektleiter:innen/Personen/Ergebnisse) volle Breite, Add-Button darunter statt daneben */
 .sailingprojects-form [data-leader-rows],
 .sailingprojects-form [data-membership-rows],
@@ -1306,6 +1336,8 @@ a.sailingprojects-submit__plus:hover {
 .sailingprojects-form [data-add-result] {
     grid-column: 1 / -1;
     justify-self: start;
+    /* mehr Abstand nach unten, weniger nach oben */
+    margin: 0 0 0.75rem;
 }
 
 /* Add-Project-Leader-Button immer in eigener Zeile unterhalb der Leader-Zeilen */
@@ -1314,7 +1346,7 @@ a.sailingprojects-submit__plus:hover {
     grid-column: 1 / -1;
     grid-row: auto;
     justify-self: start;
-    margin-top: 0.25rem;
+    margin: 0 0 0.75rem;
 }
 
 /* Zusatz-Hinweis im Feld-Label (z. B. Enddatum leer lassen bei fortlaufend) */

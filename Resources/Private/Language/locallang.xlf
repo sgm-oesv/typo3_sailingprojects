@@ -156,6 +156,9 @@
             <trans-unit id="detail.result.placing" xml:space="preserve">
                 <source>Placing</source>
             </trans-unit>
+            <trans-unit id="detail.result.participants" xml:space="preserve">
+                <source>Participants</source>
+            </trans-unit>
             <trans-unit id="detail.result.links" xml:space="preserve">
                 <source>Links</source>
             </trans-unit>
@@ -211,6 +214,7 @@
             <trans-unit id="submit.addResult" xml:space="preserve"><source>Add regatta result</source></trans-unit>
             <trans-unit id="submit.remove" xml:space="preserve"><source>Remove</source></trans-unit>
             <trans-unit id="submit.select" xml:space="preserve"><source>Please select</source></trans-unit>
+            <trans-unit id="submit.submitter" xml:space="preserve"><source>Project author</source></trans-unit>
             <trans-unit id="submit.submit" xml:space="preserve"><source>Submit project for review</source></trans-unit>
             <trans-unit id="submit.success" xml:space="preserve"><source>The project was submitted and is hidden pending review.</source></trans-unit>
             <trans-unit id="submit.uploadHint" xml:space="preserve"><source>Allowed: JPG, PNG, GIF and WebP. Maximum 5 MB per file; PDF files are not accepted.</source></trans-unit>
@@ -254,13 +258,14 @@
             <trans-unit id="field.portrait" xml:space="preserve"><source>Portrait photo</source></trans-unit>
             <trans-unit id="field.tasks" xml:space="preserve"><source>Task(s) in the project</source></trans-unit>
             <trans-unit id="field.eventTitle" xml:space="preserve"><source>Event title</source></trans-unit>
-            <trans-unit id="field.country" xml:space="preserve"><source>Country (3-letter code)</source></trans-unit>
+            <trans-unit id="field.country" xml:space="preserve"><source>Event-Country (3-letter code)</source></trans-unit>
             <trans-unit id="field.placing" xml:space="preserve"><source>Placing</source></trans-unit>
             <trans-unit id="field.participants" xml:space="preserve"><source>Participants</source></trans-unit>
             <trans-unit id="field.resultUrl" xml:space="preserve"><source>Link to result</source></trans-unit>
             <trans-unit id="field.regattaUrl" xml:space="preserve"><source>Link to regatta</source></trans-unit>
             <trans-unit id="field.resultFile" xml:space="preserve"><source>Result image</source></trans-unit>
             <trans-unit id="field.report" xml:space="preserve"><source>Short report</source></trans-unit>
+            <trans-unit id="field.submitterNote" xml:space="preserve"><source>Note for the editorial team (only visible in the backend and the notification email)</source></trans-unit>
             <trans-unit id="field.title_image" xml:space="preserve"><source>Project overview image</source></trans-unit>
             <trans-unit id="field.header_image" xml:space="preserve"><source>Page header image</source></trans-unit>
             <trans-unit id="field.result_file" xml:space="preserve"><source>Result image</source></trans-unit>
@@ -286,7 +291,7 @@
             <trans-unit id="validation.uploadFolder" xml:space="preserve"><source>The configured upload folder is invalid.</source></trans-unit>
             <trans-unit id="validation.submitFailed" xml:space="preserve"><source>The project could not be saved. Please try again or contact the site administrator.</source></trans-unit>
             <trans-unit id="mail.subject" xml:space="preserve"><source>New project submission: %1$s</source></trans-unit>
-            <trans-unit id="mail.body" xml:space="preserve"><source>Project: %1$s&#10;UID: %2$s&#10;Area: %3$s&#10;Submitted by: %4$s&#10;&#10;The project is hidden and must be reviewed in the TYPO3 backend.</source></trans-unit>
+            <trans-unit id="mail.body" xml:space="preserve"><source>Project: %1$s&#10;UID: %2$s&#10;Area: %3$s&#10;Submitted by: %4$s&#10;Note: %5$s&#10;&#10;The project is hidden and must be reviewed in the TYPO3 backend.</source></trans-unit>
             <trans-unit id="mail.failed" xml:space="preserve"><source>The project was saved, but the notification email could not be sent.</source></trans-unit>
         </body>
     </file>
