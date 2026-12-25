@@ -1302,6 +1302,15 @@ a.sailingprojects-submit__plus:hover {
     justify-self: start;
 }
 
+/* Add-Project-Leader-Button immer in eigener Zeile unterhalb der Leader-Zeilen */
+.sailingprojects-form button[data-add-leader] {
+    display: block;
+    grid-column: 1 / -1;
+    grid-row: auto;
+    justify-self: start;
+    margin-top: 0.25rem;
+}
+
 /* Zusatz-Hinweis im Feld-Label (z. B. Enddatum leer lassen bei fortlaufend) */
 .sailingprojects-form__hint {
     font-weight: 400;
