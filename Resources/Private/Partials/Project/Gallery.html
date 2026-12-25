@@ -1,0 +1,27 @@
+<div class="sailingprojects-gallery-widget" data-gallery>
+    <ul class="sailingprojects-gallery {galleryClass}">
+        <f:for each="{images}" as="image" iteration="imageIter">
+            <li>
+                <button type="button" class="sailingprojects-gallery__thumb" data-gallery-open="{imageIter.index}" aria-label="{f:translate(key: 'detail.gallery.open', arguments: {0: image.title})}">
+                    <f:image image="{image}" alt="{image.alternative}" width="300c" height="200c" class="sailingprojects-gallery__thumb-img" />
+                </button>
+            </li>
+        </f:for>
+    </ul>
+    <f:for each="{images}" as="image" iteration="imageIter">
+        <div hidden data-gallery-item data-index="{imageIter.index}" data-src="{f:uri.image(image: image, width: '1920c')}" data-title="{image.title}" data-description="{image.description}" data-alt="{image.alternative}"></div>
+    </f:for>
+    <div class="sailingprojects-gallery-lightbox" data-gallery-lightbox hidden role="dialog" aria-modal="true" aria-label="{f:translate(key: 'detail.gallery')}">
+        <div class="sailingprojects-gallery-lightbox__backdrop" data-gallery-close aria-hidden="true"></div>
+        <figure class="sailingprojects-gallery-lightbox__box">
+            <button type="button" class="sailingprojects-gallery-lightbox__close" data-gallery-close aria-label="{f:translate(key: 'detail.lightbox.close')}">&#10005;</button>
+            <button type="button" class="sailingprojects-gallery-lightbox__nav sailingprojects-gallery-lightbox__nav--prev" data-gallery-prev aria-label="{f:translate(key: 'slider.prev')}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <img class="sailingprojects-gallery-lightbox__img" data-gallery-img src="" alt="" />
+            <button type="button" class="sailingprojects-gallery-lightbox__nav sailingprojects-gallery-lightbox__nav--next" data-gallery-next aria-label="{f:translate(key: 'slider.next')}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <figcaption class="sailingprojects-gallery-lightbox__caption">
+                <strong data-gallery-title></strong>
+                <span data-gallery-description></span>
+            </figcaption>
+        </figure>
+    </div>
+</div>

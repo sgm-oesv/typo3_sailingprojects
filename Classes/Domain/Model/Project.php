@@ -38,6 +38,7 @@ class Project extends AbstractEntity
     protected string $trackingUrl = '';
     protected string $homeBase = '';
     protected string $boatName = '';
+    protected string $boatType = '';
     protected ?string $boatDescription = null;
     protected string $socialYoutube = '';
     protected string $socialFacebook = '';
@@ -68,6 +69,11 @@ class Project extends AbstractEntity
     protected ObjectStorage $gallery;
 
     /**
+     * @var ObjectStorage<FileReference>
+     */
+    protected ObjectStorage $boatGallery;
+
+    /**
      * @var ObjectStorage<Member>
      */
     #[ORM\ManyToMany(targetEntity: Member::class)]
@@ -96,6 +102,7 @@ class Project extends AbstractEntity
         $this->similarProjects = new ObjectStorage();
         $this->sponsors = new ObjectStorage();
         $this->gallery = new ObjectStorage();
+        $this->boatGallery = new ObjectStorage();
         $this->categories = new ObjectStorage();
     }
 
@@ -279,6 +286,16 @@ class Project extends AbstractEntity
         $this->boatName = $boatName;
     }
 
+    public function getBoatType(): string
+    {
+        return $this->boatType;
+    }
+
+    public function setBoatType(string $boatType): void
+    {
+        $this->boatType = $boatType;
+    }
+
     public function getBoatDescription(): ?string
     {
         return $this->boatDescription;
@@ -429,6 +446,24 @@ class Project extends AbstractEntity
     public function removeGalleryImage(FileReference $image): void
     {
         $this->gallery->detach($image);
+    }
+
+    /**
+     * @return ObjectStorage<FileReference>
+     */
+    public function getBoatGallery(): ObjectStorage
+    {
+        return $this->boatGallery ??= new ObjectStorage();
+    }
+
+    public function addBoatGalleryImage(FileReference $image): void
+    {
+        $this->getBoatGallery()->attach($image);
+    }
+
+    public function removeBoatGalleryImage(FileReference $image): void
+    {
+        $this->getBoatGallery()->detach($image);
     }
 
     public function addSponsor(FileReference $sponsor): void
