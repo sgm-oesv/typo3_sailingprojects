@@ -144,8 +144,8 @@
                         <config>
                             <type>text</type>
                             <enableRichtext>1</enableRichtext>
-                            <rows>2</rows>
-                            <cols>20</cols>
+                            <rows>1</rows>
+                            <cols>10</cols>
                         </config>
                     </settings.submitCardText>
                     <settings.submitCardLink>

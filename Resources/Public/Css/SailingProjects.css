@@ -1138,6 +1138,7 @@ a.sailingprojects-submit__plus:hover {
 
 /* --- "Projekt melden": Zusatzkachel im Tile-View (grosses eingekreistes + in der Mitte) --- */
 .sailingprojects-submitcard {
+    position: relative;
     display: flex;
     flex-direction: column;
     height: 100%;
@@ -1147,6 +1148,14 @@ a.sailingprojects-submit__plus:hover {
     background: #f8fafc;
     color: #0b2f5c;
     overflow: hidden;
+}
+
+/* gesamte Kachel verlinken: stretched link deckt die ganze Kachel ab (keine verschachtelten <a>) */
+.sailingprojects-submitcard__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
 }
 
 /* Medienbereich wie bei Projekt-Kacheln (3/2); + wird darin vertikal zentriert */
@@ -1174,11 +1183,11 @@ a.sailingprojects-submit__plus:hover {
     flex: 0 0 auto;
 }
 
-/* Text im unteren Bereich der Kachel */
+/* Text vertikal zentriert im unteren Kachel-Bereich */
 .sailingprojects-submitcard__body {
     flex: 1;
     display: flex;
-    align-items: flex-end;
+    align-items: center;
     justify-content: center;
     text-align: center;
     padding: 0.75rem 1rem 1rem;
@@ -1188,16 +1197,7 @@ a.sailingprojects-submit__plus:hover {
     color: inherit;
 }
 
-/* verlinkte "Projekt melden"-Kachel: Link liegt auf dem Medien-/Plus-Bereich (nie verschachtelte <a>) */
-a.sailingprojects-submitcard__media {
-    text-decoration: none;
-    color: inherit;
-}
-
-a.sailingprojects-submitcard__media:hover {
-    background: #dfe7f0;
-}
-
+/* verlinkte "Projekt melden"-Kachel: Hover auf der ganzen Kachel */
 .sailingprojects-submitcard--linked:hover {
     border-color: #0b2f5c;
     background: #eef3f9;
