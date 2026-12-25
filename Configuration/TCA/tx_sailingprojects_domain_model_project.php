@@ -31,7 +31,7 @@ return [
                     social_youtube, social_facebook, social_instagram, social_linkedin,
                     leaders, members, results, similar_projects,
                 --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:access,
-                    hidden
+                    hidden, frontend_user
             ',
         ],
     ],
@@ -365,6 +365,20 @@ return [
             'config' => [
                 'type' => 'check',
                 'renderType' => 'checkboxToggle',
+                'default' => 0,
+            ],
+        ],
+        'frontend_user' => [
+            'label' => 'LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tx_sailingprojects_domain_model_project.frontend_user',
+            'config' => [
+                'type' => 'select',
+                'renderType' => 'selectSingle',
+                'foreign_table' => 'fe_users',
+                'foreign_table_where' => 'AND fe_users.deleted=0 AND fe_users.disable=0 ORDER BY fe_users.username',
+                'items' => [
+                    ['label' => '', 'value' => 0],
+                ],
+                'readOnly' => true,
                 'default' => 0,
             ],
         ],

@@ -26,8 +26,9 @@ Frontend-Ausgaben. Kompatibel mit TYPO3 v13 und v14, ohne Zusatz-Extensions.
 - Social-Media-Links: YouTube, Facebook, Instagram, LinkedIn
 - Home-Base (Textfeld)
 - Projektleiter (Mehrfachauswahl aus den Teammember-Personendatensätzen)
-- Projektmitglieder (Inline-Datensätze, je Mitglied FE-User + Beginn-/Enddatum)
+- Projektmitglieder (Inline-Datensätze, je Mitglied Person + Beginn-/Enddatum)
 - Ähnliche Projekte (Mehrfachauswahl aus bestehenden Projekten)
+- Bei Frontend-Einreichungen: versteckt (`hidden`) und mit dem einreichenden FE-User über `frontend_user` verknüpft
 
 **Project Member** (`tx_sailingprojects_domain_model_member`): reiner Personendatensatz
 ohne Projektbezug — Vorname, Nachname, OeSV-ID, World-Sailing-ID. Es werden bewusst keine
@@ -89,6 +90,23 @@ Inhaltselemente im Wizard unter dem eigenen Tab **„Sailing Projects"** (via `E
 | Sailingprojects – ProjectSlider (`sailingprojects_projectslider`) | `Project::slider` | Slider mit gefeatureten Projekten (Fallback: neueste Projekte), Pfeil-Navigation, verlinkt auf Detail |
 | Sailingprojects – ProjectFeatured (`sailingprojects_projectfeatured`) | `Project::featured` | Ein gefeaturetes Projekt mit mehr Infos und Verlinkung auf die Detailseite |
 | Sailingprojects – OeSV-Kader (`sailingprojects_projectoesvkader`) | `Project::oesv` | Kachelansicht (Tile view) ohne Umschaltung zum List-View; Projekttypen über FlexForm-Checkboxen wählbar |
+| Sailingprojects – ProjectSubmit (`sailingprojects_projectsubmit`) | `ProjectSubmit::new` / `ProjectSubmit::create` | Formular für versteckte Projekteingreichungen durch eingeloggte Frontend-Benutzer |
+
+## Projekte im Frontend einreichen
+
+Das Plugin **ProjectSubmit** ist für eingeloggte Frontend-Benutzer vorgesehen. Über die FlexForm werden eingestellt:
+
+- **Projektspeicherordner** und **Mitgliederspeicherordner** (jeweils erforderlich)
+- **Auswählbare Areas**: Der Benutzer wählt genau einen der freigegebenen Bereiche; leer bedeutet alle Areas
+- **Erlaubte Frontend-Benutzergruppen**: leer bedeutet alle eingeloggten Frontend-Benutzer
+- **FAL-Upload-Ordner** als kombinierte Kennung, zum Beispiel `1:/user_upload/sailingprojects/`; der Ordner muss beschreibbar sein
+- **Benachrichtigungs-E-Mail**: Der Versand erfolgt erst nach erfolgreicher Speicherung
+
+Das Formular enthält alle Projektfelder einschließlich Teammitgliedschaften und Regattaergebnissen. Vorhandene Personen werden aus dem konfigurierten Mitgliederspeicherordner ausgewählt. Neue Personen werden sofort global verfügbar und haben im Formular nur **Vorname**, **Nachname** und **OeSV-ID**. Bei einer vorhandenen OeSV-ID wird der vorhandene Datensatz wiederverwendet; namensgleiche Datensaetze ohne OeSV-ID werden als moeglicher Duplikatfall gemeldet.
+
+Uploads sind serverseitig auf **JPG, JPEG, PNG, GIF und WebP** mit maximal **5 MB pro Datei** beschränkt. Inhalt, MIME-Type und Dateiendung werden geprueft; PDF und SVG werden nicht akzeptiert. Dies gilt auch fuer Portraits und Ergebnisbilder.
+
+Jede Einreichung wird transaktional mit `hidden = 1` gespeichert. Das Feld `frontend_user` verknuepft das Projekt mit dem einreichenden Frontend-Benutzer und ist im Backend read-only sichtbar. Bearbeiten- und Loesch-Aktionen sind vorlaeufig nicht registriert. Nach der Installation Datenbankschema aktualisieren und Caches leeren.
 
 ## Lesbare URLs (Routing) – Detail: /projekt/{slug}/
 

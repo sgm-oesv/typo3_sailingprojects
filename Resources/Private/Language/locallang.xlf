@@ -186,6 +186,97 @@
             <trans-unit id="detail.lightbox.results" xml:space="preserve">
                 <source>Regatta results</source>
             </trans-unit>
+            <trans-unit id="submit.title" xml:space="preserve"><source>Submit a project</source></trans-unit>
+            <trans-unit id="submit.intro" xml:space="preserve"><source>The project is stored as hidden and reviewed before publication.</source></trans-unit>
+            <trans-unit id="submit.general" xml:space="preserve"><source>General project data</source></trans-unit>
+            <trans-unit id="submit.media" xml:space="preserve"><source>Images and video</source></trans-unit>
+            <trans-unit id="submit.extended" xml:space="preserve"><source>Additional project data</source></trans-unit>
+            <trans-unit id="submit.team" xml:space="preserve"><source>Project team</source></trans-unit>
+            <trans-unit id="submit.results" xml:space="preserve"><source>Regatta results</source></trans-unit>
+            <trans-unit id="submit.memberRow" xml:space="preserve"><source>Team membership</source></trans-unit>
+            <trans-unit id="submit.resultRow" xml:space="preserve"><source>Regatta result</source></trans-unit>
+            <trans-unit id="submit.existingMember" xml:space="preserve"><source>Select an existing person</source></trans-unit>
+            <trans-unit id="submit.newMember" xml:space="preserve"><source>Or create a new person</source></trans-unit>
+            <trans-unit id="submit.addMember" xml:space="preserve"><source>Add team member</source></trans-unit>
+            <trans-unit id="submit.addResult" xml:space="preserve"><source>Add regatta result</source></trans-unit>
+            <trans-unit id="submit.remove" xml:space="preserve"><source>Remove</source></trans-unit>
+            <trans-unit id="submit.select" xml:space="preserve"><source>Please select</source></trans-unit>
+            <trans-unit id="submit.submit" xml:space="preserve"><source>Submit project for review</source></trans-unit>
+            <trans-unit id="submit.success" xml:space="preserve"><source>The project was submitted and is hidden pending review.</source></trans-unit>
+            <trans-unit id="submit.uploadHint" xml:space="preserve"><source>Allowed: JPG, PNG, GIF and WebP. Maximum 5 MB per file; PDF files are not accepted.</source></trans-unit>
+            <trans-unit id="field.title" xml:space="preserve"><source>Project title</source></trans-unit>
+            <trans-unit id="field.slug" xml:space="preserve"><source>URL slug (optional)</source></trans-unit>
+            <trans-unit id="field.shortDescription" xml:space="preserve"><source>Short description</source></trans-unit>
+            <trans-unit id="field.description" xml:space="preserve"><source>Long description</source></trans-unit>
+            <trans-unit id="field.startDate" xml:space="preserve"><source>Start date</source></trans-unit>
+            <trans-unit id="field.endDate" xml:space="preserve"><source>End date</source></trans-unit>
+            <trans-unit id="field.area" xml:space="preserve"><source>Area</source></trans-unit>
+            <trans-unit id="field.featured" xml:space="preserve"><source>Featured project</source></trans-unit>
+            <trans-unit id="field.maxPersons" xml:space="preserve"><source>Max. persons on board</source></trans-unit>
+            <trans-unit id="field.contact" xml:space="preserve"><source>Project contact data</source></trans-unit>
+            <trans-unit id="field.categories" xml:space="preserve"><source>Categories</source></trans-unit>
+            <trans-unit id="field.logo" xml:space="preserve"><source>Project logo</source></trans-unit>
+            <trans-unit id="field.titleImage" xml:space="preserve"><source>Project overview image</source></trans-unit>
+            <trans-unit id="field.headerImage" xml:space="preserve"><source>Page header image</source></trans-unit>
+            <trans-unit id="field.sponsors" xml:space="preserve"><source>Sponsor logos</source></trans-unit>
+            <trans-unit id="field.gallery" xml:space="preserve"><source>Gallery images</source></trans-unit>
+            <trans-unit id="field.videoUrl" xml:space="preserve"><source>Project video (YouTube URL)</source></trans-unit>
+            <trans-unit id="field.website" xml:space="preserve"><source>Project website</source></trans-unit>
+            <trans-unit id="field.trackingUrl" xml:space="preserve"><source>Tracking URL</source></trans-unit>
+            <trans-unit id="field.homeBase" xml:space="preserve"><source>Home base</source></trans-unit>
+            <trans-unit id="field.boatName" xml:space="preserve"><source>Boat name</source></trans-unit>
+            <trans-unit id="field.boatDescription" xml:space="preserve"><source>Boat description</source></trans-unit>
+            <trans-unit id="field.socialYoutube" xml:space="preserve"><source>YouTube</source></trans-unit>
+            <trans-unit id="field.socialFacebook" xml:space="preserve"><source>Facebook</source></trans-unit>
+            <trans-unit id="field.socialInstagram" xml:space="preserve"><source>Instagram</source></trans-unit>
+            <trans-unit id="field.socialLinkedin" xml:space="preserve"><source>LinkedIn</source></trans-unit>
+            <trans-unit id="field.leaders" xml:space="preserve"><source>Project leaders</source></trans-unit>
+            <trans-unit id="field.members" xml:space="preserve"><source>Team members</source></trans-unit>
+            <trans-unit id="field.results" xml:space="preserve"><source>Regatta results</source></trans-unit>
+            <trans-unit id="field.similarProjects" xml:space="preserve"><source>Similar projects</source></trans-unit>
+            <trans-unit id="field.member" xml:space="preserve"><source>Existing team member</source></trans-unit>
+            <trans-unit id="field.firstName" xml:space="preserve"><source>First name</source></trans-unit>
+            <trans-unit id="field.lastName" xml:space="preserve"><source>Last name</source></trans-unit>
+            <trans-unit id="field.oesvId" xml:space="preserve"><source>OeSV-ID</source></trans-unit>
+            <trans-unit id="field.isLeader" xml:space="preserve"><source>Project leader</source></trans-unit>
+            <trans-unit id="field.nickname" xml:space="preserve"><source>Nickname in the project</source></trans-unit>
+            <trans-unit id="field.portrait" xml:space="preserve"><source>Portrait photo</source></trans-unit>
+            <trans-unit id="field.tasks" xml:space="preserve"><source>Task(s) in the project</source></trans-unit>
+            <trans-unit id="field.eventTitle" xml:space="preserve"><source>Event title</source></trans-unit>
+            <trans-unit id="field.country" xml:space="preserve"><source>Country (3-letter code)</source></trans-unit>
+            <trans-unit id="field.placing" xml:space="preserve"><source>Placing</source></trans-unit>
+            <trans-unit id="field.participants" xml:space="preserve"><source>Participants</source></trans-unit>
+            <trans-unit id="field.resultUrl" xml:space="preserve"><source>Link to result</source></trans-unit>
+            <trans-unit id="field.regattaUrl" xml:space="preserve"><source>Link to regatta</source></trans-unit>
+            <trans-unit id="field.resultFile" xml:space="preserve"><source>Result image</source></trans-unit>
+            <trans-unit id="field.report" xml:space="preserve"><source>Short report</source></trans-unit>
+            <trans-unit id="field.title_image" xml:space="preserve"><source>Project overview image</source></trans-unit>
+            <trans-unit id="field.header_image" xml:space="preserve"><source>Page header image</source></trans-unit>
+            <trans-unit id="field.result_file" xml:space="preserve"><source>Result image</source></trans-unit>
+            <trans-unit id="validation.required" xml:space="preserve"><source>Please fill in: %1$s</source></trans-unit>
+            <trans-unit id="validation.tooLong" xml:space="preserve"><source>%1$s may contain at most %2$s characters.</source></trans-unit>
+            <trans-unit id="validation.invalidInput" xml:space="preserve"><source>Invalid value for %1$s.</source></trans-unit>
+            <trans-unit id="validation.invalidChoice" xml:space="preserve"><source>Invalid selection for %1$s.</source></trans-unit>
+            <trans-unit id="validation.invalidDate" xml:space="preserve"><source>Invalid date for %1$s.</source></trans-unit>
+            <trans-unit id="validation.invalidUrl" xml:space="preserve"><source>%1$s must be a valid HTTP or HTTPS URL.</source></trans-unit>
+            <trans-unit id="validation.invalidNumber" xml:space="preserve"><source>%1$s must be a non-negative integer.</source></trans-unit>
+            <trans-unit id="validation.dateOrder" xml:space="preserve"><source>%1$s must not be earlier than %2$s.</source></trans-unit>
+            <trans-unit id="validation.relationCount" xml:space="preserve"><source>Select at most %2$s entries for %1$s.</source></trans-unit>
+            <trans-unit id="validation.uploadCount" xml:space="preserve"><source>Upload at most %2$s files for %1$s.</source></trans-unit>
+            <trans-unit id="validation.memberChoice" xml:space="preserve"><source>Select either an existing person or enter a new person, not both.</source></trans-unit>
+            <trans-unit id="validation.memberRequired" xml:space="preserve"><source>Select an existing person or enter a new person.</source></trans-unit>
+            <trans-unit id="validation.memberNameRequired" xml:space="preserve"><source>First name and last name are required for a new person.</source></trans-unit>
+            <trans-unit id="validation.memberDuplicate" xml:space="preserve"><source>%1$s already exists. Please select the existing person.</source></trans-unit>
+            <trans-unit id="validation.country" xml:space="preserve"><source>%1$s must consist of exactly three letters.</source></trans-unit>
+            <trans-unit id="validation.uploadError" xml:space="preserve"><source>The file upload failed. Please try again.</source></trans-unit>
+            <trans-unit id="validation.fileTooLarge" xml:space="preserve"><source>Each image must not exceed %1$s MB.</source></trans-unit>
+            <trans-unit id="validation.invalidImageType" xml:space="preserve"><source>Only JPG, PNG, GIF and WebP images are allowed. PDF files are not accepted.</source></trans-unit>
+            <trans-unit id="validation.invalidImage" xml:space="preserve"><source>The file content is not a valid image or does not match its file extension.</source></trans-unit>
+            <trans-unit id="validation.uploadFolder" xml:space="preserve"><source>The configured upload folder is invalid.</source></trans-unit>
+            <trans-unit id="validation.submitFailed" xml:space="preserve"><source>The project could not be saved. Please try again or contact the site administrator.</source></trans-unit>
+            <trans-unit id="mail.subject" xml:space="preserve"><source>New project submission: %1$s</source></trans-unit>
+            <trans-unit id="mail.body" xml:space="preserve"><source>Project: %1$s&#10;UID: %2$s&#10;Area: %3$s&#10;Submitted by: %4$s&#10;&#10;The project is hidden and must be reviewed in the TYPO3 backend.</source></trans-unit>
+            <trans-unit id="mail.failed" xml:space="preserve"><source>The project was saved, but the notification email could not be sent.</source></trans-unit>
         </body>
     </file>
 </xliff>

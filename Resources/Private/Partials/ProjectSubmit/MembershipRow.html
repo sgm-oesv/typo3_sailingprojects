@@ -1,0 +1,50 @@
+<fieldset class="sailingprojects-form__row" data-submission-row>
+    <legend>{f:translate(key: 'submit.memberRow')}</legend>
+    <button type="button" class="sailingprojects-form__remove" data-remove-row>{f:translate(key: 'submit.remove')}</button>
+
+    <label>
+        <span>{f:translate(key: 'field.member')}</span>
+        <f:form.select name="memberships[{index}][member]" options="{memberOptions}" value="{row.member}" prependOptionLabel="{f:translate(key: 'submit.existingMember')}" prependOptionValue="" />
+    </label>
+
+    <fieldset class="sailingprojects-form__nested">
+        <legend>{f:translate(key: 'submit.newMember')}</legend>
+        <label>
+            <span>{f:translate(key: 'field.firstName')}</span>
+            <f:form.textfield name="memberships[{index}][newMember][firstName]" value="{row.newMember.firstName}" maxlength="255" />
+        </label>
+        <label>
+            <span>{f:translate(key: 'field.lastName')}</span>
+            <f:form.textfield name="memberships[{index}][newMember][lastName]" value="{row.newMember.lastName}" maxlength="255" />
+        </label>
+        <label>
+            <span>{f:translate(key: 'field.oesvId')}</span>
+            <f:form.textfield name="memberships[{index}][newMember][oesvId]" value="{row.newMember.oesvId}" maxlength="255" />
+        </label>
+    </fieldset>
+
+    <label class="sailingprojects-form__checkbox">
+        <f:form.checkbox name="memberships[{index}][isLeader]" value="1" checked="{row.isLeader}" />
+        <span>{f:translate(key: 'field.isLeader')}</span>
+    </label>
+    <label>
+        <span>{f:translate(key: 'field.nickname')}</span>
+        <f:form.textfield name="memberships[{index}][nickname]" value="{row.nickname}" maxlength="255" />
+    </label>
+    <label>
+        <span>{f:translate(key: 'field.portrait')}</span>
+        <f:form.upload name="memberships[{index}][portrait]" accept="{acceptedFileTypes}" />
+    </label>
+    <label>
+        <span>{f:translate(key: 'field.startDate')}</span>
+        <f:form.textfield type="date" name="memberships[{index}][startDate]" value="{row.startDate}" />
+    </label>
+    <label>
+        <span>{f:translate(key: 'field.endDate')} </span>
+        <f:form.textfield type="date" name="memberships[{index}][endDate]" value="{row.endDate}" />
+    </label>
+    <label>
+        <span>{f:translate(key: 'field.tasks')}</span>
+        <f:form.textarea name="memberships[{index}][tasks]" value="{row.tasks}" rows="3" />
+    </label>
+</fieldset>

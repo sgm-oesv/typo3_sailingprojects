@@ -9,3 +9,6 @@ services:
 
   Sgmoesv\Sailingprojects\Controller\ProjectController:
     public: true
+
+  Sgmoesv\Sailingprojects\Controller\ProjectSubmitController:
+    public: true

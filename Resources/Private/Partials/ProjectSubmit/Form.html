@@ -1,0 +1,168 @@
+<div class="sailingprojects-form" data-submission-form>
+    <h2>{f:translate(key: 'submit.title')}</h2>
+    <p>{f:translate(key: 'submit.intro')}</p>
+    <f:flashMessages />
+
+    <f:if condition="{errors}">
+        <ul class="sailingprojects-form__errors" role="alert">
+            <f:for each="{errors}" as="error">
+                <li>{error}</li>
+            </f:for>
+        </ul>
+    </f:if>
+
+    <f:form action="create" fieldNamePrefix="tx_sailingprojects_projectsubmit" requestToken="true" enctype="multipart/form-data">
+        <fieldset>
+            <legend>{f:translate(key: 'submit.general')}</legend>
+            <label>
+                <span>{f:translate(key: 'field.title')} *</span>
+                <f:form.textfield name="project[title]" value="{formData.project.title}" maxlength="255" required="1" />
+            </label>
+            <label>
+                <span>{f:translate(key: 'field.slug')}</span>
+                <f:form.textfield name="project[slug]" value="{formData.project.slug}" maxlength="255" />
+            </label>
+            <label>
+                <span>{f:translate(key: 'field.shortDescription')}</span>
+                <f:form.textarea name="project[shortDescription]" value="{formData.project.shortDescription}" maxlength="160" rows="3" />
+            </label>
+            <label>
+                <span>{f:translate(key: 'field.description')}</span>
+                <f:form.textarea name="project[description]" value="{formData.project.description}" rows="6" />
+            </label>
+            <label>
+                <span>{f:translate(key: 'field.startDate')}</span>
+                <f:form.textfield type="date" name="project[startDate]" value="{formData.project.startDate}" />
+            </label>
+            <label>
+                <span>{f:translate(key: 'field.endDate')}</span>
+                <f:form.textfield type="date" name="project[endDate]" value="{formData.project.endDate}" />
+            </label>
+            <label>
+                <span>{f:translate(key: 'field.area')} *</span>
+                <f:form.select name="project[area]" options="{areaOptions}" value="{formData.project.area}" prependOptionLabel="{f:translate(key: 'submit.select')}" prependOptionValue="" required="1" />
+            </label>
+            <label class="sailingprojects-form__checkbox">
+                <f:form.checkbox name="project[featured]" value="1" checked="{formData.project.featured}" />
+                <span>{f:translate(key: 'field.featured')}</span>
+            </label>
+            <label>
+                <span>{f:translate(key: 'field.maxPersons')}</span>
+                <f:form.textfield type="number" name="project[maxPersons]" value="{formData.project.maxPersons}" min="0" />
+            </label>
+            <label>
+                <span>{f:translate(key: 'field.contact')}</span>
+                <f:form.textarea name="project[contact]" value="{formData.project.contact}" rows="4" />
+            </label>
+            <label>
+                <span>{f:translate(key: 'field.categories')}</span>
+                <f:form.select name="project[categories]" options="{categoryOptions}" value="{formData.project.categories}" multiple="1" size="6" />
+            </label>
+        </fieldset>
+
+        <fieldset>
+            <legend>{f:translate(key: 'submit.media')}</legend>
+            <p>{f:translate(key: 'submit.uploadHint')}</p>
+            <label>
+                <span>{f:translate(key: 'field.logo')}</span>
+                <f:form.upload name="project[logo]" accept="{acceptedFileTypes}" />
+            </label>
+            <label>
+                <span>{f:translate(key: 'field.titleImage')}</span>
+                <f:form.upload name="project[titleImage]" accept="{acceptedFileTypes}" />
+            </label>
+            <label>
+                <span>{f:translate(key: 'field.headerImage')}</span>
+                <f:form.upload name="project[headerImage]" accept="{acceptedFileTypes}" />
+            </label>
+            <label>
+                <span>{f:translate(key: 'field.sponsors')}</span>
+                <f:form.upload name="project[sponsors]" accept="{acceptedFileTypes}" multiple="multiple" />
+            </label>
+            <label>
+                <span>{f:translate(key: 'field.gallery')}</span>
+                <f:form.upload name="project[gallery]" accept="{acceptedFileTypes}" multiple="multiple" />
+            </label>
+            <label>
+                <span>{f:translate(key: 'field.videoUrl')}</span>
+                <f:form.textfield type="url" name="project[videoUrl]" value="{formData.project.videoUrl}" maxlength="2048" />
+            </label>
+        </fieldset>
+
+        <fieldset>
+            <legend>{f:translate(key: 'submit.extended')}</legend>
+            <label>
+                <span>{f:translate(key: 'field.website')}</span>
+                <f:form.textfield type="url" name="project[website]" value="{formData.project.website}" maxlength="2048" />
+            </label>
+            <label>
+                <span>{f:translate(key: 'field.trackingUrl')}</span>
+                <f:form.textfield type="url" name="project[trackingUrl]" value="{formData.project.trackingUrl}" maxlength="2048" />
+            </label>
+            <label>
+                <span>{f:translate(key: 'field.homeBase')}</span>
+                <f:form.textfield name="project[homeBase]" value="{formData.project.homeBase}" maxlength="255" />
+            </label>
+            <label>
+                <span>{f:translate(key: 'field.boatName')}</span>
+                <f:form.textfield name="project[boatName]" value="{formData.project.boatName}" maxlength="255" />
+            </label>
+            <label>
+                <span>{f:translate(key: 'field.boatDescription')}</span>
+                <f:form.textarea name="project[boatDescription]" value="{formData.project.boatDescription}" rows="5" />
+            </label>
+            <label>
+                <span>{f:translate(key: 'field.socialYoutube')}</span>
+                <f:form.textfield type="url" name="project[socialYoutube]" value="{formData.project.socialYoutube}" maxlength="2048" />
+            </label>
+            <label>
+                <span>{f:translate(key: 'field.socialFacebook')}</span>
+                <f:form.textfield type="url" name="project[socialFacebook]" value="{formData.project.socialFacebook}" maxlength="2048" />
+            </label>
+            <label>
+                <span>{f:translate(key: 'field.socialInstagram')}</span>
+                <f:form.textfield type="url" name="project[socialInstagram]" value="{formData.project.socialInstagram}" maxlength="2048" />
+            </label>
+            <label>
+                <span>{f:translate(key: 'field.socialLinkedin')}</span>
+                <f:form.textfield type="url" name="project[socialLinkedin]" value="{formData.project.socialLinkedin}" maxlength="2048" />
+            </label>
+            <label>
+                <span>{f:translate(key: 'field.similarProjects')}</span>
+                <f:form.select name="project[similarProjects]" options="{similarProjectOptions}" value="{formData.project.similarProjects}" multiple="1" size="6" />
+            </label>
+        </fieldset>
+
+        <fieldset>
+            <legend>{f:translate(key: 'submit.team')}</legend>
+            <label>
+                <span>{f:translate(key: 'field.leaders')}</span>
+                <f:form.select name="project[leaders]" options="{memberOptions}" value="{formData.project.leaders}" multiple="1" size="6" />
+            </label>
+            <div data-membership-rows data-next-index="{nextMembershipIndex}">
+                <f:for each="{membershipRows}" as="row" key="index">
+                    <f:render partial="ProjectSubmit/MembershipRow" arguments="{index: index, row: row, memberOptions: memberOptions, acceptedFileTypes: acceptedFileTypes}" />
+                </f:for>
+            </div>
+            <button type="button" data-add-membership>{f:translate(key: 'submit.addMember')}</button>
+            <template data-membership-template>
+                <f:render partial="ProjectSubmit/MembershipRow" arguments="{index: '__INDEX__', row: emptyRow, memberOptions: memberOptions, acceptedFileTypes: acceptedFileTypes}" />
+            </template>
+        </fieldset>
+
+        <fieldset>
+            <legend>{f:translate(key: 'submit.results')}</legend>
+            <div data-result-rows data-next-index="{nextResultIndex}">
+                <f:for each="{resultRows}" as="row" key="index">
+                    <f:render partial="ProjectSubmit/ResultRow" arguments="{index: index, row: row, acceptedFileTypes: acceptedFileTypes}" />
+                </f:for>
+            </div>
+            <button type="button" data-add-result>{f:translate(key: 'submit.addResult')}</button>
+            <template data-result-template>
+                <f:render partial="ProjectSubmit/ResultRow" arguments="{index: '__INDEX__', row: emptyRow, acceptedFileTypes: acceptedFileTypes}" />
+            </template>
+        </fieldset>
+
+        <button type="submit" class="sailingprojects-form__submit">{f:translate(key: 'submit.submit')}</button>
+    </f:form>
+</div>

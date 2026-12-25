@@ -37,10 +37,12 @@ CREATE TABLE tx_sailingprojects_domain_model_project (
 	results int(11) unsigned DEFAULT '0' NOT NULL,
 	similar_projects int(11) unsigned DEFAULT '0' NOT NULL,
 	categories int(11) unsigned DEFAULT '0' NOT NULL,
+	frontend_user int(11) unsigned DEFAULT '0' NOT NULL,
 
 	PRIMARY KEY (uid),
 	KEY parent (pid),
-	KEY slug (slug(191))
+	KEY slug (slug(191)),
+	KEY frontend_user (frontend_user)
 );
 
 # Person (Teammember) – ohne Projektbezug, reiner Personendatensatz

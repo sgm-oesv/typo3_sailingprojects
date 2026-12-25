@@ -14,12 +14,14 @@ $plugins = [
     'ProjectSlider' => ['wizard.projectslider.title', 'wizard.projectslider.description'],
     'ProjectFeatured' => ['wizard.projectfeatured.title', 'wizard.projectfeatured.description'],
     'ProjectOesvKader' => ['wizard.projectoesvkader.title', 'wizard.projectoesvkader.description'],
+    'ProjectSubmit' => ['wizard.projectsubmit.title', 'wizard.projectsubmit.description'],
 ];
 
 // ProjectDetail hat ein eigenes FlexForm (zusaetzlich settings.headerMode),
 // alle anderen Plugins teilen sich Plugin.xml.
 $flexForms = [
     'ProjectDetail' => 'FILE:EXT:sailingprojects/Configuration/FlexForms/ProjectDetail.xml',
+    'ProjectSubmit' => 'FILE:EXT:sailingprojects/Configuration/FlexForms/ProjectSubmit.xml',
 ];
 $defaultFlexForm = 'FILE:EXT:sailingprojects/Configuration/FlexForms/Plugin.xml';
 

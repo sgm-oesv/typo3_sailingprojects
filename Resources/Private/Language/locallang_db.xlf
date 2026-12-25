@@ -321,6 +321,18 @@
             <trans-unit id="wizard.projectoesvkader.description" xml:space="preserve">
                 <source>Tile view of projects (no list-view toggle)</source>
             </trans-unit>
+            <trans-unit id="tx_sailingprojects_domain_model_project.frontend_user" xml:space="preserve"><source>Frontend user who submitted the project</source></trans-unit>
+            <trans-unit id="wizard.projectsubmit.title" xml:space="preserve"><source>Project submission</source></trans-unit>
+            <trans-unit id="wizard.projectsubmit.description" xml:space="preserve"><source>Frontend form for hidden project submissions by authenticated frontend users</source></trans-unit>
+            <trans-unit id="flexform.submit.storagePage" xml:space="preserve"><source>Storage folder for new projects</source></trans-unit>
+            <trans-unit id="flexform.submit.memberStoragePage" xml:space="preserve"><source>Storage folder for team members</source></trans-unit>
+            <trans-unit id="flexform.submit.areas" xml:space="preserve"><source>Selectable areas</source></trans-unit>
+            <trans-unit id="flexform.submit.areas.description" xml:space="preserve"><source>The frontend user can select one of these areas. Empty = all areas.</source></trans-unit>
+            <trans-unit id="flexform.submit.allowedGroups" xml:space="preserve"><source>Allowed frontend user groups</source></trans-unit>
+            <trans-unit id="flexform.submit.allowedGroups.description" xml:space="preserve"><source>Empty = every logged-in frontend user may submit projects.</source></trans-unit>
+            <trans-unit id="flexform.submit.uploadFolder" xml:space="preserve"><source>FAL upload folder</source></trans-unit>
+            <trans-unit id="flexform.submit.uploadFolder.description" xml:space="preserve"><source>Combined identifier, for example 1:/user_upload/sailingprojects/. The folder must be writable.</source></trans-unit>
+            <trans-unit id="flexform.submit.notificationEmail" xml:space="preserve"><source>Notification email address</source></trans-unit>
         </body>
     </file>
 </xliff>

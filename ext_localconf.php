@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Sgmoesv\Sailingprojects\Controller\ProjectController;
+use Sgmoesv\Sailingprojects\Controller\ProjectSubmitController;
 use TYPO3\CMS\Extbase\Utility\ExtensionUtility;
 
 defined('TYPO3') or die();
@@ -54,5 +55,12 @@ ExtensionUtility::configurePlugin(
     'ProjectHeader',
     [ProjectController::class => ['header']],
     [],
+    ExtensionUtility::PLUGIN_TYPE_CONTENT_ELEMENT,
+);
+ExtensionUtility::configurePlugin(
+    'Sailingprojects',
+    'ProjectSubmit',
+    [ProjectSubmitController::class => ['new', 'create']],
+    [ProjectSubmitController::class => ['new', 'create']],
     ExtensionUtility::PLUGIN_TYPE_CONTENT_ELEMENT,
 );

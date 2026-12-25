@@ -43,6 +43,8 @@ class Project extends AbstractEntity
     protected string $socialFacebook = '';
     protected string $socialInstagram = '';
     protected string $socialLinkedin = '';
+    protected bool $hidden = false;
+    protected int $frontendUser = 0;
     /**
      * @var ObjectStorage<Membership>
      */
@@ -325,6 +327,26 @@ class Project extends AbstractEntity
     public function setSocialLinkedin(string $socialLinkedin): void
     {
         $this->socialLinkedin = $socialLinkedin;
+    }
+
+    public function isHidden(): bool
+    {
+        return $this->hidden;
+    }
+
+    public function setHidden(bool $hidden): void
+    {
+        $this->hidden = $hidden;
+    }
+
+    public function getFrontendUser(): int
+    {
+        return $this->frontendUser;
+    }
+
+    public function setFrontendUser(int $frontendUser): void
+    {
+        $this->frontendUser = $frontendUser;
     }
 
     /**

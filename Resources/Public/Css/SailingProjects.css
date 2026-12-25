@@ -1141,3 +1141,78 @@ a.sailingprojects-submitcard__media:hover {
     border-color: #0b2f5c;
     background: #eef3f9;
 }
+
+.sailingprojects-form fieldset {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+    margin: 0 0 1.5rem;
+    padding: 1rem;
+    border: 1px solid #e3e8ee;
+    border-radius: 8px;
+}
+
+.sailingprojects-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-width: 0;
+}
+
+.sailingprojects-form input:not([type="checkbox"]),
+.sailingprojects-form select,
+.sailingprojects-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.5rem 0.6rem;
+    border: 1px solid #c8cfd8;
+    border-radius: 4px;
+    background: #fff;
+    font: inherit;
+}
+
+.sailingprojects-form input[type="file"] {
+    padding: 0.35rem 0;
+}
+
+.sailingprojects-form__checkbox {
+    flex-direction: row !important;
+    align-items: center;
+}
+
+.sailingprojects-form__row {
+    position: relative;
+    grid-column: 1 / -1;
+}
+
+.sailingprojects-form__nested {
+    grid-column: 1 / -1;
+}
+
+.sailingprojects-form__remove {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+}
+
+.sailingprojects-form__errors {
+    padding: 1rem 1rem 1rem 2rem;
+    border: 1px solid #b42318;
+    border-radius: 8px;
+    background: #fff1f0;
+    color: #7a271a;
+}
+
+.sailingprojects-form__submit {
+    padding: 0.6rem 1rem;
+    border: 1px solid #0b2f5c;
+    border-radius: 4px;
+    background: #0b2f5c;
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+}
+
+.sailingprojects-form__submit:hover {
+    background: #123f7a;
+}

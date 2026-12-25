@@ -1,0 +1,45 @@
+<fieldset class="sailingprojects-form__row" data-submission-row>
+    <legend>{f:translate(key: 'submit.resultRow')}</legend>
+    <button type="button" class="sailingprojects-form__remove" data-remove-row>{f:translate(key: 'submit.remove')}</button>
+
+    <label>
+        <span>{f:translate(key: 'field.eventTitle')}</span>
+        <f:form.textfield name="results[{index}][eventTitle]" value="{row.eventTitle}" maxlength="255" />
+    </label>
+    <label>
+        <span>{f:translate(key: 'field.country')}</span>
+        <f:form.textfield name="results[{index}][country]" value="{row.country}" maxlength="3" placeholder="AUT" />
+    </label>
+    <label>
+        <span>{f:translate(key: 'field.startDate')}</span>
+        <f:form.textfield type="date" name="results[{index}][startDate]" value="{row.startDate}" />
+    </label>
+    <label>
+        <span>{f:translate(key: 'field.endDate')} </span>
+        <f:form.textfield type="date" name="results[{index}][endDate]" value="{row.endDate}" />
+    </label>
+    <label>
+        <span>{f:translate(key: 'field.placing')}</span>
+        <f:form.textfield name="results[{index}][placing]" value="{row.placing}" maxlength="50" />
+    </label>
+    <label>
+        <span>{f:translate(key: 'field.participants')}</span>
+        <f:form.textarea name="results[{index}][participants]" value="{row.participants}" rows="3" />
+    </label>
+    <label>
+        <span>{f:translate(key: 'field.resultUrl')}</span>
+        <f:form.textfield type="url" name="results[{index}][resultUrl]" value="{row.resultUrl}" maxlength="2048" />
+    </label>
+    <label>
+        <span>{f:translate(key: 'field.regattaUrl')}</span>
+        <f:form.textfield type="url" name="results[{index}][regattaUrl]" value="{row.regattaUrl}" maxlength="2048" />
+    </label>
+    <label>
+        <span>{f:translate(key: 'field.resultFile')}</span>
+        <f:form.upload name="results[{index}][resultFile]" accept="{acceptedFileTypes}" />
+    </label>
+    <label>
+        <span>{f:translate(key: 'field.report')}</span>
+        <f:form.textarea name="results[{index}][report]" value="{row.report}" rows="5" />
+    </label>
+</fieldset>
