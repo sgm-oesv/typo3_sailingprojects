@@ -1228,10 +1228,21 @@ a.sailingprojects-submit__plus:hover {
 /* Datumsfelder duerfen die Spaltenbreite nicht sprengen */
 .sailingprojects-form input[type="date"] {
     min-width: 0;
+    max-width: 100%;
 }
 
 .sailingprojects-datepicker__wrap {
+    display: flex;
+    width: 100%;
+    max-width: 100%;
     min-width: 0;
+}
+
+.sailingprojects-datepicker__wrap input[type="date"] {
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
 }
 
 .sailingprojects-form label {
@@ -1359,12 +1370,11 @@ a.sailingprojects-submit__plus:hover {
 /* Date-Picker: Eingabe + Kalender-Symbol (Submission.js) */
 .sailingprojects-datepicker__wrap {
     position: relative;
-    display: block;
-    width: 100%;
 }
 
 .sailingprojects-datepicker__wrap input[type="date"] {
     padding-right: 2.2rem;
+    box-sizing: border-box;
 }
 
 .sailingprojects-datepicker__trigger {
