@@ -36,6 +36,28 @@
         let popup = null;
         let activeInput = null;
 
+        // Kalender-Symbol hinter jedes Datumsfeld setzen (auch in dynamisch ergaenzten Zeilen)
+        const bindDateInputs = (root) => {
+            root.querySelectorAll('input[type="date"]').forEach((input) => {
+                if (input.dataset.pickerBound) {
+                    return;
+                }
+                input.dataset.pickerBound = '1';
+                const wrap = document.createElement('span');
+                wrap.className = 'sailingprojects-datepicker__wrap';
+                const trigger = document.createElement('button');
+                trigger.type = 'button';
+                trigger.className = 'sailingprojects-datepicker__trigger';
+                trigger.setAttribute('aria-label', 'Kalender oeffnen');
+                trigger.innerHTML = '&#128197;';
+                input.parentNode.insertBefore(wrap, input);
+                wrap.appendChild(input);
+                wrap.appendChild(trigger);
+            });
+        };
+        bindDateInputs(form);
+        new MutationObserver(() => bindDateInputs(form)).observe(form, { childList: true, subtree: true });
+
         const closePopup = () => {
             if (popup) {
                 popup.remove();
@@ -115,13 +137,29 @@
             }
         });
         form.addEventListener('click', (event) => {
-            const input = event.target instanceof Element ? event.target.closest('input[type="date"]') : null;
+            if (!(event.target instanceof Element)) {
+                return;
+            }
+            const trigger = event.target.closest('.sailingprojects-datepicker__trigger');
+            if (trigger) {
+                event.preventDefault();
+                const input = trigger.parentElement ? trigger.parentElement.querySelector('input[type="date"]') : null;
+                if (input) {
+                    openPopup(input);
+                }
+                return;
+            }
+            const input = event.target.closest('input[type="date"]');
             if (input) {
                 openPopup(input);
             }
         });
         document.addEventListener('click', (event) => {
-            if (popup && activeInput && !popup.contains(event.target) && event.target !== activeInput) {
+            if (!(event.target instanceof Element)) {
+                return;
+            }
+            const onTrigger = event.target.closest('.sailingprojects-datepicker__trigger');
+            if (popup && activeInput && !onTrigger && !popup.contains(event.target) && event.target !== activeInput) {
                 closePopup();
             }
         });

@@ -106,10 +106,7 @@ final class ProjectSubmissionService
         }
 
         $project['row']['slug'] = $this->getUniqueSlug($project['row']['slug'], $config['storagePage']);
-        $folder = $this->resourceFactory->retrieveFileOrFolderObject($config['uploadFolder']);
-        if (!$folder instanceof Folder) {
-            throw new SubmissionValidationException([$this->translate('validation.uploadFolder')]);
-        }
+        $folder = $this->getOrCreateUploadFolder($config['uploadFolder']);
 
         $connection = $this->connectionPool->getConnectionForTable(self::PROJECT_TABLE);
         $storedFiles = [];
@@ -521,6 +518,45 @@ final class ProjectSubmissionService
         }
         $connection->update(self::PROJECT_TABLE, ['results' => count($uids)], ['uid' => $projectUid]);
         return $uids;
+    }
+
+    /**
+     * Liefert den Upload-Ordner und legt ihn (rekursiv) an, falls er noch nicht existiert.
+     */
+    private function getOrCreateUploadFolder(string $combinedIdentifier): Folder
+    {
+        try {
+            $object = $this->resourceFactory->retrieveFileOrFolderObject($combinedIdentifier);
+            if ($object instanceof Folder) {
+                return $object;
+            }
+        } catch (\Throwable) {
+            // existiert noch nicht – wird unten segmentweise angelegt
+        }
+
+        $parts = explode(':', $combinedIdentifier, 2);
+        if (count($parts) !== 2 || (int)$parts[0] <= 0) {
+            throw new SubmissionValidationException([$this->translate('validation.uploadFolder')]);
+        }
+        $current = (int)$parts[0] . ':/';
+        $folder = $this->resourceFactory->retrieveFileOrFolderObject($current);
+        if (!$folder instanceof Folder) {
+            throw new SubmissionValidationException([$this->translate('validation.uploadFolder')]);
+        }
+        foreach (array_filter(explode('/', trim($parts[1], '/'))) as $segment) {
+            $current .= $segment . '/';
+            try {
+                $next = $this->resourceFactory->retrieveFileOrFolderObject($current);
+                if ($next instanceof Folder) {
+                    $folder = $next;
+                    continue;
+                }
+            } catch (\Throwable) {
+                // Segment fehlt – neu anlegen
+            }
+            $folder = $folder->createFolder($segment);
+        }
+        return $folder;
     }
 
     private function persistUploads(Connection $connection, array $uploads, Folder $folder, int $projectUid, array $membershipUids, array $resultUids, int $storagePid, array &$storedFiles, int $now): void

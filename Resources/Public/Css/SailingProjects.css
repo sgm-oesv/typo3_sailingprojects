@@ -1324,6 +1324,30 @@ a.sailingprojects-submit__plus:hover {
     color: #5f6b7a;
 }
 
+/* Date-Picker: Eingabe + Kalender-Symbol (Submission.js) */
+.sailingprojects-datepicker__wrap {
+    position: relative;
+    display: block;
+    width: 100%;
+}
+
+.sailingprojects-datepicker__wrap input[type="date"] {
+    padding-right: 2.2rem;
+}
+
+.sailingprojects-datepicker__trigger {
+    position: absolute;
+    top: 50%;
+    right: 0.45rem;
+    transform: translateY(-50%);
+    padding: 0.15rem;
+    border: 0;
+    background: none;
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
 /* Date-Picker Popup (Submission.js) */
 .sailingprojects-datepicker {
     position: absolute;
