@@ -146,14 +146,8 @@
 
 .sailingprojects-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
     gap: 1.5rem;
-}
-
-@media (max-width: 640px) {
-    .sailingprojects-grid {
-        grid-template-columns: minmax(0, 1fr);
-    }
 }
 
 .sailingprojects-card {

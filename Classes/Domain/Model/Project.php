@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Sgmoesv\Sailingprojects\Domain\Model;
 
 use Doctrine\ORM\Mapping as ORM;
-use TYPO3\CMS\Extbase\Domain\Model\Category;
 use TYPO3\CMS\Extbase\Domain\Model\FileReference;
 use TYPO3\CMS\Extbase\DomainObject\AbstractEntity;
 use TYPO3\CMS\Extbase\Persistence\ObjectStorage;
@@ -13,12 +12,7 @@ use TYPO3\CMS\Extbase\Persistence\ObjectStorage;
 class Project extends AbstractEntity
 {
     public const AREA_INLAND = 0;
-    public const AREA_BIGBOAT_OFFSHORE = 1;
-    public const AREA_BIGBOAT_INSHORE = 2;
-    public const AREA_SHARED_BOAT = 3;
-    public const AREA_NATIONAL_TEAM = 4;
-    public const AREA_YOUTH_NATIONAL_TEAM = 5;
-    public const AREA_YOUTH_TEAM = 6;
+    public const AREA_OFFSHORE = 1;
 
     protected string $title = '';
     protected string $slug = '';
@@ -27,52 +21,25 @@ class Project extends AbstractEntity
     protected ?\DateTimeImmutable $startDate = null;
     protected ?\DateTimeImmutable $endDate = null;
     protected int $area = self::AREA_INLAND;
+    protected int $sorting = 0;
     protected bool $featured = false;
-    protected int $maxPersons = 0;
-    protected string $contact = '';
-    protected string $submitterNote = '';
     protected ?FileReference $logo = null;
     protected ?FileReference $titleImage = null;
-    protected ?FileReference $headerImage = null;
     protected string $videoUrl = '';
     protected string $website = '';
     protected string $trackingUrl = '';
     protected string $homeBase = '';
     protected string $boatName = '';
-    protected string $boatType = '';
     protected ?string $boatDescription = null;
     protected string $socialYoutube = '';
     protected string $socialFacebook = '';
     protected string $socialInstagram = '';
     protected string $socialLinkedin = '';
-    protected bool $hidden = false;
-    protected int $frontendUser = 0;
     /**
-     * @var ObjectStorage<Membership>
+     * @var ObjectStorage<Member>
      */
-    #[ORM\OneToMany(targetEntity: Membership::class, mappedBy: 'project', cascade: ['persist', 'remove'])]
+    #[ORM\OneToMany(targetEntity: Member::class, mappedBy: 'project', cascade: ['persist', 'remove'])]
     protected ObjectStorage $members;
-
-    /**
-     * @var ObjectStorage<Result>
-     */
-    #[ORM\OneToMany(targetEntity: Result::class, mappedBy: 'project', cascade: ['persist', 'remove'])]
-    protected ObjectStorage $results;
-
-    /**
-     * @var ObjectStorage<FileReference>
-     */
-    protected ObjectStorage $sponsors;
-
-    /**
-     * @var ObjectStorage<FileReference>
-     */
-    protected ObjectStorage $gallery;
-
-    /**
-     * @var ObjectStorage<FileReference>
-     */
-    protected ObjectStorage $boatGallery;
 
     /**
      * @var ObjectStorage<Member>
@@ -80,13 +47,6 @@ class Project extends AbstractEntity
     #[ORM\ManyToMany(targetEntity: Member::class)]
     #[ORM\JoinTable(name: 'tx_sailingprojects_domain_model_project_leaders_mm')]
     protected ObjectStorage $leaders;
-
-    /**
-     * @var ObjectStorage<Category>
-     */
-    #[ORM\ManyToMany(targetEntity: Category::class)]
-    #[ORM\JoinTable(name: 'tx_sailingprojects_domain_model_project_category_mm')]
-    protected ObjectStorage $categories;
 
     /**
      * @var ObjectStorage<Project>
@@ -98,13 +58,8 @@ class Project extends AbstractEntity
     public function __construct()
     {
         $this->members = new ObjectStorage();
-        $this->results = new ObjectStorage();
         $this->leaders = new ObjectStorage();
         $this->similarProjects = new ObjectStorage();
-        $this->sponsors = new ObjectStorage();
-        $this->gallery = new ObjectStorage();
-        $this->boatGallery = new ObjectStorage();
-        $this->categories = new ObjectStorage();
     }
 
     public function getTitle(): string
@@ -167,6 +122,16 @@ class Project extends AbstractEntity
         $this->endDate = $endDate;
     }
 
+    public function getSorting(): int
+    {
+        return $this->sorting;
+    }
+
+    public function setSorting(int $sorting): void
+    {
+        $this->sorting = $sorting;
+    }
+
     public function getArea(): int
     {
         return $this->area;
@@ -205,46 +170,6 @@ class Project extends AbstractEntity
     public function setTitleImage(?FileReference $titleImage): void
     {
         $this->titleImage = $titleImage;
-    }
-
-    public function getHeaderImage(): ?FileReference
-    {
-        return $this->headerImage;
-    }
-
-    public function setHeaderImage(?FileReference $headerImage): void
-    {
-        $this->headerImage = $headerImage;
-    }
-
-    public function getMaxPersons(): int
-    {
-        return $this->maxPersons;
-    }
-
-    public function setMaxPersons(int $maxPersons): void
-    {
-        $this->maxPersons = $maxPersons;
-    }
-
-    public function getContact(): string
-    {
-        return $this->contact;
-    }
-
-    public function setContact(string $contact): void
-    {
-        $this->contact = $contact;
-    }
-
-    public function getSubmitterNote(): string
-    {
-        return $this->submitterNote;
-    }
-
-    public function setSubmitterNote(string $submitterNote): void
-    {
-        $this->submitterNote = $submitterNote;
     }
 
     public function getVideoUrl(): string
@@ -297,16 +222,6 @@ class Project extends AbstractEntity
         $this->boatName = $boatName;
     }
 
-    public function getBoatType(): string
-    {
-        return $this->boatType;
-    }
-
-    public function setBoatType(string $boatType): void
-    {
-        $this->boatType = $boatType;
-    }
-
     public function getBoatDescription(): ?string
     {
         return $this->boatDescription;
@@ -357,32 +272,12 @@ class Project extends AbstractEntity
         $this->socialLinkedin = $socialLinkedin;
     }
 
-    public function isHidden(): bool
-    {
-        return $this->hidden;
-    }
-
-    public function setHidden(bool $hidden): void
-    {
-        $this->hidden = $hidden;
-    }
-
-    public function getFrontendUser(): int
-    {
-        return $this->frontendUser;
-    }
-
-    public function setFrontendUser(int $frontendUser): void
-    {
-        $this->frontendUser = $frontendUser;
-    }
-
     /**
      * @return ObjectStorage<Member>
      */
     public function getLeaders(): ObjectStorage
     {
-        return $this->leaders ??= new ObjectStorage();
+        return $this->leaders;
     }
 
     public function addLeader(Member $leader): void
@@ -396,113 +291,22 @@ class Project extends AbstractEntity
     }
 
     /**
-     * @return ObjectStorage<Membership>
+     * @return ObjectStorage<Member>
      */
     public function getMembers(): ObjectStorage
     {
-        return $this->members ??= new ObjectStorage();
+        return $this->members;
     }
 
-    public function addMember(Membership $membership): void
+    public function addMember(Member $member): void
     {
-        $membership->setProject($this);
-        $this->members->attach($membership);
+        $member->setProject($this);
+        $this->members->attach($member);
     }
 
-    public function removeMember(Membership $membership): void
+    public function removeMember(Member $member): void
     {
-        $this->members->detach($membership);
-    }
-
-    /**
-     * @return ObjectStorage<Result>
-     */
-    public function getResults(): ObjectStorage
-    {
-        return $this->results ??= new ObjectStorage();
-    }
-
-    public function addResult(Result $result): void
-    {
-        $result->setProject($this);
-        $this->results->attach($result);
-    }
-
-    public function removeResult(Result $result): void
-    {
-        $this->results->detach($result);
-    }
-
-    /**
-     * @return ObjectStorage<FileReference>
-     */
-    public function getSponsors(): ObjectStorage
-    {
-        return $this->sponsors ??= new ObjectStorage();
-    }
-
-    /**
-     * @return ObjectStorage<FileReference>
-     */
-    public function getGallery(): ObjectStorage
-    {
-        return $this->gallery ??= new ObjectStorage();
-    }
-
-    public function addGalleryImage(FileReference $image): void
-    {
-        $this->gallery->attach($image);
-    }
-
-    public function removeGalleryImage(FileReference $image): void
-    {
-        $this->gallery->detach($image);
-    }
-
-    /**
-     * @return ObjectStorage<FileReference>
-     */
-    public function getBoatGallery(): ObjectStorage
-    {
-        return $this->boatGallery ??= new ObjectStorage();
-    }
-
-    public function addBoatGalleryImage(FileReference $image): void
-    {
-        $this->getBoatGallery()->attach($image);
-    }
-
-    public function removeBoatGalleryImage(FileReference $image): void
-    {
-        $this->getBoatGallery()->detach($image);
-    }
-
-    public function addSponsor(FileReference $sponsor): void
-    {
-        $this->sponsors->attach($sponsor);
-    }
-
-    public function removeSponsor(FileReference $sponsor): void
-    {
-        $this->sponsors->detach($sponsor);
-    }
-
-    /**
-     * @return ObjectStorage<Category>
-     */
-    public function getCategories(): ObjectStorage
-    {
-        return $this->categories ??= new ObjectStorage();
-    }
-
-    public function addCategory(Category $category): void
-    {
-        $this->categories->attach($category);
-    }
-
-    public function removeCategory(Category $category): void
-    {
-        $this->categories->detach($category);
+        $this->members->detach($member);
     }
 
     /**
@@ -510,54 +314,7 @@ class Project extends AbstractEntity
      */
     public function getSimilarProjects(): ObjectStorage
     {
-        return $this->similarProjects ??= new ObjectStorage();
-    }
-
-    /**
-     * Eindeutige Personen des Projekts für die Kachel-Anzeige: zuerst die
-     * Projektleiter, danach alle Mitglieder – jede Person nur einmal.
-     *
-     * @return array<int, array{member: Member, portrait: ?FileReference, isLeader: bool}>
-     */
-    public function getTeamPersons(): array
-    {
-        $persons = [];
-        $seen = [];
-        foreach ($this->getLeaders() as $leader) {
-            if (!$leader instanceof Member) {
-                continue;
-            }
-            $uid = (int)$leader->getUid();
-            if ($uid > 0) {
-                if (isset($seen[$uid])) {
-                    continue;
-                }
-                $seen[$uid] = true;
-            }
-            $portrait = null;
-            foreach ($this->getMembers() as $membership) {
-                if ($membership->getMember()?->getUid() === $leader->getUid()) {
-                    $portrait = $membership->getPortrait();
-                    break;
-                }
-            }
-            $persons[] = ['member' => $leader, 'portrait' => $portrait, 'isLeader' => true];
-        }
-        foreach ($this->getMembers() as $membership) {
-            $member = $membership->getMember();
-            if (!$member instanceof Member) {
-                continue;
-            }
-            $uid = (int)$member->getUid();
-            if ($uid > 0) {
-                if (isset($seen[$uid])) {
-                    continue;
-                }
-                $seen[$uid] = true;
-            }
-            $persons[] = ['member' => $member, 'portrait' => $membership->getPortrait(), 'isLeader' => false];
-        }
-        return $persons;
+        return $this->similarProjects;
     }
 
     public function addSimilarProject(Project $similarProject): void
