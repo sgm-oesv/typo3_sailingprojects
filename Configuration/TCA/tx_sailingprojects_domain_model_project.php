@@ -29,7 +29,9 @@ return [
                 --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:extended,
                     website, tracking_url, home_base, boat_name, boat_type, boat_description, boat_gallery,
                     social_youtube, social_facebook, social_instagram, social_linkedin,
-                    leaders, members, results, similar_projects,
+                    results, similar_projects,
+                --div--;LLL:EXT:sailingprojects/Resources/Private/Language/locallang_db.xlf:tca.tab.leadCrew,
+                    leaders, members,
                 --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:access,
                     hidden, frontend_user
             ',

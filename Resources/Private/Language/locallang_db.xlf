@@ -189,6 +189,9 @@
             <trans-unit id="tx_sailingprojects_domain_model_project.similar_projects" xml:space="preserve">
                 <source>Similar projects</source>
             </trans-unit>
+            <trans-unit id="tca.tab.leadCrew" xml:space="preserve">
+                <source>Lead &amp; Crew</source>
+            </trans-unit>
             <trans-unit id="tx_sailingprojects_domain_model_member" xml:space="preserve">
                 <source>Project member</source>
             </trans-unit>
